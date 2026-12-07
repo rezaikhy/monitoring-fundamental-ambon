@@ -124,7 +124,7 @@ function renderTB(){
  const top=[...rows].sort((a,b)=>b.c-a.c).slice(0,10),pool=z?rows:rows.filter(r=>r.c>0),bot=[...pool].sort((a,b)=>a.c-b.c).slice(0,10);
  $('tt').innerHTML=hd+rk(top,'tt');$('tbm').innerHTML=hd+rk(bot,'tbm');
  $('tbt').textContent=`Top 10 & Bottom 10 ${PL} — ${S.ent} · ${L} · ${MN[m]} 2026`;
- $('tbn').textContent=`${rows.length.toLocaleString('id-ID')} ${PL.toLowerCase()} di ${S.ent}; ${rows.filter(r=>r.c>0).length.toLocaleString('id-ID')} bernilai >0 pada ${MN[m]} 2026. Bottom ${z?'termasuk':'hanya menghitung'} outlet bernilai 0. Wilayah/SF outlet memakai data bulan terakhir; MoM dibanding bulan sebelumnya (Jan = n/a; "Baru" = bulan lalu 0, bulan ini >0).`}
+ $('tbn').textContent=''}
 let TBR={};
 function tbTip(e){const tp=$('tip'),tr=e.target.closest&&e.target.closest('tr[data-i]');if(!tr){tp.style.display='none';return}
  const r=TBR[tr.dataset.g][+tr.dataset.i],o=r.o,it=S.it,m=S.m,L=ITEMS.find(x=>x[0]===it)[1],ii=ITEMS.findIndex(x=>x[0]===it),v=o[8];
