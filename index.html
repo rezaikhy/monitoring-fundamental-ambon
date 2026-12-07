@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Fundamental Branch Ambon 2026</title>
+<style>
+:root{--red:#EC0000;--dred:#B30000;--ink:#1F2933;--mut:#6B7280;--bg:#F4F5F7;--card:#fff;--line:#E5E7EB;--up:#0E9F6E;--dn:#EC0000}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(100deg,var(--dred),var(--red));color:#fff;padding:18px 28px;display:flex;align-items:center;gap:16px}
+.logo{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--red);font-weight:800;font-size:22px}
+header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:12px;opacity:.9}
+main{padding:18px 28px;max-width:1500px;margin:auto}
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--card);padding:12px 14px;border-radius:12px;box-shadow:0 1px 3px #0001;margin-bottom:14px}
+.grp{display:flex;gap:4px;flex-wrap:wrap}.lbl{font-size:11px;color:var(--mut);text-transform:uppercase;font-weight:600;margin-right:4px}
+button.t{border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:20px;font-size:13px;cursor:pointer;color:var(--ink)}
+button.t.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+select,input{border:1px solid var(--line);padding:6px 10px;border-radius:8px;font-size:13px;max-width:280px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px #0001;border-top:4px solid var(--red)}
+.kpi .n{font-size:12px;color:var(--mut)}.kpi .v{font-size:26px;font-weight:700;margin:4px 0}
+.kpi .d{font-size:12px;display:flex;gap:12px}.up{color:var(--up);font-weight:600}.dn{color:var(--dn);font-weight:600}.na{color:var(--mut)}
+.card{background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px #0001;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:14px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:1000px){.row2{grid-template-columns:1fr}}
+svg text{font-family:inherit}.leg{font-size:12px;display:flex;gap:14px;margin-bottom:4px;color:var(--mut)}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{background:var(--red);color:#fff;position:sticky;top:0;cursor:pointer}th:first-child,td:first-child{text-align:left}
+tr:hover td{background:#FFF1F1}.sc{max-height:460px;overflow:auto}.note{font-size:11.5px;color:var(--mut);margin-top:6px}
+#stk{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0 2px;margin-top:-4px}
+.logo.mini{display:none;width:34px;height:34px;font-size:18px;background:var(--red);color:#fff;flex:none}
+#stk.stuck .logo.mini{display:grid}#stk.stuck .bar{margin-bottom:8px;padding:8px 12px}
+#mt{flex-wrap:nowrap;overflow-x:auto;gap:3px;flex:1;scrollbar-width:none}#mt button.t{font-size:11.5px;padding:4px 9px;white-space:nowrap;flex:none}#mt .lbl{flex:none;align-self:center}
+#stk .bar{flex-wrap:nowrap;gap:10px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}#stk .grp{flex-wrap:nowrap;flex:none;gap:3px;align-items:center}
+#stk button.t{font-size:clamp(9px,.58vw,11.5px);padding:4px 9px;white-space:nowrap}#stk select{font-size:clamp(9.5px,.62vw,12px);padding:4px 6px;max-width:170px}#stk .lbl{font-size:10px;margin-right:2px}
+#stk #mt{flex:1;min-width:0}#stk.stuck .bar{padding:6px 12px}
+#stk.stuck{box-shadow:0 4px 8px -6px #0006}
+#tt th:nth-child(-n+6),#tt td:nth-child(-n+6),#tbm th:nth-child(-n+6),#tbm td:nth-child(-n+6),#tt th:nth-child(8),#tt td:nth-child(8),#tbm th:nth-child(8),#tbm td:nth-child(8){text-align:left}#tt td,#tbm td{padding:5px 8px}#tt,#tbm{table-layout:auto}#tb,#tm,#tm2,#tt,#tbm{font-size:clamp(9.5px,.6vw,12px)}#tb th,#tb td,#tm th,#tm td,#tm2 th,#tm2 td{padding:5px clamp(3px,.38vw,7px)}#tb th,#tm th,#tm2 th{white-space:normal;line-height:1.15;vertical-align:bottom}#tm td:first-child,#tm2 td:first-child,#tb td:first-child{white-space:nowrap}
+#tt,#tbm{table-layout:fixed;width:100%}#tt th:nth-child(1),#tbm th:nth-child(1){width:9%}#tt th:nth-child(2),#tbm th:nth-child(2){width:20%}#tt th:nth-child(3),#tbm th:nth-child(3){width:10%}#tt th:nth-child(4),#tbm th:nth-child(4){width:13%}#tt th:nth-child(5),#tbm th:nth-child(5){width:11%}#tt th:nth-child(6),#tbm th:nth-child(6){width:20%}#tt th:nth-child(7),#tbm th:nth-child(7){width:8.5%}#tt th:nth-child(8),#tbm th:nth-child(8){width:8.5%}
+.lbh{font-weight:700;font-size:13px;margin:4px 0}#tt td,#tbm td{max-width:230px;overflow:hidden;text-overflow:ellipsis}#tt th,#tbm th{cursor:default}
+.top3{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-areas:"a b c" "a d d";gap:14px;margin-bottom:14px}.top3 .card{margin:0;min-width:0}
+@media(max-width:1100px){.top3{grid-template-columns:1fr 1fr;grid-template-areas:"a a" "b c" "d d"}}
+.mh{font-size:15px;font-weight:700;margin:0}.ms{font-size:12.5px;color:var(--mut);margin:2px 0 12px}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:6px}.stats .l{font-size:12px;color:var(--mut)}.stats .v{font-size:24px;font-weight:600;line-height:1.25}.stats .d{font-size:12px}
+.sm .big{font-size:34px;font-weight:600;line-height:1.1}.sm .dl{font-size:12px;color:var(--mut);margin-left:6px}.sm .lb{font-size:13px;margin:2px 0 6px}
+#tip{position:fixed;z-index:60;background:#1F2933;color:#fff;font-size:12px;line-height:1.5;padding:8px 11px;border-radius:8px;pointer-events:none;box-shadow:0 4px 14px #0004;display:none;white-space:nowrap}#tip b{font-size:13px}
+body.lock header,body.lock main{display:none}
+#lg0{display:none}body.lock #lg0{display:flex}
+#lg0{position:fixed;inset:0;align-items:center;justify-content:center;background:linear-gradient(120deg,#B30000,#EC0000);z-index:100;padding:16px}
+#lg0 form{background:#fff;border-radius:16px;padding:30px 28px;width:100%;max-width:340px;box-shadow:0 12px 40px #0005;text-align:center}
+#lg0 .logo{margin:0 auto 12px;width:54px;height:54px;font-size:28px;background:var(--red);color:#fff}
+#lg0 h2{margin:0 0 4px;font-size:18px}#lg0 p{margin:0 0 16px;font-size:12.5px;color:var(--mut)}
+#lg0 input{display:block;width:100%;max-width:none;margin:0 0 10px;padding:10px 12px;font-size:14px}
+#lg0 button{width:100%;padding:11px;border:0;border-radius:10px;background:var(--red);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+#lg0 button:disabled{opacity:.6;cursor:wait}#lg0 .er{color:#B30000;font-size:12.5px;min-height:18px;margin-top:10px}
+.lo{flex:none;margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--red);display:grid;place-items:center;cursor:pointer;padding:0}.lo:hover{background:var(--red);color:#fff}.lo.hdr{border-color:#fff6;background:#fff2;color:#fff}.lo.hdr:hover{background:#fff;color:var(--red)}
+</style></head><body class="lock">
+<div id="lg0"><form id="lgf" autocomplete="on"><div class="logo">T</div><h2>Fundamental Branch Ambon</h2><p>Masuk untuk membuka dashboard</p>
+<input id="lu" placeholder="Username" autocomplete="username" required><input id="lp" type="password" placeholder="Password" autocomplete="current-password" required>
+<button id="lb" type="submit">Masuk</button><div class="er" id="le"></div></form></div>
+<header><div class="logo">T</div><div><h1>Fundamental Branch Ambon · Januari – November 2026</h1><p>Sumber: FUNDAMENTAL 2025 S.D 2026.xlsx (Raw FU) · MoM = vs bulan sebelumnya · YoY = vs bulan sama 2025</p></div><button class="lo hdr" type="button" title="Keluar (logout)" aria-label="Keluar" onclick="doLogout()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></button></header>
+<div id="tip"></div>
+<main>
+<div id="stk">
+<div class="bar">
+ <div class="logo mini" id="lg">T</div>
+ <div class="grp" id="lv"><span class="lbl">Level</span></div>
+ <div class="grp"><span class="lbl">Pilih</span><select id="ent"></select></div>
+ <div class="grp"><span class="lbl">Bulan</span><select id="mon"></select></div>
+ <div class="grp" id="md"><span class="lbl">Ukuran</span></div>
+ <button class="lo" type="button" title="Keluar (logout)" aria-label="Keluar" onclick="doLogout()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></button>
+</div>
+<div class="bar"><div class="grp" id="mt"><span class="lbl">Item</span></div></div>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="top3">
+ <div class="card" id="ca" style="grid-area:a"></div>
+ <div class="card sm" id="cb" style="grid-area:b"></div>
+ <div class="card sm" id="cc" style="grid-area:c"></div>
+ <div class="card" style="grid-area:d"><h3 id="t1"></h3><div class="leg"><span><i style="background:#34D399"></i>2026</span><span><i style="background:#9CA3AF"></i>2025 (garis putus)</span><span class="grp" id="pnb" style="display:inline-flex;gap:6px;align-items:center"><span class="lbl">Penetrasi</span></span></div><div id="c1"></div></div>
+</div>
+<div class="card" id="tbc" style="display:none"><h3 id="tbt"></h3>
+ <label style="font-size:12px;color:var(--mut);margin-right:14px">Status outlet: <select id="tbs" style="max-width:none"><option value="PJP">PJP</option><option value="NON">NON PJP</option></select></label>
+ <label style="font-size:12px;color:var(--mut)"><input type="checkbox" id="zc" style="max-width:none"> Bottom sertakan outlet bernilai 0</label>
+ <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:8px"><div><div class="lbh up">▲ Top 10 Outlet</div><div class="sc" style="max-height:none"><table id="tt"></table></div></div>
+ <div><div class="lbh dn">▼ Bottom 10 Outlet</div><div class="sc" style="max-height:none"><table id="tbm"></table></div></div></div>
+ <div class="note" id="tbn"></div></div>
+<div class="card"><h3 id="t4"></h3><div class="sc"><table id="tb"></table></div><div class="note" id="nt"></div></div>
+<div class="card"><h3 id="t5"></h3><div class="sc"><table id="tm"></table></div></div>
+<div class="card" id="rvc"><h3 id="t6"></h3><div class="sc"><table id="tm2"></table></div></div>
+</main>
+<script>
+const START=(DATA,OUT)=>{
+const MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const ITEMS=[['rech','RECH TRX ALL','rech'],['rech_rev','RECH REV ALL','rech'],['cvm','TRX CVM','cvm'],['cvm_rev','REV CVM','cvm'],['voice','TRX VOICE','voice'],['voice_rev','REV VOICE','voice'],['digital','TRX DIGITAL','digital'],['digital_rev','REV DIGITAL','digital'],['st_perdana','TRX ST PERDANA','st_perdana'],['so_perdana','TRX SO PERDANA','so_perdana'],['st_vf','TRX ST VF','st_vf'],['so_vf','TRX SO VF','so_vf'],['so_vf_rev','REV SO VF','so_vf']];
+const LV=[['branch','Total / Branch'],['cluster','Cluster'],['kabupaten','Kabupaten'],['tap','TAP'],['sf','SF / Sales Force']];
+const S={lv:'branch',ent:'AMBON',m:10,it:'rech',md:'tot',pn:'5'};
+const $=i=>document.getElementById(i);
+const isRev=k=>k.endsWith('_rev');
+const base=k=>ITEMS.find(x=>x[0]===k)[2];
+function key(k){return S.md==='tot'?k:base(k)+'_'+S.md}
+function ser(lv,e,k){return DATA.levels[lv][e][key(k)]}
+function fmt(v,k){if(v==null)return'–';if(S.md!=='tot')return v.toLocaleString('id-ID');
+ if(isRev(k)){if(Math.abs(v)>=1e9)return(v/1e9).toFixed(2)+' M';return(v/1e6).toFixed(1)+' Jt'}return v.toLocaleString('id-ID')}
+const pct=(a,b)=>(a==null||b==null||b===0)?null:(a-b)/b*100;
+const pf=p=>p==null?'<span class=na>n/a</span>':`<span class="${p>=0?'up':'dn'}">${p>=0?'▲':'▼'} ${Math.abs(p).toFixed(1)}%</span>`;
+function btn(parent,list,cur,cb){const p=$(parent);list.forEach(([v,l])=>{const b=document.createElement('button');b.className='t'+(v===cur?' on':'');b.textContent=l;b.onclick=()=>{[...p.querySelectorAll('button')].forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(v)};p.appendChild(b)})}
+function fillEnt(){const names=Object.keys(DATA.levels[S.lv]);const k='rech';names.sort((a,b)=>(DATA.levels[S.lv][b].rech[S.m+12]||0)-(DATA.levels[S.lv][a].rech[S.m+12]||0));
+ $('ent').innerHTML=names.map(n=>`<option>${n}</option>`).join('');S.ent=names[0];$('ent').value=S.ent}
+function line(vals,labels,color,fmtf){ // bar chart of pct with zero axis
+ const W=620,H=230,pl=40,pb=24,pt=14,n=vals.length;const v=vals.filter(x=>x!=null);const mx=Math.max(5,...v.map(Math.abs));
+ const y=x=>pt+(H-pt-pb)*(1-(x+mx)/(2*mx)),bw=(W-pl)/n;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%"><line x1="${pl}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#9CA3AF"/>`;
+ vals.forEach((x,i)=>{const cx=pl+bw*i+bw/2;s+=`<text x="${cx}" y="${H-6}" font-size="10" text-anchor="middle" fill="#6B7280">${labels[i]}</text>`;
+  if(x==null){s+=`<text x="${cx}" y="${y(0)-4}" font-size="9" text-anchor="middle" fill="#9CA3AF">n/a</text>`;return}
+  const y0=y(0),y1=y(x);s+=`<rect x="${cx-bw*.3}" width="${bw*.6}" y="${Math.min(y0,y1)}" height="${Math.abs(y1-y0)}" fill="${x>=0?'#0E9F6E':'#EC0000'}" rx="2"/><text x="${cx}" y="${x>=0?y1-3:y1+11}" font-size="9.5" text-anchor="middle" fill="#1F2933">${x.toFixed(1)}%</text>`});
+ return s+'</svg>'}
+
+
+const HASRS=OUT.o.some(o=>o[1]);
+const LK={cluster:3,kabupaten:4,tap:6,sf:7};
+function renderTB(){
+ const box=$('tbc');box.style.display='';
+ const forced=S.lv==='sf'&&S.ent==='NON PJP';if(forced)$('tbs').value='NON';const np=$('tbs').value==='NON',PL=np?'Outlet NON PJP':'Outlet PJP',ci=LK[S.lv],br=S.lv==='branch',tn=br?null:OUT.t[{3:'cl',4:'kab',6:'tap',7:'sf'}[ci]],m=S.m,ii=ITEMS.findIndex(x=>x[0]===S.it),L=ITEMS[ii][1],z=$('zc').checked;
+ const rows=[];for(const o of OUT.o){if((!br&&tn[o[ci]]!==S.ent)||(np?o[9]:!o[9]))continue;const v=o[8],c=v[ii*11+m],p=m>0?v[ii*11+m-1]:null;rows.push({o,c,p})}
+ TBR={tt:null,tbm:null};const rk=(a,g)=>(TBR[g]=a,a.map((r,j)=>`<tr data-g="${g}" data-i="${j}" style="cursor:help"><td>${r.o[0]}</td><td>${r.o[2]}</td>${HASRS?`<td>${r.o[1]}</td>`:''}<td>${OUT.t.kec[r.o[5]]}</td><td>${OUT.t.tap[r.o[6]]}</td><td>${OUT.t.sf[r.o[7]].replace(/^SF-[A-Z]+-\d+-(SF-[A-Z]+ \d+-)?/,'')}</td><td><b>${fmt(r.c,it0())}</b></td><td>${r.p===0&&r.c>0?'<span style="color:#10B981;font-weight:600">Baru</span>':pf(r.p?pct(r.c,r.p):null)}</td></tr>`).join(''));
+ const hd=`<tr><th>Outlet ID</th><th>Nama Outlet</th>${HASRS?'<th>RS</th>':''}<th>Kecamatan</th><th>TAP</th><th>SF</th><th>${L} ${MN[m]} 26</th><th>MoM vs ${m>0?MN[m-1]:'Des'}</th></tr>`;
+ const top=[...rows].sort((a,b)=>b.c-a.c).slice(0,10),pool=z?rows:rows.filter(r=>r.c>0),bot=[...pool].sort((a,b)=>a.c-b.c).slice(0,10);
+ $('tt').innerHTML=hd+rk(top,'tt');$('tbm').innerHTML=hd+rk(bot,'tbm');
+ $('tbt').textContent=`Top 10 & Bottom 10 ${PL} — ${S.ent} · ${L} · ${MN[m]} 2026`;
+ $('tbn').textContent=`${rows.length.toLocaleString('id-ID')} ${PL.toLowerCase()} di ${S.ent}; ${rows.filter(r=>r.c>0).length.toLocaleString('id-ID')} bernilai >0 pada ${MN[m]} 2026. Bottom ${z?'termasuk':'hanya menghitung'} outlet bernilai 0. Wilayah/SF outlet memakai data bulan terakhir; MoM dibanding bulan sebelumnya (Jan = n/a; "Baru" = bulan lalu 0, bulan ini >0).`}
+let TBR={};
+function tbTip(e){const tp=$('tip'),tr=e.target.closest&&e.target.closest('tr[data-i]');if(!tr){tp.style.display='none';return}
+ const r=TBR[tr.dataset.g][+tr.dataset.i],o=r.o,it=S.it,m=S.m,L=ITEMS.find(x=>x[0]===it)[1],ii=ITEMS.findIndex(x=>x[0]===it),v=o[8];
+ const tot=(lv,n)=>{const d=DATA.levels[lv]&&DATA.levels[lv][n];return d&&d[it]?d[it][m+12]:null};
+ const pc=(a,b)=>{if(!b)return'n/a';const x=a/b*100;return a>0&&x<0.01?'&lt;0,01%':x.toFixed(2).replace('.',',')+'%'};
+ let ytd=0;for(let i=0;i<=m;i++)ytd+=v[ii*11+i]||0;
+ const lvls=[['Branch',Object.keys(DATA.levels.branch)[0],'branch'],['Cluster',OUT.t.cl[o[3]],'cluster'],['Kabupaten',OUT.t.kab[o[4]],'kabupaten'],['TAP',OUT.t.tap[o[6]],'tap'],['SF',OUT.t.sf[o[7]],'sf']];
+ const rows=lvls.map(([l,n,lv])=>{const T=tot(lv,n);return T==null?'':`<tr><td>${l}</td><td>${String(n).replace(/^SF-[A-Z]+-\d+-(SF-[A-Z]+ \d+-)?/,'')}</td><td style="text-align:right">${fmt(T,it)}</td><td style="text-align:right"><b>${pc(r.c,T)}</b></td></tr>`}).join('');
+ const T2=(lv,n,k)=>{const d=DATA.levels[lv]&&DATA.levels[lv][n];return d&&d[k]?d[k][m+12]:null},cl=OUT.t.cl[o[3]],tap=OUT.t.tap[o[6]],sfn=OUT.t.sf[o[7]],th='style="text-align:right;padding:2px 6px;opacity:.75;font-weight:600"',td='style="text-align:right;padding:2px 6px"';
+ const irows=ITEMS.map(([k,l],j)=>{const c=v[j*11+m],p=m>0?v[j*11+m-1]:null,mm=p===0&&c>0?'<span style="color:#4ADE80">Baru</span>':p?`<span style="color:${cg(pct(c,p))}">${(pct(c,p)>=0?'+':'')+pct(c,p).toFixed(1).replace('.',',')}%</span>`:'n/a';
+  return`<tr style="${k===it?'background:#ffffff1f;font-weight:700':''}"><td style="padding:2px 6px">${l}</td><td ${td}>${fmt(c,k)}</td><td ${td}>${mm}</td><td ${td}>${pc(c,T2('cluster',cl,k))}</td><td ${td}>${pc(c,T2('tap',tap,k))}</td><td ${td}>${pc(c,T2('sf',sfn,k))}</td></tr>`}).join('');
+ const itab=`<div style="margin:0 0 2px;font-weight:700">Semua item ${MN[m]} 2026</div><table style="border-collapse:collapse;font-size:12px"><tr><th style="text-align:left;padding:2px 6px;opacity:.75">Item</th><th ${th}>${MN[m]} 26</th><th ${th}>MoM</th><th ${th}>% Cluster</th><th ${th}>% TAP</th><th ${th}>% SF</th></tr>${irows}</table>`;
+ const rank=tr.dataset.g==='tt'?(+tr.dataset.i+1):null;
+ tp.innerHTML=`<div style="display:flex;gap:18px;align-items:flex-start"><div><b>${o[2]}</b> <span style="opacity:.7">(${o[0]})</span><br>${L} ${MN[m]} 26: <b>${fmt(r.c,it)}</b> · ${m>0?MN[m-1]:'Des'}: ${fmt(r.p,it)} · YTD: ${fmt(ytd,it)}<div style="margin:6px 0 2px;font-weight:700">Kontribusi ${MN[m]} 2026</div><table style="border-collapse:collapse;font-size:12px">${rows}</table>`+(rank?`<div style="margin-top:4px;opacity:.8">Peringkat #${rank} di ${S.ent}</div>`:'')+`</div><div>${itab}</div></div>`;
+ tp.style.display='block';const w=tp.offsetWidth,h=tp.offsetHeight;tp.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tp.style.top=Math.max(8,Math.min(e.clientY+16,innerHeight-h-8))+'px';if(e.clientX+14+w>innerWidth)tp.style.left=Math.max(8,e.clientX-w-14)+'px'}
+['tt','tbm'].forEach(id=>{const el=$(id);el.onmousemove=tbTip;el.onmouseleave=()=>{$('tip').style.display='none'}});
+function it0(){return S.it}
+$('zc').onchange=renderTB;$('tbs').onchange=renderTB;
+
+function pen(lv,e,k,m){const d=DATA.levels[lv][e],b=base(k),pj=d.pjp[m+12];if(!pj)return'<td>–</td><td>–</td><td>–</td><td>–</td>';
+ const c2=d[b+'_p2'][m+12],c5=d[b+'_p5'][m+12];return`<td>${c2.toLocaleString('id-ID')}</td><td><b>${(c2/pj*100).toFixed(1)}%</b></td><td>${c5.toLocaleString('id-ID')}</td><td><b>${(c5/pj*100).toFixed(1)}%</b></td>`}
+
+const cpt=v=>v>=1e9?(v/1e9).toFixed(1).replace('.0','')+' M':v>=1e6?(v/1e6).toFixed(1).replace('.0','')+' Jt':v>=1e3?Math.round(v/1e3)+' rb':String(Math.round(v));
+const smP=pts=>{if(pts.length<2)return pts.length?`M${pts[0][0]},${pts[0][1]}`:'';let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}return d};
+let AX,AY;
+function areaSVG(A,B,m,it){const W=640,H=420,pl=46,pb=26,pt=12,n=11,bw=(W-pl-10)/(n-1);const all=[...A,...B].filter(x=>x!=null);const mx=Math.max(1,...all)*1.1;
+ const X=i=>pl+bw*i,Y=v=>pt+(H-pt-pb)*(1-v/mx);AX=X;AY=Y;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%"><defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EC0000" stop-opacity=".22"/><stop offset="1" stop-color="#EC0000" stop-opacity="0"/></linearGradient></defs>`;
+ for(let g=0;g<=4;g++){const v=mx/4*g;s+=`<line x1="${pl}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#EEF0F3"/><text x="${pl-6}" y="${Y(v)+3}" font-size="10" font-weight="600" text-anchor="end" fill="#6B7280">${cpt(v)}</text>`}
+ const path=(S)=>S.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);
+ const pa=path(A),pb2=path(B);
+ if(pb2.length)s+=`<path d="${smP(pb2)} L${pb2[pb2.length-1][0]},${Y(0)} L${pb2[0][0]},${Y(0)} Z" fill="url(#gA)"/>`;
+ if(pa.length)s+=`<path d="${smP(pa)}" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linejoin="round"/>`;
+ if(pb2.length)s+=`<path d="${smP(pb2)}" fill="none" stroke="#EC0000" stroke-width="2.6" stroke-linejoin="round"/>`;
+ s+=`<line x1="${X(m)}" x2="${X(m)}" y1="${pt}" y2="${Y(0)}" stroke="#B30000" stroke-dasharray="3 3"/>`;
+ [[A[m],'#6B7280'],[B[m],'#EC0000']].forEach(([v,c])=>{if(v!=null)s+=`<circle cx="${X(m)}" cy="${Y(v)}" r="4.5" fill="#fff" stroke="${c}" stroke-width="2.5"/>`});
+ MN.slice(0,n).forEach((l,i)=>{s+=`<text x="${X(i)}" y="${H-7}" font-size="10.5" font-weight="${i===m?700:500}" text-anchor="middle" fill="${i===m?'#EC0000':'#8A93A0'}">${l}</text>`});
+ return s+'</svg>'}
+function sparkSVG(v,m){const W=560,H=150,n=11,bw=W/(n-1);const ok=v.filter(x=>x!=null);if(!ok.length)return'';let lo=Math.min(0,...ok),hi=Math.max(0,...ok);if(hi===lo)hi=lo+1;const pad=(hi-lo)*.12,Y=x=>H-8-(H-20)*((x-(lo-pad*0))/(hi-lo+pad));
+ const pts=v.map((x,i)=>x==null?null:[bw*i,Y(x)]).filter(Boolean);const base=Y(Math.min(0,lo));
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="none" style="display:block"><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#E5E7EB" stroke-dasharray="3 3"/>`;
+ s+=`<path d="${smP(pts)} L${pts[pts.length-1][0]},${H} L${pts[0][0]},${H} Z" fill="#EC0000" fill-opacity=".14"/><path d="${smP(pts)}" fill="none" stroke="#EC0000" stroke-width="2.4" vector-effect="non-scaling-stroke"/>`;
+ if(v[m]!=null)s+=`<line x1="${bw*m}" x2="${bw*m}" y1="0" y2="${H}" stroke="#B30000" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>`;
+ return s+'</svg>'}
+function barSVG(v,m){const W=560,H=150,n=11,bw=W/n;const ok=v.filter(x=>x!=null);if(!ok.length)return'';const mx=Math.max(1,...ok.map(Math.abs)),z=H/2;
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="none" style="display:block"><line x1="0" x2="${W}" y1="${z}" y2="${z}" stroke="#E5E7EB"/>`;
+ v.forEach((x,i)=>{if(x==null)return;const h=Math.max(2,Math.abs(x)/mx*(H/2-6));s+=`<rect x="${bw*i+bw*.18}" y="${x>=0?z-h:z}" width="${bw*.64}" height="${h}" rx="2" fill="${x>=0?'#0E9F6E':'#EC0000'}" fill-opacity="${i===m?1:.5}"/>`});
+ return s+'</svg>'}
+const arrow=p=>p==null?'':`<span class="${p>=0?'up':'dn'}" style="font-size:15px">${p>=0?'▲':'▼'}</span>`;
+
+function hook(el,n,idxOf,html,guide){if(typeof window==='undefined')return;const svg=el.querySelector('svg');if(!svg)return;const tp=document.getElementById('tip');svg.style.cursor='crosshair';
+ const hide=()=>{tp.style.display='none';const g=svg.querySelector('.hv');if(g)g.innerHTML=''};
+ const mv=e=>{const r=svg.getBoundingClientRect(),i=idxOf((e.clientX-r.left)/r.width);if(i<0||i>=n)return hide();
+  tp.innerHTML=html(i);tp.style.display='block';const w=tp.offsetWidth,h=tp.offsetHeight;tp.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tp.style.top=Math.max(8,e.clientY-h-12)+'px';
+  if(guide){let g=svg.querySelector('.hv');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','hv');svg.appendChild(g)}g.innerHTML=guide(i)}};
+ svg.addEventListener('mousemove',mv);svg.addEventListener('click',mv);svg.addEventListener('mouseleave',hide)}
+const sg=p=>p==null?'n/a':(p>=0?'+':'')+p.toFixed(2).replace('.',',')+'%',cg=p=>p==null?'#9CA3AF':p>=0?'#4ADE80':'#FCA5A5';
+function hookTop3(s,it,A,B,mom,yoy){
+ hook($('ca'),11,f=>Math.round((f*640-46)/((640-46-10)/10)),i=>`<b>${MN[i]}</b><br>2026: <b>${fmt(B[i],it)}</b><br>2025: ${fmt(A[i],it)}<br>MoM: <span style="color:${cg(mom[i])}">${sg(mom[i])}</span> · YoY: <span style="color:${cg(yoy[i])}">${sg(yoy[i])}</span>`,
+  i=>{const x=AX(i);return`<line x1="${x}" x2="${x}" y1="12" y2="${AY(0)}" stroke="#1F2933" stroke-opacity=".35"/>`+[[A[i],'#6B7280'],[B[i],'#EC0000']].map(([v,c])=>v==null?'':`<circle cx="${x}" cy="${AY(v)}" r="5.5" fill="#fff" stroke="${c}" stroke-width="3"/>`).join('')});
+ hook($('cb'),11,f=>Math.round(f*10),i=>`<b>MoM ${MN[i]} 2026</b><br>${i>0?MN[i-1]:'Des'} → ${MN[i]}: ${fmt(s[i+11],it)} → ${fmt(B[i],it)}<br><span style="color:${cg(mom[i])}">${sg(mom[i])}</span>`);
+ hook($('cc'),11,f=>Math.floor(f*11),i=>`<b>YoY ${MN[i]}</b><br>2025: ${fmt(A[i],it)}<br>2026: ${fmt(B[i],it)}<br><span style="color:${cg(yoy[i])}">${sg(yoy[i])}</span>`)}
+function top3(s,it,L,m){const B=[...Array(11).keys()].map(i=>s[i+12]),A=[...Array(11).keys()].map(i=>s[i]),
+ mom=[...Array(11).keys()].map(i=>pct(s[i+12],s[i+11])),yoy=[...Array(11).keys()].map(i=>pct(s[i+12],s[i]));
+ let y1=0,y0=0;for(let i=0;i<=m;i++){y1+=s[i+12]||0;y0+=s[i]||0}
+ const st=(l,v,d)=>`<div><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`,P=p=>p==null?'<span class=na>n/a</span>':`<span class="${p>=0?'up':'dn'}">${p>=0?'↑':'↓'} ${Math.abs(p).toFixed(2)}%</span>`;
+ $('ca').innerHTML=`<p class="mh">${L} — ${S.ent}</p><p class="ms">Tren Jan–Nov: 2026 (merah) vs 2025 (abu-abu) · bulan terpilih ${MN[m]}</p><div class="stats">`+
+  st(`${MN[m]} 2026`,fmt(B[m],it),P(mom[m])+' MoM')+st(`${MN[m]} 2025`,fmt(A[m],it),P(yoy[m])+' YoY')+st('YTD 2026',fmt(y1,it),P(pct(y1,y0))+' vs YTD 2025')+`</div>`+areaSVG(A,B,m,it);
+ const mp=mom[m],yp=yoy[m],pv=s[m+11],fm=p=>p==null?'n/a':(p>=0?'+':'')+p.toFixed(2).replace('.',',')+'%';
+ $('cb').innerHTML=`<div><span class="big">${fm(mp)}</span> ${arrow(mp)}<span class="dl">${fmt(pv,it)} → ${fmt(B[m],it)}</span></div><div class="lb">MoM · ${MN[m>0?m-1:11]} → ${MN[m]} 2026</div>`+sparkSVG(mom,m);
+ $('cc').innerHTML=`<div><span class="big">${fm(yp)}</span> ${arrow(yp)}<span class="dl">${fmt(A[m],it)} → ${fmt(B[m],it)}</span></div><div class="lb">YoY · ${MN[m]} 2025 → ${MN[m]} 2026</div>`+barSVG(yoy,m);hookTop3(s,it,A,B,mom,yoy)}
+function render(){
+ const it=S.it,L=ITEMS.find(x=>x[0]===it)[1],s=ser(S.lv,S.ent,it);const m=S.m,cur=s[m+12],prev=s[m+11],ly=s[m];
+ const NM=S.md==='n2'?'2':'5';const mdl=S.md==='tot'?'':` · outlet ≥${NM} trx`;
+ // KPIs
+ const ks=[[it,L]];ITEMS.forEach(x=>{if(x[0]!==it&&!isRev(x[0])&&ks.length<5)ks.push([x[0],x[1]])});
+ $('kpis').innerHTML=ks.map(([k,l])=>{const q=ser(S.lv,S.ent,k),c=q[m+12];return`<div class="kpi"><div class="n">${l}${mdl} · ${MN[m]} 2026</div><div class="v">${fmt(c,k)}</div><div class="d"><span>MoM ${pf(pct(c,q[m+11]))}</span><span>YoY ${pf(pct(c,q[m]))}</span></div></div>`}).join('');
+ // chart 1: penetrasi outlet PJP (>=NM trx / outlet PJP), Jan..Nov 2026 vs 2025
+ const PN=S.pn;$('pnb').innerHTML='<span class="lbl">Penetrasi</span>';btn('pnb',[['2','≥2 Trx'],['5','≥5 Trx']],PN,v=>{S.pn=v;render()});const dd=DATA.levels[S.lv][S.ent],pk=base(it)+'_p'+PN,pn=i=>{const pj=dd.pjp[i];return pj?dd[pk][i]/pj*100:null};
+ const idx=[...Array(11).keys()],mob=typeof innerWidth!=='undefined'&&innerWidth<700,W=mob?560:1160,H=mob?360:300,px=mob?18:24,k=mob?1.7:1,pt=30,pb=mob?40:30;const f1=v=>v.toFixed(1).replace('.',',')+'%',fpp=v=>v==null?'n/a':(v>=0?'+':'')+v.toFixed(1).replace('.',',')+' pp';
+ const P6=idx.map(i=>pn(i+12)),P5=idx.map(i=>pn(i)),pm=i=>i>0?P6[i-1]:pn(11);
+ const vals=[...P6,...P5].filter(x=>x!=null),lo0=Math.min(...vals),hi0=Math.max(...vals),rg=Math.max(hi0-lo0,1),lo=Math.max(0,lo0-rg*.6),hi=hi0+rg*.25;
+ const X=i=>px+(W-2*px)*i/10,Y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));AX=X;AY=Y;
+ const sm=pts=>{if(pts.length<2)return'';let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}return d};
+ const q6=idx.filter(i=>P6[i]!=null).map(i=>[X(i),Y(P6[i])]),q5=idx.filter(i=>P5[i]!=null).map(i=>[X(i),Y(P5[i])]);
+ let c1=`<svg viewBox="0 0 ${W} ${H}" width="100%"><defs><linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34D399" stop-opacity=".55"/><stop offset="1" stop-color="#34D399" stop-opacity="0"/></linearGradient></defs>`;
+ idx.forEach(i=>{c1+=`<line x1="${X(i)}" x2="${X(i)}" y1="${pt-8}" y2="${H-pb}" stroke="#6EE7B7" stroke-opacity=".55"/><text x="${X(i)}" y="${H-9}" font-size="${11*k}" font-weight="${i===m?700:500}" text-anchor="middle" fill="${i===m?'#059669':'#6B7280'}">${MN[i].toLowerCase()}</text>`});
+ if(q5.length>1)c1+=`<path d="${sm(q5)}" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="5 4"/>`;
+ if(q6.length>1)c1+=`<path d="${sm(q6)} L${q6[q6.length-1][0]},${H-pb} L${q6[0][0]},${H-pb} Z" fill="url(#gP)"/><path d="${sm(q6)}" fill="none" stroke="#34D399" stroke-width="2.4"/>`;
+ idx.forEach(i=>{if(P6[i]!=null)c1+=`<circle cx="${X(i)}" cy="${Y(P6[i])}" r="${i===m?5.5:4}" fill="#fff" stroke="${i===m?'#059669':'#34D399'}" stroke-width="2"/><text x="${X(i)}" y="${Y(P6[i])-10}" font-size="${10*k}" font-weight="600" text-anchor="middle" fill="#1F2933">${f1(P6[i])}</text>`});
+ c1+='</svg>';const pc=P6[m],dm=pc==null||pm(m)==null?null:pc-pm(m),dy=pc==null||P5[m]==null?null:pc-P5[m],cc=v=>v==null?'#9CA3AF':v>=0?'#10B981':'#EF4444',ar=v=>v==null?'':`<span style="color:${v>=0?'#10B981':'#EF4444'};font-size:15px;font-weight:700">${Math.abs(v).toFixed(1).replace('.',',')} pp ${v>=0?'↑':'↓'}</span>`;
+ $('c1').innerHTML=`<div style="margin:2px 0 6px"><span style="font-size:30px;font-weight:800">${pc==null?'–':f1(pc)}</span> ${ar(dm)}<div style="font-size:13px;color:#6B7280">Penetrasi outlet PJP ≥${PN} trx · ${MN[m]} 2026 · MoM <b style="color:${cc(dm)}">${fpp(dm)}</b> · YoY <b style="color:${cc(dy)}">${fpp(dy)}</b> (${MN[m]} 2025: ${P5[m]==null?'n/a':f1(P5[m])})</div></div>`+c1;
+ $('t1').textContent=`Penetrasi Outlet PJP ≥${PN} Trx — ${L} — ${S.ent} · 2026 vs 2025`;
+ hook($('c1'),11,f=>Math.round((f*W-px)/((W-2*px)/10)),i=>`<b>${MN[i]}</b><br>2026: <b>${P6[i]==null?'n/a':f1(P6[i])}</b><br>2025: ${P5[i]==null?'n/a':f1(P5[i])}<br>MoM: <span style="color:${cg(P6[i]==null||pm(i)==null?null:P6[i]-pm(i))}">${fpp(P6[i]==null||pm(i)==null?null:P6[i]-pm(i))}</span> · YoY: <span style="color:${cg(P6[i]==null||P5[i]==null?null:P6[i]-P5[i])}">${fpp(P6[i]==null||P5[i]==null?null:P6[i]-P5[i])}</span>`);
+ top3(s,it,L,m);
+ // ranking table at level
+ const ents=Object.keys(DATA.levels[S.lv]);const rows=ents.map(e=>{const q=ser(S.lv,e,it);let ytd=0,ytdl=0;for(let i=0;i<=m;i++){ytd+=q[i+12]||0;ytdl+=q[i]||0}
+  const n5=DATA.levels[S.lv][e][base(it)+'_n'+NM],ou=DATA.levels[S.lv][e].outlet,pj=DATA.levels[S.lv][e].pjp[m+12],pc=DATA.levels[S.lv][e][base(it)+'_p'+NM][m+12];return{pj,pc,e,c:q[m+12],p:q[m+11],l:q[m],ytd,ytdl,n5:n5[m+12],ou:ou[m+12]}}).filter(r=>r.c!=null).sort((a,b)=>b.c-a.c);
+ renderTB();
+ $('t4').textContent=`Peringkat ${LV.find(x=>x[0]===S.lv)[1]} — ${L}${mdl} · ${MN[m]} 2026`;
+ $('tb').innerHTML=`<tr><th>${LV.find(x=>x[0]===S.lv)[1]}</th><th>${MN[m]} 26</th><th>${m?MN[m-1]:'Des'} 26</th><th>MoM</th><th>${MN[m]} 25</th><th>YoY</th><th>YTD 2026</th><th>YTD 2025</th><th>YTD %</th><th>Outlet ≥${NM} trx</th><th>% dari outlet</th><th>Outlet PJP</th><th>Pen. PJP ≥${NM} (%)</th></tr>`+
+  rows.map(r=>`<tr><td>${r.e}</td><td>${fmt(r.c,it)}</td><td>${fmt(r.p,it)}</td><td>${pf(pct(r.c,r.p))}</td><td>${fmt(r.l,it)}</td><td>${pf(pct(r.c,r.l))}</td><td>${fmt(r.ytd,it)}</td><td>${fmt(r.ytdl,it)}</td><td>${pf(pct(r.ytd,r.ytdl))}</td><td>${(r.n5||0).toLocaleString('id-ID')}</td><td>${r.ou?(r.n5/r.ou*100).toFixed(1)+'%':'–'}</td><td>${(r.pj||0).toLocaleString('id-ID')}</td><td><b>${r.pj?(r.pc/r.pj*100).toFixed(1)+'%':'–'}</b></td></tr>`).join('');
+ // full matrix for selected entity: all 13 items
+ $('t5').textContent=`${S.md==='tot'?'Total Trx':`Outlet ≥${NM} Trx Semua item`} — ${S.ent} · ${MN[m]} 2026 · Outlet PJP: ${(DATA.levels[S.lv][S.ent].pjp[m+12]||0).toLocaleString('id-ID')} dari ${(DATA.levels[S.lv][S.ent].outlet[m+12]||0).toLocaleString('id-ID')} outlet`;
+ const mk=its=>`<tr><th>Item</th>`+idx.map(i=>`<th${i===m?' style="background:#B30000"':''}>${MN[i]} 26</th>`).join('')+`<th>MoM</th><th>${MN[m]} 25</th><th>YoY</th><th>PJP ≥2 trx</th><th>Pen. ≥2 (%)</th><th>PJP ≥5 trx</th><th>Pen. ≥5 (%)</th></tr>`+its.map(([k,l])=>{const q=ser(S.lv,S.ent,k);return`<tr><td>${l}</td>`+idx.map(i=>`<td${i===m?' style="font-weight:700;background:#FFF1F1"':''}>${fmt(q[i+12],k)}</td>`).join('')+`<td>${pf(pct(q[m+12],q[m+11]))}</td><td>${fmt(q[m],k)}</td><td>${pf(pct(q[m+12],q[m]))}</td>${pen(S.lv,S.ent,k,m)}</tr>`}).join('');
+ const sp=S.md==='tot',TI=ITEMS.filter(x=>!isRev(x[0])),RI=ITEMS.filter(x=>isRev(x[0]));
+ $('tm').innerHTML=mk(sp?TI:ITEMS);$('rvc').style.display=sp?'':'none';
+ if(sp){$('t6').textContent=`Total Revenue — ${S.ent} · ${MN[m]} 2026 · Outlet PJP: ${(DATA.levels[S.lv][S.ent].pjp[m+12]||0).toLocaleString('id-ID')} dari ${(DATA.levels[S.lv][S.ent].outlet[m+12]||0).toLocaleString('id-ID')} outlet`;$('tm2').innerHTML=mk(RI)}
+ $('nt').textContent=''}
+btn('lv',LV,S.lv,v=>{S.lv=v;fillEnt();render()});
+btn('md',[['tot','Total Trx/Rev'],['n2','Outlet ≥2 Trx'],['n5','Outlet ≥5 Trx']],S.md,v=>{S.md=v;if(v!=='tot')S.pn=v.slice(1);render()});
+btn('mt',ITEMS.map(x=>[x[0],x[1]]),S.it,v=>{S.it=v;render()});
+$('mon').innerHTML=[...Array(11).keys()].map(i=>`<option value="${i}">${MN[i]} 2026</option>`).join('');$('mon').value=10;
+$('mon').onchange=e=>{S.m=+e.target.value;render()};$('ent').onchange=e=>{S.ent=e.target.value;render()};
+fillEnt();render();
+if(typeof window!=='undefined'){
+const hd=document.querySelector('header'),stk=document.getElementById('stk');
+const ib=document.getElementById('mt').parentElement,sec=document.getElementById('t5').parentElement;let ih=0;
+const chk=()=>{stk.classList.toggle('stuck',window.scrollY>hd.offsetHeight);
+ // baris Item disembunyikan saat bagian "Semua item" sampai di bawah baris menempel; muncul lagi saat scroll naik
+ const hid=ib.style.display==='none',full=stk.getBoundingClientRect().bottom+(hid?ih:0);
+ const want=stk.classList.contains('stuck')&&sec.getBoundingClientRect().top<=full;
+ if(want&&!hid){ih=ib.offsetHeight+parseFloat(getComputedStyle(ib).marginBottom||0);stk.style.marginBottom=ih+'px';ib.style.display='none'}
+ else if(!want&&hid){ib.style.display='';stk.style.marginBottom=''}};
+addEventListener('scroll',chk);addEventListener('resize',chk);chk();}
+};
+</script><script>
+const IDLE_MS=60*60*1000,SK='ambonsess';
+const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64e=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+function doLogout(idle){ss.del(SK);document.body.classList.add('lock');const p=document.getElementById('lp');if(p)p.value='';if(idle===true)ss.set('idleout','1');try{location.reload()}catch(e){}}
+let lastAct=Date.now(),idleOn=false,lastSave=0;
+function startIdle(){if(idleOn)return;idleOn=true;lastAct=Date.now();
+ const save=()=>{const s=ss.get(SK);if(!s)return;try{const o=JSON.parse(s);o.t=lastAct;ss.set(SK,JSON.stringify(o))}catch(e){}};
+ const bump=()=>{lastAct=Date.now();if(lastAct-lastSave>5000){lastSave=lastAct;save()}},chk=()=>{if(Date.now()-lastAct>=IDLE_MS)doLogout(true)};
+ ['mousemove','mousedown','keydown','scroll','touchstart','wheel','click'].forEach(ev=>addEventListener(ev,bump,{passive:true,capture:true}));
+ setInterval(chk,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}
+try{if(ss.get('idleout')){ss.del('idleout');document.addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('le');if(e)e.textContent='Sesi berakhir karena tidak ada aktivitas lebih dari 1 jam. Silakan masuk lagi.'})}}catch(e){}
+async function hashUser(u){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('u:'+u.trim().toLowerCase()));return[...new Uint8Array(h)].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')}
+const loadBundle=h=>Promise.all(['d_'+h+'.json','o_'+h+'.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw new Error('Username atau password salah');return r.json()})));
+async function decryptAll(js,key){const out=[];for(const j of js){let buf;try{buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(j.iv)},key,b64d(j.ct))}catch(e){throw new Error('Username atau password salah')}
+ out.push(JSON.parse(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text()))}return out}
+async function unlock(user,pass){
+ const h=await hashUser(user),js=await loadBundle(h);
+ const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(user.trim().toLowerCase()+'\u0000'+pass),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64d(js[0].salt),iterations:js[0].it,hash:'SHA-256'},km,{name:'AES-GCM',length:256},true,['decrypt']);
+ const out=await decryptAll(js,key);out.h=h;out.k=b64e(await crypto.subtle.exportKey('raw',key));return out}
+async function resume(){const s=ss.get(SK);if(!s)return null;try{const o=JSON.parse(s);if(Date.now()-o.t>=IDLE_MS){ss.del(SK);return null}
+ const key=await crypto.subtle.importKey('raw',b64d(o.k),'AES-GCM',false,['decrypt']);return await decryptAll(await loadBundle(o.h),key)}catch(e){ss.del(SK);return null}}
+function enter(r){document.body.classList.remove('lock');START(r[0],r[1]);startIdle()}
+if(typeof document!=='undefined'&&document.getElementById('lgf')){
+ resume().then(r=>{if(r)enter(r)});
+ document.getElementById('lgf').addEventListener('submit',async e=>{e.preventDefault();const bt=document.getElementById('lb'),er=document.getElementById('le');
+  bt.disabled=true;bt.textContent='Memeriksa...';er.textContent='';
+  try{const r=await unlock(document.getElementById('lu').value,document.getElementById('lp').value);ss.set(SK,JSON.stringify({h:r.h,k:r.k,t:Date.now()}));enter(r)}
+  catch(x){er.textContent=x.message||'Gagal masuk';bt.disabled=false;bt.textContent='Masuk'}})}
+</script>
+</body></html>
