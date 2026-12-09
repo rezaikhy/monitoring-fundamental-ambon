@@ -55,6 +55,24 @@ body.lock #sb,body.lock #sbt{display:none}
 body:not(.sbo) header,body:not(.sbo) main,body:not(.sbo) #pg-ms{padding-left:64px}
 #pg-ms{max-width:1500px;margin:auto;padding:18px 28px}#pg-ms .card{margin-bottom:14px}#pg-ms td:first-child,#pg-ms th:first-child{text-align:left}#pg-ms .cl td{background:#FFF1F1;font-weight:600}#pg-ms .br td{background:#FEE2E2;font-weight:700}
 @media(max-width:900px){body.sbo{padding-left:0}#sb{box-shadow:4px 0 24px #0004}}
+#pg-ms .mh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}#pg-ms .mh h2{margin:0;font-size:20px}
+#pg-ms .bc{font-size:12px;color:var(--mut);margin-top:4px}#pg-ms .bc span{margin:0 4px}#pg-ms .bc b{color:var(--ink);font-weight:600}
+#pg-ms .mf{display:flex;gap:10px;flex-wrap:wrap}#pg-ms .mf label{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase;display:flex;flex-direction:column;gap:3px}
+#pg-ms .mf select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px;min-width:170px}
+.mk4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:16px}
+.mk{color:#fff;border-radius:4px;padding:16px 18px;position:relative;overflow:hidden;min-height:118px;box-shadow:0 2px 6px #0002}
+.mk .n{font-size:13px;opacity:.95}.mk .v{font-size:28px;font-weight:600;margin:8px 0 6px}.mk .d{font-size:12px;opacity:.9}
+.mk svg{position:absolute;right:16px;top:26px;width:92px;height:46px}
+.mg2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}@media(max-width:1000px){.mg2{grid-template-columns:1fr}}
+#pg-ms .card.mc{margin:0;padding:0;border-radius:4px;text-align:left}#pg-ms .mg2+.card.mc,#pg-ms .card.mc:last-child{margin-top:0}
+.mc .ch{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #EEF0F3}.mc .ch h3{margin:0;font-size:14px}.mc .sub{font-size:12px;color:var(--mut)}
+.mc>div:not(.ch){padding:0 18px}.mc>div:last-child{padding-bottom:16px}
+.seg{display:flex;border:1px solid #14B8A6;border-radius:3px;overflow:hidden}.seg button{border:0;background:#fff;color:#0F766E;font-size:12px;padding:5px 10px;cursor:pointer;border-left:1px solid #14B8A6}.seg button:first-child{border-left:0}.seg button.on{background:#3B82F6;color:#fff}
+.chips{display:flex;gap:60px;flex-wrap:wrap;padding-top:16px!important}.chip{display:flex;gap:12px;align-items:center}.chip i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}.chip .l{font-size:12px;color:var(--mut)}.chip .v{font-size:20px;font-weight:300}
+.lg2{display:flex;justify-content:center;gap:16px;font-size:12px;color:var(--mut)}.lg2 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.pr{display:flex;justify-content:space-between;font-size:13px;padding:12px 0 6px;border-top:1px solid #EEF0F3}.pb{height:3px;background:#EEF0F3;border-radius:2px;margin-bottom:4px}.pb i{display:block;height:3px;border-radius:2px}
+.dist{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));text-align:center;padding:16px 18px 4px!important}.dist .v{font-size:20px;font-weight:600}.dist .l{font-size:12px;color:var(--mut)}
+.donuts{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding-top:16px!important}.donuts .t{font-size:12px;font-weight:600;margin-bottom:6px}
 body.lock header,body.lock main{display:none}
 #lg0{display:none}body.lock #lg0{display:flex}
 #lg0{position:fixed;inset:0;align-items:center;justify-content:center;background:linear-gradient(120deg,#B30000,#EC0000);z-index:100;padding:16px}
@@ -105,11 +123,18 @@ body.lock header,body.lock main{display:none}
 <div class="card" id="rvc"><h3 id="t6"></h3><div class="sc"><table id="tm2"></table></div></div>
 </main>
 <section id="pg-ms" hidden>
-<div class="bar"><div class="grp"><span class="lbl">Wilayah</span><select id="msent"></select></div><div class="grp"><span class="lbl">Minggu</span><select id="msweek"></select></div></div>
-<div class="kpis" id="mskpi"></div>
-<div class="card"><h3 id="mst1"></h3><div class="leg"><span><i style="background:#EC0000"></i>Telkomsel</span><span><i style="background:#9CA3AF"></i>Minggu yang sama 2025 (garis putus)</span></div><div id="msc1"></div></div>
-<div class="card"><h3 id="mst2"></h3><div class="leg"><span><i style="background:#EC0000"></i>Telkomsel</span><span><i style="background:#F59E0B"></i>IOH</span><span><i style="background:#2563EB"></i>XL+</span></div><div id="msc2"></div></div>
-<div class="card"><h3 id="mst3"></h3><div class="sc"><table id="mstb"></table></div></div>
+<div class="mh"><div><h2>Market Share &amp; Gross Add</h2><div class="bc">Branch Ambon <span>›</span> Market Share <span>›</span> <b id="msbc"></b></div></div>
+<div class="mf"><label>Wilayah<select id="msent"></select></label><label>Minggu<select id="msweek"></select></label></div></div>
+<div class="mk4" id="mskpi"></div>
+<div class="mg2">
+ <div class="card mc"><div class="ch"><h3 id="mst1">Tren Mingguan</h3><div class="seg" id="msper"></div></div><div class="chips" id="mschip"></div><div id="msc1"></div><div class="lg2" id="mslg"></div></div>
+ <div class="card mc"><div class="ch"><h3>Komposisi Market Share</h3></div><div id="mspie"></div><div id="mspr"></div></div>
+</div>
+<div class="mg2">
+ <div class="card mc"><div class="ch"><h3 id="mst2">Gross Add Mingguan</h3><span class="sub" id="msgsub"></span></div><div class="dist" id="msdist"></div><div id="msc2"></div><div class="lg2"><span><i style="background:#EC0000"></i>Telkomsel</span><span><i style="background:#F59E0B"></i>IOH</span><span><i style="background:#3B82F6"></i>XL+</span></div></div>
+ <div class="card mc"><div class="ch"><h3>Share Gross Add</h3><span class="sub" id="msgw"></span></div><div class="donuts" id="msdon"></div></div>
+</div>
+<div class="card mc"><div class="ch"><h3 id="mst3"></h3></div><div class="sc"><table id="mstb"></table></div></div>
 </section>
 <script>
 const START=(DATA,OUT)=>{
@@ -282,46 +307,62 @@ addEventListener('scroll',chk);addEventListener('resize',chk);chk();}
  document.querySelectorAll('#sb nav a').forEach(a=>a.onclick=()=>{document.querySelectorAll('#sb nav a').forEach(x=>x.classList.toggle('on',x===a));const ms=a.dataset.pg==='ms';document.querySelector('main').hidden=ms;$('pg-ms').hidden=!ms;const h=document.querySelector('header h1'),p=document.querySelector('header p');h.dataset.fu=h.dataset.fu||h.textContent;h.textContent=ms?'Market Share & Gross Add · Branch Ambon':h.dataset.fu;p.hidden=ms;scrollTo(0,0);if(mob())set(false)});
 })();
 
-(function(){if(!DATA.ms)return;const M=DATA.ms,W=M.msw,G=M.gaw;
+(function(){if(!DATA.ms)return;const M=DATA.ms,W=M.msw,G=M.gaw;let PER='12';
  const nm=k=>{const [l,n]=k.split('|');return (l==='branch'?'Branch ':l==='cluster'?'Cluster ':'')+n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())};
- const dl=s=>{const d=new Date(s+'T00:00:00');return d.getDate()+' '+MN[d.getMonth()]+' '+String(d.getFullYear()).slice(2)};
- const order=['branch','cluster','kab'],keys=M.ent.map(e=>e[0]).sort((a,b)=>{const la=order.indexOf(a.split('|')[0]),lb=order.indexOf(b.split('|')[0]);if(la!==lb)return la-lb;const ca=M.ent.find(e=>e[0]===a)[1],cb=M.ent.find(e=>e[0]===b)[1];return ca<cb?-1:ca>cb?1:a<b?-1:1});
+ const dl=s=>{const d=new Date(s+'T00:00:00Z');return d.getUTCDate()+' '+MN[d.getUTCMonth()]+' '+String(d.getUTCFullYear()).slice(2)};
+ const order=['branch','cluster','kab'],cof=k=>(M.ent.find(e=>e[0]===k)||[,''])[1],keys=M.ent.map(e=>e[0]).sort((a,b)=>{const la=order.indexOf(a.split('|')[0]),lb=order.indexOf(b.split('|')[0]);if(la!==lb)return la-lb;return cof(a)<cof(b)?-1:cof(a)>cof(b)?1:a<b?-1:1});
  $('msent').innerHTML=keys.map(k=>`<option value="${k}">${k.startsWith('kab|')?'\u00a0\u00a0':''}${nm(k)}</option>`).join('');
  $('msweek').innerHTML=W.map((w,i)=>`<option value="${i}">${dl(w)}</option>`).reverse().join('');
- const IB=W.indexOf('2025-04-28'),ID=W.indexOf('2025-12-01');
- const gi=i=>{const d=new Date(W[i]+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-1);const s=d.toISOString().slice(0,10);let j=G.indexOf(s);if(j<0){j=-1;G.forEach((g,x)=>{if(g<=W[i])j=x})}return j};
+ const IB=W.indexOf('2025-04-28'),ID=W.indexOf('2025-12-01'),sh=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+ const gi=i=>{let j=G.indexOf(sh(W[i],-1));if(j<0)G.forEach((g,x)=>{if(g<=W[i])j=x});return j};
  const f2=v=>v==null?'–':v.toFixed(2).replace('.',',')+'%',nf=v=>v==null?'–':Math.round(v).toLocaleString('id-ID');
- const dpp=(a,b)=>a==null||b==null?null:a-b,ppf=v=>v==null?'<span class=na>n/a</span>':`<span class="${v>=0?'up':'dn'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(2).replace('.',',')} pp</span>`;
- const gsh=(g,j)=>{if(j<0)return null;const T=g.tsel[j]+g.ioh[j]+g.xlplus[j];return T?g.tsel[j]/T*100:null};
- function render(){const k=$('msent').value,i=+$('msweek').value,s=M.ms[k].tsel,g=M.ga[k],j=gi(i),L=nm(k);
-  const kp=(n,v,d)=>`<div class="kpi"><div class="n">${n}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
-  $('mskpi').innerHTML=kp(`Market Share Tsel · ${dl(W[i])}`,f2(s[i]),`<span>WoW ${ppf(dpp(s[i],s[i-1]))}</span><span>MoM ${ppf(dpp(s[i],s[i-4]))}</span>`)
-   +kp('vs 1 Des 2025 (awal tahun)',ppf(dpp(s[i],s[ID])),`<span>1 Des 25: ${f2(s[ID])}</span>`)
-   +kp('vs Baseline 28 Apr 2025',ppf(dpp(s[i],s[IB])),`<span>Baseline: ${f2(s[IB])}</span>`)
-   +kp(`Gross Add Tsel · ${j<0?'–':dl(G[j])}`,j<0?'–':nf(g.tsel[j]),`<span>WoW ${pf(j>0?pct(g.tsel[j],g.tsel[j-1]):null)}</span>`)
-   +kp('Share Gross Add Tsel',f2(gsh(g,j)),`<span>WoW ${ppf(j>0?dpp(gsh(g,j),gsh(g,j-1)):null)}</span>`);
-  // grafik market share 2026 (s.d. minggu terpilih) vs minggu yang sama 2025
-  const ix=W.map((w,x)=>x).filter(x=>W[x]>='2026-01-01'&&x<=i),ly=x=>{const d=new Date(W[x]+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-364);return W.indexOf(d.toISOString().slice(0,10))};
-  const mob=innerWidth<700,CW=mob?560:1160,CH=mob?360:300,px=30,pt=24,pb=mob?40:30,k2=mob?1.7:1,n=Math.max(ix.length,2);
-  const A=ix.map(x=>s[x]),B=ix.map(x=>{const y=ly(x);return y<0?null:s[y]}),vs=[...A,...B].filter(v=>v!=null),lo=Math.min(...vs),hi=Math.max(...vs),rg=Math.max(hi-lo,.5),y0=lo-rg*.3,y1=hi+rg*.2;
-  const X=q=>px+(CW-2*px)*q/(n-1),Y=v=>pt+(CH-pt-pb)*(1-(v-y0)/(y1-y0));
-  const pa=A.map((v,q)=>v==null?null:[X(q),Y(v)]).filter(Boolean),pb2=B.map((v,q)=>v==null?null:[X(q),Y(v)]).filter(Boolean);
-  let c=`<svg viewBox="0 0 ${CW} ${CH}" width="100%"><defs><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EC0000" stop-opacity=".25"/><stop offset="1" stop-color="#EC0000" stop-opacity="0"/></linearGradient></defs>`;
-  for(let q=0;q<=4;q++){const v=y0+(y1-y0)*q/4;c+=`<line x1="${px}" x2="${CW-px}" y1="${Y(v)}" y2="${Y(v)}" stroke="#EEF0F3"/><text x="${px-4}" y="${Y(v)+3}" font-size="${11*k2}" text-anchor="end" fill="#6B7280">${v.toFixed(1)}</text>`}
-  let pm=-1;ix.forEach((x,q)=>{const mm=new Date(W[x]+'T00:00:00').getMonth();if(mm!==pm){pm=mm;c+=`<text x="${X(q)}" y="${CH-8}" font-size="${10*k2}" text-anchor="middle" fill="#6B7280">${MN[mm]}</text><line x1="${X(q)}" x2="${X(q)}" y1="${pt}" y2="${CH-pb}" stroke="#F3F4F6"/>`}});
-  if(pb2.length>1)c+=`<path d="${smP(pb2)}" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="5 4"/>`;
-  if(pa.length>1)c+=`<path d="${smP(pa)} L${pa[pa.length-1][0]},${CH-pb} L${pa[0][0]},${CH-pb} Z" fill="url(#gM)"/><path d="${smP(pa)}" fill="none" stroke="#EC0000" stroke-width="2.6"/>`;
-  if(pa.length){const p=pa[pa.length-1];c+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff" stroke="#B30000" stroke-width="2.5"/><text x="${p[0]-6}" y="${p[1]-10}" font-size="${11*k2}" font-weight="700" text-anchor="end" fill="#1F2933">${f2(A[A.length-1])}</text>`}
-  $('msc1').innerHTML=c+'</svg>';$('mst1').textContent=`Market Share Telkomsel mingguan 2026 — ${L} (%)`;
-  hook($('msc1'),ix.length,f=>Math.round((f*CW-px)/((CW-2*px)/(n-1))),q=>{const x=ix[q],y=ly(x),o=M.ms[k];return`<b>${dl(W[x])}</b><br>Tsel: <b>${f2(o.tsel[x])}</b> · IOH: ${f2(o.ioh&&o.ioh[x])} · XL: ${f2(o.xl&&o.xl[x])}<br>WoW: <span style="color:${cg(dpp(o.tsel[x],o.tsel[x-1]))}">${dpp(o.tsel[x],o.tsel[x-1])==null?'n/a':dpp(o.tsel[x],o.tsel[x-1]).toFixed(2).replace('.',',')+' pp'}</span>${y<0?'':` · ${dl(W[y])}: ${f2(o.tsel[y])}`}`});
-  // grafik gross add 2026 bertumpuk
-  const jx=G.map((w,x)=>x).filter(x=>G[x]>='2026-01-01'&&x<=j),m2=Math.max(1,...jx.map(x=>g.tsel[x]+g.ioh[x]+g.xlplus[x]))*1.1,bw=(CW-2*px)/Math.max(jx.length,1),Y2=v=>pt+(CH-pt-pb)*(1-v/m2);
-  let c2=`<svg viewBox="0 0 ${CW} ${CH}" width="100%">`;for(let q=0;q<=4;q++){const v=m2/4*q;c2+=`<line x1="${px}" x2="${CW-px}" y1="${Y2(v)}" y2="${Y2(v)}" stroke="#EEF0F3"/><text x="${px-4}" y="${Y2(v)+3}" font-size="${9*k2}" text-anchor="end" fill="#6B7280">${cpt(v)}</text>`}
-  pm=-1;jx.forEach((x,q)=>{const x0=px+bw*q+bw*.15,w=bw*.7;let b=0;[['tsel','#EC0000'],['ioh','#F59E0B'],['xlplus','#2563EB']].forEach(([o,cl])=>{const v=g[o][x];if(v>0)c2+=`<rect x="${x0}" y="${Y2(b+v)}" width="${w}" height="${Y2(b)-Y2(b+v)}" fill="${cl}" fill-opacity="${x===j?1:.8}"/>`;b+=v});
-   const mm=new Date(G[x]+'T00:00:00').getMonth();if(mm!==pm){pm=mm;c2+=`<text x="${x0+w/2}" y="${CH-8}" font-size="${10*k2}" text-anchor="middle" fill="#6B7280">${MN[mm]}</text>`}});
-  $('msc2').innerHTML=c2+'</svg>';$('mst2').textContent=`Gross Add mingguan 2026 — ${L} (Tsel vs pesaing)`;
-  hook($('msc2'),jx.length,f=>Math.floor((f*CW-px)/bw),q=>{const x=jx[q],T=g.tsel[x]+g.ioh[x]+g.xlplus[x];return`<b>Minggu ${dl(G[x])}</b><br>Tsel: <b>${nf(g.tsel[x])}</b> · IOH: ${nf(g.ioh[x])} · XL+: ${nf(g.xlplus[x])}<br>Share Tsel: <b>${f2(T?g.tsel[x]/T*100:null)}</b>`});
-  // tabel ringkasan seperti Summary_City
+ const dpp=(a,b)=>a==null||b==null?null:a-b,ar=v=>v==null?'':v>=0?'↑':'↓',pp=v=>v==null?'n/a':(v>=0?'+':'')+v.toFixed(2).replace('.',',')+' pp';
+ const ppf=v=>v==null?'<span class=na>n/a</span>':`<span class="${v>=0?'up':'dn'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(2).replace('.',',')} pp</span>`;
+ const gt=(g,j)=>g.tsel[j]+g.ioh[j]+g.xlplus[j],gsh=(g,j,o='tsel')=>{if(j<0)return null;const T=gt(g,j);return T?g[o][j]/T*100:null};
+ const kids=k=>{const [l,n]=k.split('|');return l==='branch'?keys.filter(x=>x.startsWith('cluster|')):l==='cluster'?keys.filter(x=>x.startsWith('kab|')&&cof(x)===n):[k]};
+ // sparkline putih di kartu warna
+ const spk=(v,bars)=>{v=v.filter(x=>x!=null);if(v.length<2)return'';const lo=Math.min(...v),hi=Math.max(...v),r=hi-lo||1,X=i=>i*92/(v.length-1),Y=x=>42-(x-lo)/r*36;
+  if(bars)return`<svg viewBox="0 0 92 46">${v.map((x,i)=>`<rect x="${i*92/v.length+1}" y="${Y(x)}" width="${92/v.length-3}" height="${46-Y(x)}" fill="#fff" opacity=".85"/>`).join('')}</svg>`;
+  const p=v.map((x,i)=>[X(i),Y(x)]);return`<svg viewBox="0 0 92 46"><path d="${smP(p)} L92,46 L0,46 Z" fill="#fff" opacity=".25"/><path d="${smP(p)}" fill="none" stroke="#fff" stroke-width="2"/></svg>`};
+ // grafik area dengan label kotak (gaya template)
+ function area(el,xs,ser,fmtv,tip,every){const mob=innerWidth<700,CW=mob?600:1000,CH=mob?380:330,px=42,pt=22,pb=30,k2=mob?1.5:1,n=Math.max(xs.length,2);
+  const all=ser.flatMap(s=>s.v).filter(v=>v!=null);let lo=Math.min(...all),hi=Math.max(...all),rg=Math.max(hi-lo,.2);const y0=lo-rg*.25,y1=hi+rg*.25;
+  const X=q=>px+(CW-px-14)*q/(n-1),Y=v=>pt+(CH-pt-pb)*(1-(v-y0)/(y1-y0));
+  let c=`<svg viewBox="0 0 ${CW} ${CH}" width="100%"><defs>${ser.map((s,z)=>`<linearGradient id="ga${el}${z}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.c}" stop-opacity=".35"/><stop offset="1" stop-color="${s.c}" stop-opacity=".03"/></linearGradient>`).join('')}</defs>`;
+  for(let q=0;q<=4;q++){const v=y0+(y1-y0)*q/4;c+=`<line x1="${px}" x2="${CW-14}" y1="${Y(v)}" y2="${Y(v)}" stroke="#F1F2F4"/><text x="${px-6}" y="${Y(v)+3}" font-size="${10*k2}" text-anchor="end" fill="#6B7280">${fmtv(v,1)}</text>`}
+  xs.forEach((x,q)=>{if(q%every===0||q===n-1)c+=`<text x="${X(q)}" y="${CH-9}" font-size="${10*k2}" text-anchor="middle" fill="#4B5563">${x}</text>`});
+  ser.forEach((s,z)=>{const p=s.v.map((v,q)=>v==null?null:[X(q),Y(v)]).filter(Boolean);if(p.length<2)return;c+=`<path d="${smP(p)} L${p[p.length-1][0]},${CH-pb} L${p[0][0]},${CH-pb} Z" fill="url(#ga${el}${z})"/><path d="${smP(p)}" fill="none" stroke="${s.c}" stroke-width="2.4"${s.d?' stroke-dasharray="6 4"':''}/>`});
+  ser.forEach(s=>s.v.forEach((v,q)=>{if(v==null||(q%every&&q!==n-1))return;const tx=fmtv(v),w=tx.length*6.2*k2+8;c+=`<rect x="${X(q)-w/2}" y="${Y(v)-8*k2}" width="${w}" height="${16*k2}" rx="3" fill="${s.c}"/><text x="${X(q)}" y="${Y(v)+4*k2}" font-size="${10*k2}" font-weight="700" text-anchor="middle" fill="#fff">${tx}</text>`}));
+  $(el).innerHTML=c+'</svg>';hook($(el),xs.length,f=>Math.round((f*CW-px)/((CW-px-14)/(n-1))),tip)}
+ function render(){const k=$('msent').value,i=+$('msweek').value,o=M.ms[k],s=o.tsel,g=M.ga[k],j=gi(i),L=nm(k);$('msbc').textContent=L;
+  const card=(bg,n,v,d,sv)=>`<div class="mk" style="background:${bg}"><div class="n">${n}</div><div class="v">${v}</div><div class="d">${d}</div>${sv}</div>`,last=(a,e,c)=>{const r=[];for(let x=Math.max(0,e-c+1);x<=e;x++)r.push(a[x]);return r};
+  const gw=j>0?pct(g.tsel[j],g.tsel[j-1]):null,sw=j>0?dpp(gsh(g,j),gsh(g,j-1)):null;
+  $('mskpi').innerHTML=card('#EC0000',`Market Share Telkomsel · ${dl(W[i])}`,f2(s[i]),`${ar(dpp(s[i],s[i-1]))} ${pp(dpp(s[i],s[i-1]))} dari minggu lalu`,spk(last(s,i,12)))
+   +card('#06B6D4',`Gross Add Telkomsel · ${j<0?'–':dl(G[j])}`,j<0?'–':nf(g.tsel[j]),`${ar(gw)} ${gw==null?'n/a':(gw>=0?'+':'')+gw.toFixed(1).replace('.',',')+'%'} dari minggu lalu`,spk(j<0?[]:last(g.tsel,j,12)))
+   +card('#4CAF50','Share Gross Add Telkomsel',f2(gsh(g,j)),`${ar(sw)} ${pp(sw)} dari minggu lalu`,spk(j<0?[]:last(G.map((x,y)=>gsh(g,y)),j,10),1))
+   +card('#3B82F6','MS vs 1 Des 2025 (awal tahun)',pp(dpp(s[i],s[ID])),`Baseline 28 Apr 25: ${pp(dpp(s[i],s[IB]))}`,spk(last(s,i,26)));
+  // tren mingguan
+  const PS=[['12','12 Mgg'],['26','26 Mgg'],['y','2026']];$('msper').innerHTML=PS.map(([v,l])=>`<button class="${v===PER?'on':''}" data-p="${v}">${l}</button>`).join('');
+  $('msper').querySelectorAll('button').forEach(b=>b.onclick=()=>{PER=b.dataset.p;render()});
+  const ix=PER==='y'?W.map((w,x)=>x).filter(x=>W[x]>='2026-01-01'&&x<=i):W.map((w,x)=>x).filter(x=>x<=i&&x>i-+PER),ly=x=>W.indexOf(sh(W[x],-364)),ev=Math.max(1,Math.ceil(ix.length/12));
+  $('mschip').innerHTML=`<div class="chip"><i style="background:#EC0000">%</i><div><div class="l">Market Share Tsel</div><div class="v">${f2(s[i])}</div></div></div><div class="chip"><i style="background:#06B6D4">+</i><div><div class="l">Gross Add Tsel (${ix.length} mgg)</div><div class="v">${nf(G.map((x,y)=>y).filter(y=>y<=j&&y>j-ix.length).reduce((a,y)=>a+g.tsel[y],0))}</div></div></div>`;
+  $('mst1').textContent=`Tren Market Share Mingguan — ${L}`;$('mslg').innerHTML='<span><i style="background:#EC0000"></i>Telkomsel '+W[i].slice(0,4)+'</span><span><i style="background:#9CA3AF"></i>Minggu yang sama tahun lalu</span>';
+  area('msc1',ix.map(x=>dl(W[x]).slice(0,-3)),[{c:'#9CA3AF',v:ix.map(x=>{const y=ly(x);return y<0?null:s[y]}),d:1},{c:'#EC0000',v:ix.map(x=>s[x])}],(v,a)=>a?v.toFixed(1):v.toFixed(1).replace('.',','),q=>{const x=ix[q],y=ly(x);return`<b>${dl(W[x])}</b><br>Tsel: <b>${f2(s[x])}</b> · IOH: ${f2(o.ioh&&o.ioh[x])} · XL: ${f2(o.xl&&o.xl[x])}<br>WoW: ${pp(dpp(s[x],s[x-1]))}${y<0?'':` · ${dl(W[y])}: ${f2(s[y])}`}`},ev);
+  // komposisi market share (pie)
+  const cs=[['Telkomsel','#EC0000',s[i]],['IOH','#F59E0B',o.ioh&&o.ioh[i]],['XL','#3B82F6',o.xl&&o.xl[i]]],sm=cs.reduce((a,c)=>a+(c[2]||0),0);if(sm<100)cs.push(['Lainnya','#CBD5E1',100-sm]);
+  let a0=-Math.PI/2,pie='<svg viewBox="0 0 220 200" width="100%" style="max-width:260px;display:block;margin:14px auto">';cs.forEach(([l,c,v])=>{if(!v)return;const a1=a0+v/Math.max(sm,100)*2*Math.PI,lg=a1-a0>Math.PI?1:0;pie+=`<path d="M110,100 L${110+90*Math.cos(a0)},${100+90*Math.sin(a0)} A90,90 0 ${lg} 1 ${110+90*Math.cos(a1)},${100+90*Math.sin(a1)} Z" fill="${c}" stroke="#fff" stroke-width="2"/>`;a0=a1});
+  $('mspie').innerHTML=pie+'</svg>';$('mspr').innerHTML=cs.map(([l,c,v])=>`<div class="pr"><span>${l}</span><b>${f2(v)}</b></div><div class="pb"><i style="width:${v||0}%;background:${c}"></i></div>`).join('');
+  // gross add: angka per sub-wilayah + batang mingguan
+  $('mst2').textContent=`Gross Add Mingguan — ${L}`;$('msgsub').textContent=j<0?'':`minggu ${dl(G[j])}`;
+  const cc=['#3B82F6','#06B6D4','#4CAF50','#8B5CF6','#F59E0B'];$('msdist').innerHTML=kids(k).map((q,z)=>{const b=M.ga[q];return`<div><div class="v" style="color:${cc[z%cc.length]}">${j<0?'–':nf(b.tsel[j])}</div><div class="l">${nm(q).replace(/^(Cluster|Branch) /,'')}</div><div class="l">share ${f2(gsh(b,j))}</div></div>`}).join('');
+  const jx=G.map((w,x)=>x).filter(x=>x<=j&&(PER==='y'?G[x]>='2026-01-01':x>j-+PER)),mob=innerWidth<700,CW=mob?600:1000,CH=mob?320:260,px=42,pt=14,pb=28,k2=mob?1.5:1,m2=Math.max(1,...jx.map(x=>gt(g,x)))*1.1,bw=(CW-px-10)/Math.max(jx.length,1),Y2=v=>pt+(CH-pt-pb)*(1-v/m2);
+  let c2=`<svg viewBox="0 0 ${CW} ${CH}" width="100%">`;for(let q=0;q<=4;q++){const v=m2/4*q;c2+=`<line x1="${px}" x2="${CW-10}" y1="${Y2(v)}" y2="${Y2(v)}" stroke="#F1F2F4"/><text x="${px-6}" y="${Y2(v)+3}" font-size="${10*k2}" text-anchor="end" fill="#6B7280">${cpt(v)}</text>`}
+  const ev2=Math.max(1,Math.ceil(jx.length/12));jx.forEach((x,q)=>{const x0=px+bw*q+bw*.18,w=bw*.64;let b=0;[['tsel','#EC0000'],['ioh','#F59E0B'],['xlplus','#3B82F6']].forEach(([op,cl])=>{const v=g[op][x];if(v>0)c2+=`<rect x="${x0}" y="${Y2(b+v)}" width="${w}" height="${Y2(b)-Y2(b+v)}" fill="${cl}" opacity="${x===j?1:.85}"/>`;b+=v});if(q%ev2===0||q===jx.length-1)c2+=`<text x="${x0+w/2}" y="${CH-9}" font-size="${10*k2}" text-anchor="middle" fill="#4B5563">${dl(G[x]).slice(0,-3)}</text>`});
+  $('msc2').innerHTML=c2+'</svg>';hook($('msc2'),jx.length,f=>Math.floor((f*CW-px)/bw),q=>{const x=jx[q];return`<b>Minggu ${dl(G[x])}</b><br>Tsel: <b>${nf(g.tsel[x])}</b> · IOH: ${nf(g.ioh[x])} · XL+: ${nf(g.xlplus[x])}<br>Share Tsel: <b>${f2(gsh(g,x))}</b>`});
+  // donat share gross add
+  const don=(l,c,v,pv)=>{const r=34,C=2*Math.PI*r,d=v==null?0:v/100*C;return`<div><div class="t" style="color:${c}">${l}</div><svg viewBox="0 0 90 90" width="96"><circle cx="45" cy="45" r="${r}" fill="none" stroke="#EEF0F3" stroke-width="9"/><circle cx="45" cy="45" r="${r}" fill="none" stroke="${c}" stroke-width="9" stroke-dasharray="${d} ${C}" transform="rotate(-90 45 45)" stroke-linecap="round"/><text x="45" y="49" font-size="13" font-weight="700" text-anchor="middle" fill="#1F2933">${v==null?'–':v.toFixed(1).replace('.',',')+'%'}</text></svg><div class="l" style="font-size:11px">${pp(dpp(v,pv))}</div></div>`};
+  $('msgw').textContent=j<0?'':`minggu ${dl(G[j])}`;$('msdon').innerHTML=don('TELKOMSEL','#EC0000',gsh(g,j),j>0?gsh(g,j-1):null)+don('IOH','#F59E0B',gsh(g,j,'ioh'),j>0?gsh(g,j-1,'ioh'):null)+don('XL+','#3B82F6',gsh(g,j,'xlplus'),j>0?gsh(g,j-1,'xlplus'):null);
+  // tabel ringkasan
   const w5=[4,3,2,1,0].map(d=>i-d).filter(x=>x>=0),g4=[3,2,1,0].map(d=>j-d).filter(x=>x>=0);
   let h=`<tr><th>Wilayah</th>${w5.map(x=>`<th>MS ${dl(W[x])}</th>`).join('')}<th>WoW</th><th>MoM</th><th>vs Baseline 28 Apr 25</th><th>vs 1 Des 25</th>${g4.map(x=>`<th>GA Tsel ${dl(G[x])}</th>`).join('')}<th>Share GA Tsel</th></tr>`;
   keys.forEach(q=>{const a=M.ms[q].tsel,b=M.ga[q],lv=q.split('|')[0];h+=`<tr class="${lv==='branch'?'br':lv==='cluster'?'cl':''}"><td>${lv==='kab'?'\u00a0\u00a0':''}${nm(q)}</td>${w5.map(x=>`<td>${f2(a[x])}</td>`).join('')}<td>${ppf(dpp(a[i],a[i-1]))}</td><td>${ppf(dpp(a[i],a[i-4]))}</td><td>${ppf(dpp(a[i],a[IB]))}</td><td>${ppf(dpp(a[i],a[ID]))}</td>${g4.map(x=>`<td>${b?nf(b.tsel[x]):'–'}</td>`).join('')}<td>${b?f2(gsh(b,j)):'–'}</td></tr>`});
