@@ -129,7 +129,7 @@ body.lock header,body.lock main{display:none}
 <div class="mk4" id="mskpi"></div>
 <div class="mg2">
  <div class="card mc"><div class="ch"><h3 id="mst1">Tren Mingguan</h3><div style="display:flex;gap:10px;flex-wrap:wrap"><div class="seg" id="msop"></div><div class="seg" id="msper"></div></div></div><div class="chips" id="mschip"></div><div id="msc1"></div><div class="lg2" id="mslg"></div></div>
- <div class="card mc"><div class="ch"><h3>Komposisi Market Share</h3></div><div id="mspie"></div><div id="mspr"></div></div>
+ <div class="card mc" style="display:flex;flex-direction:column"><div class="ch"><h3>Komposisi Market Share</h3></div><div id="mspie" style="flex:1;min-height:220px;position:relative"></div><div id="mspr"></div></div>
 </div>
 <div class="mg2">
  <div class="card mc"><div class="ch"><h3 id="mst2">Gross Add Mingguan</h3><span class="sub" id="msgsub"></span></div><div class="dist" id="msdist"></div><div id="msc2"></div><div class="lg2"><span><i style="background:#EC0000"></i>Telkomsel</span><span><i style="background:#F59E0B"></i>IOH</span><span><i style="background:#3B82F6"></i>XL+</span></div></div>
@@ -358,7 +358,7 @@ addEventListener('scroll',chk);addEventListener('resize',chk);chk();}
   else area('msc1',xs,[{c:'#9CA3AF',v:ix.map(x=>{const y=ly(x);return y<0?null:sv[y]}),d:1},{c:OP1[2],v:ix.map(x=>sv[x])}],(v,a)=>a?v.toFixed(1):v.toFixed(1).replace('.',','),tp,ev);
   // komposisi market share (pie)
   const cs=[['Telkomsel','#EC0000',s[i]],['IOH','#F59E0B',o.ioh&&o.ioh[i]],['XL','#3B82F6',o.xl&&o.xl[i]]],sm=cs.reduce((a,c)=>a+(c[2]||0),0);if(sm<100)cs.push(['Lainnya','#CBD5E1',100-sm]);
-  let a0=-Math.PI/2,pie='<svg viewBox="0 0 220 200" width="100%" style="max-width:260px;display:block;margin:14px auto">';cs.forEach(([l,c,v])=>{if(!v)return;const a1=a0+v/Math.max(sm,100)*2*Math.PI,lg=a1-a0>Math.PI?1:0;pie+=`<path d="M110,100 L${110+90*Math.cos(a0)},${100+90*Math.sin(a0)} A90,90 0 ${lg} 1 ${110+90*Math.cos(a1)},${100+90*Math.sin(a1)} Z" fill="${c}" stroke="#fff" stroke-width="2"/>`;a0=a1});
+  let a0=-Math.PI/2,pie='<svg viewBox="0 0 220 200" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:10px 0;width:100%;height:calc(100% - 20px)">';cs.forEach(([l,c,v])=>{if(!v)return;const a1=a0+v/Math.max(sm,100)*2*Math.PI,lg=a1-a0>Math.PI?1:0;pie+=`<path d="M110,100 L${110+90*Math.cos(a0)},${100+90*Math.sin(a0)} A90,90 0 ${lg} 1 ${110+90*Math.cos(a1)},${100+90*Math.sin(a1)} Z" fill="${c}" stroke="#fff" stroke-width="2"/>`;a0=a1});
   $('mspie').innerHTML=pie+'</svg>';$('mspr').innerHTML=cs.map(([l,c,v])=>`<div class="pr"><span>${l}</span><b>${f2(v)}</b></div><div class="pb"><i style="width:${v||0}%;background:${c}"></i></div>`).join('');
   // gross add: angka per sub-wilayah + batang mingguan
   $('mst2').textContent=`Gross Add Mingguan — ${L}`;$('msgsub').textContent=j<0?'':`minggu ${dl(G[j])}`;
