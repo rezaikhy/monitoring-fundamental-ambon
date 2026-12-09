@@ -327,13 +327,13 @@ addEventListener('scroll',chk);addEventListener('resize',chk);chk();}
   if(bars)return`<svg viewBox="0 0 92 46">${v.map((x,i)=>`<rect x="${i*92/v.length+1}" y="${Y(x)}" width="${92/v.length-3}" height="${46-Y(x)}" fill="#fff" opacity=".85"/>`).join('')}</svg>`;
   const p=v.map((x,i)=>[X(i),Y(x)]);return`<svg viewBox="0 0 92 46"><path d="${smP(p)} L92,46 L0,46 Z" fill="#fff" opacity=".25"/><path d="${smP(p)}" fill="none" stroke="#fff" stroke-width="2"/></svg>`};
  // grafik area dengan label kotak (gaya template)
- function area(el,xs,ser,fmtv,tip,every,ln){const mob=innerWidth<700,CW=mob?600:1000,CH=(ln?440:330)*(mob?1.15:1),px=42,pt=22,pb=30,k2=mob?1.5:1,n=Math.max(xs.length,2),NL=ln?ser.length:1,HL=(CH-pt-pb)/NL;
-  // ln=true: tiap seri punya jalur (lane) & skala sendiri dalam satu grafik, supaya tren operator kecil tetap terlihat
+ function area(el,xs,ser,fmtv,tip,every,ln){const mob=innerWidth<700,CW=mob?600:1000,CH=330*(mob?1.15:1),px=42,pt=22,pb=30,k2=mob?1.5:1,n=Math.max(xs.length,2),HP=CH-pt-pb,HL=ln?HP*.42:HP,OF=z=>ln?HP*.29*z:0;
+  // ln=true: semua seri di satu area, tiap seri skala sendiri pada pita yang saling menumpuk sebagian, supaya tren operator kecil tetap terlihat
   const rng=v=>{v=v.filter(x=>x!=null);const lo=Math.min(...v),hi=Math.max(...v),rg=Math.max(hi-lo,ln?.05:.2);return[Math.max(0,lo-rg*(ln?.45:.25)),hi+rg*(ln?.55:.25)]};
   const R=ln?ser.map(s=>rng(s.v)):ser.map(()=>rng(ser.flatMap(s=>s.v)));
-  const X=q=>px+(CW-px-14)*q/(n-1),Y=(v,z)=>{const L=ln?z:0,[a,b]=R[z];return pt+HL*L+HL*(1-(v-a)/(b-a))},BOT=z=>pt+HL*((ln?z:0)+1);
-  let c=`<svg viewBox="0 0 ${CW} ${CH}" width="100%"><defs>${ser.map((s,z)=>`<linearGradient id="ga${el}${z}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.c}" stop-opacity=".35"/><stop offset="1" stop-color="${s.c}" stop-opacity=".03"/></linearGradient>`).join('')}</defs>`;
-  if(ln)ser.forEach((s,z)=>{const[a,b]=R[z];c+=`<line x1="${px}" x2="${CW-14}" y1="${BOT(z)}" y2="${BOT(z)}" stroke="#E5E7EB"/>${z?'':`<line x1="${px}" x2="${CW-14}" y1="${pt}" y2="${pt}" stroke="#E5E7EB"/>`}<text x="${px-6}" y="${pt+HL*z+10*k2}" font-size="${10*k2}" text-anchor="end" fill="#6B7280">${fmtv(b,1)}</text><text x="${px-6}" y="${BOT(z)-3}" font-size="${10*k2}" text-anchor="end" fill="#6B7280">${fmtv(a,1)}</text><text x="${px+6}" y="${pt+HL*z+13*k2}" font-size="${11*k2}" font-weight="700" fill="${s.c}">${s.n||''}</text>`});
+  const X=q=>px+(CW-px-14)*q/(n-1),Y=(v,z)=>{const[a,b]=R[z];return pt+OF(z)+HL*(1-(v-a)/(b-a))},BOT=z=>CH-pb;
+  let c=`<svg viewBox="0 0 ${CW} ${CH}" width="100%"><defs>${ser.map((s,z)=>`<linearGradient id="ga${el}${z}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.c}" stop-opacity="${ln?.18:.35}"/><stop offset="1" stop-color="${s.c}" stop-opacity="${ln?0:.03}"/></linearGradient>`).join('')}</defs>`;
+  if(ln)for(let q=0;q<=4;q++){const y=pt+HP*q/4;c+=`<line x1="${px}" x2="${CW-14}" y1="${y}" y2="${y}" stroke="#F1F2F4"/>`}
   else for(let q=0;q<=4;q++){const[a,b]=R[0],v=a+(b-a)*q/4;c+=`<line x1="${px}" x2="${CW-14}" y1="${Y(v,0)}" y2="${Y(v,0)}" stroke="#F1F2F4"/><text x="${px-6}" y="${Y(v,0)+3}" font-size="${10*k2}" text-anchor="end" fill="#6B7280">${fmtv(v,1)}</text>`}
   xs.forEach((x,q)=>{if(q%every===0||q===n-1)c+=`<text x="${X(q)}" y="${CH-9}" font-size="${10*k2}" text-anchor="middle" fill="#4B5563">${x}</text>`});
   ser.forEach((s,z)=>{const p=s.v.map((v,q)=>v==null?null:[X(q),Y(v,z)]).filter(Boolean);if(p.length<2)return;c+=`<path d="${smP(p)} L${p[p.length-1][0]},${BOT(z)} L${p[0][0]},${BOT(z)} Z" fill="url(#ga${el}${z})"/><path d="${smP(p)}" fill="none" stroke="${s.c}" stroke-width="2.4"${s.d?' stroke-dasharray="6 4"':''}/>`});
