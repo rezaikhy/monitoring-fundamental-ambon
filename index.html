@@ -73,6 +73,7 @@ body:not(.sbo) header,body:not(.sbo) main,body:not(.sbo) #pg-ms{padding-left:64p
 .pr{display:flex;justify-content:space-between;font-size:13px;padding:12px 0 6px;border-top:1px solid #EEF0F3}.pb{height:3px;background:#EEF0F3;border-radius:2px;margin-bottom:4px}.pb i{display:block;height:3px;border-radius:2px}
 .dist{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));text-align:center;padding:16px 18px 4px!important}.dist .v{font-size:20px;font-weight:600}.dist .l{font-size:12px;color:var(--mut)}
 .donuts{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding-top:16px!important}.donuts .t{font-size:12px;font-weight:600;margin-bottom:6px}
+#mstb{font-size:11.5px}#mstb th{white-space:normal;line-height:1.2;vertical-align:bottom}#mstb th,#mstb td{padding:5px 5px}#mstb td:first-child{white-space:nowrap}
 body.lock header,body.lock main{display:none}
 #lg0{display:none}body.lock #lg0{display:flex}
 #lg0{position:fixed;inset:0;align-items:center;justify-content:center;background:linear-gradient(120deg,#B30000,#EC0000);z-index:100;padding:16px}
@@ -135,7 +136,7 @@ body.lock header,body.lock main{display:none}
  <div class="card mc"><div class="ch"><h3 id="mst2">Gross Add Mingguan</h3><span class="sub" id="msgsub"></span></div><div class="dist" id="msdist"></div><div id="msc2"></div><div class="lg2"><span><i style="background:#EC0000"></i>Telkomsel</span><span><i style="background:#F59E0B"></i>IOH</span><span><i style="background:#3B82F6"></i>XL+</span></div></div>
  <div class="card mc"><div class="ch"><h3>Share Gross Add</h3><span class="sub" id="msgw"></span></div><div class="donuts" id="msdon"></div><div id="msdnote" style="font-size:12px;color:var(--mut);line-height:1.6;border-top:1px solid #EEF0F3;margin-top:14px;padding-top:12px"></div></div>
 </div>
-<div class="card mc"><div class="ch"><h3 id="mst3"></h3></div><div class="sc"><table id="mstb"></table></div></div>
+<div class="card mc"><div class="ch"><h3 id="mst3"></h3></div><div class="sc" style="max-height:none"><table id="mstb"></table></div></div>
 </section>
 <script>
 const START=(DATA,OUT)=>{
