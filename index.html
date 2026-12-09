@@ -124,7 +124,8 @@ body.lock header,body.lock main{display:none}
 </main>
 <section id="pg-ms" hidden>
 <div class="mh"><div><h2>Market Share &amp; Gross Add</h2><div class="bc">Branch Ambon <span>›</span> Market Share <span>›</span> <b id="msbc"></b></div></div>
-<div class="mf"><label>Wilayah<select id="msent"></select></label><label>Minggu<select id="msweek"></select></label></div></div>
+</div>
+<div class="bar" style="position:sticky;top:0;z-index:20"><div class="grp" id="mslv"><span class="lbl">Level</span></div><div class="grp"><span class="lbl">Pilih</span><select id="msent"></select></div><div class="grp"><span class="lbl">Minggu</span><select id="msweek"></select></div></div>
 <div class="mk4" id="mskpi"></div>
 <div class="mg2">
  <div class="card mc"><div class="ch"><h3 id="mst1">Tren Mingguan</h3><div class="seg" id="msper"></div></div><div class="chips" id="mschip"></div><div id="msc1"></div><div class="lg2" id="mslg"></div></div>
@@ -311,7 +312,8 @@ addEventListener('scroll',chk);addEventListener('resize',chk);chk();}
  const nm=k=>{const [l,n]=k.split('|');return (l==='branch'?'Branch ':l==='cluster'?'Cluster ':'')+n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())};
  const dl=s=>{const d=new Date(s+'T00:00:00Z');return d.getUTCDate()+' '+MN[d.getUTCMonth()]+' '+String(d.getUTCFullYear()).slice(2)};
  const order=['branch','cluster','kab'],cof=k=>(M.ent.find(e=>e[0]===k)||[,''])[1],keys=M.ent.map(e=>e[0]).sort((a,b)=>{const la=order.indexOf(a.split('|')[0]),lb=order.indexOf(b.split('|')[0]);if(la!==lb)return la-lb;return cof(a)<cof(b)?-1:cof(a)>cof(b)?1:a<b?-1:1});
- $('msent').innerHTML=keys.map(k=>`<option value="${k}">${k.startsWith('kab|')?'\u00a0\u00a0':''}${nm(k)}</option>`).join('');
+ let MLV='branch';const fillE=()=>{$('msent').innerHTML=keys.filter(k=>k.startsWith(MLV+'|')).map(k=>`<option value="${k}">${k.split('|')[1]}</option>`).join('')};fillE();
+ btn('mslv',[['branch','Total / Branch'],['cluster','Cluster'],['kab','City']],MLV,v=>{MLV=v;fillE();render()});
  $('msweek').innerHTML=W.map((w,i)=>`<option value="${i}">${dl(w)}</option>`).reverse().join('');
  const IB=W.indexOf('2025-04-28'),ID=W.indexOf('2025-12-01'),sh=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
  const gi=i=>{let j=G.indexOf(sh(W[i],-1));if(j<0)G.forEach((g,x)=>{if(g<=W[i])j=x});return j};
