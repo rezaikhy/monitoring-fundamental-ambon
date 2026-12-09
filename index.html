@@ -53,7 +53,7 @@ tr:hover td{background:#FFF1F1}.sc{max-height:460px;overflow:auto}.note{font-siz
 body.sbo{padding-left:230px}body:not(.sbo) #sb{transform:translateX(-100%)}body:not(.sbo) #sbt{display:block}
 body.lock #sb,body.lock #sbt{display:none}
 body:not(.sbo) header,body:not(.sbo) main,body:not(.sbo) #pg-ms{padding-left:64px}
-#pg-ms{max-width:1500px;margin:auto;padding:18px 28px}#pg-ms .card{text-align:center;padding:60px 20px;color:var(--mut)}#pg-ms h2{color:var(--ink);margin:0 0 6px}
+#pg-ms{max-width:1500px;margin:auto;padding:18px 28px}#pg-ms .card{margin-bottom:14px}#pg-ms td:first-child,#pg-ms th:first-child{text-align:left}#pg-ms .cl td{background:#FFF1F1;font-weight:600}#pg-ms .br td{background:#FEE2E2;font-weight:700}
 @media(max-width:900px){body.sbo{padding-left:0}#sb{box-shadow:4px 0 24px #0004}}
 body.lock header,body.lock main{display:none}
 #lg0{display:none}body.lock #lg0{display:flex}
@@ -104,7 +104,13 @@ body.lock header,body.lock main{display:none}
 <div class="card"><h3 id="t5"></h3><div class="sc"><table id="tm"></table></div></div>
 <div class="card" id="rvc"><h3 id="t6"></h3><div class="sc"><table id="tm2"></table></div></div>
 </main>
-<section id="pg-ms" hidden><div class="card"><h2>Market Share &amp; Gross Add</h2>Halaman ini sedang disiapkan. Data belum tersedia.</div></section>
+<section id="pg-ms" hidden>
+<div class="bar"><div class="grp"><span class="lbl">Wilayah</span><select id="msent"></select></div><div class="grp"><span class="lbl">Minggu</span><select id="msweek"></select></div></div>
+<div class="kpis" id="mskpi"></div>
+<div class="card"><h3 id="mst1"></h3><div class="leg"><span><i style="background:#EC0000"></i>Telkomsel</span><span><i style="background:#9CA3AF"></i>Minggu yang sama 2025 (garis putus)</span></div><div id="msc1"></div></div>
+<div class="card"><h3 id="mst2"></h3><div class="leg"><span><i style="background:#EC0000"></i>Telkomsel</span><span><i style="background:#F59E0B"></i>IOH</span><span><i style="background:#2563EB"></i>XL+</span></div><div id="msc2"></div></div>
+<div class="card"><h3 id="mst3"></h3><div class="sc"><table id="mstb"></table></div></div>
+</section>
 <script>
 const START=(DATA,OUT)=>{
 const MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
@@ -274,6 +280,53 @@ addEventListener('scroll',chk);addEventListener('resize',chk);chk();}
  let s=null;try{s=localStorage.getItem(K)}catch(e){}set(mob()?false:s!=='0');
  $('sbx').onclick=()=>set(false);$('sbt').onclick=()=>set(true);
  document.querySelectorAll('#sb nav a').forEach(a=>a.onclick=()=>{document.querySelectorAll('#sb nav a').forEach(x=>x.classList.toggle('on',x===a));const ms=a.dataset.pg==='ms';document.querySelector('main').hidden=ms;$('pg-ms').hidden=!ms;const h=document.querySelector('header h1'),p=document.querySelector('header p');h.dataset.fu=h.dataset.fu||h.textContent;h.textContent=ms?'Market Share & Gross Add · Branch Ambon':h.dataset.fu;p.hidden=ms;scrollTo(0,0);if(mob())set(false)});
+})();
+
+(function(){if(!DATA.ms)return;const M=DATA.ms,W=M.msw,G=M.gaw;
+ const nm=k=>{const [l,n]=k.split('|');return (l==='branch'?'Branch ':l==='cluster'?'Cluster ':'')+n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())};
+ const dl=s=>{const d=new Date(s+'T00:00:00');return d.getDate()+' '+MN[d.getMonth()]+' '+String(d.getFullYear()).slice(2)};
+ const order=['branch','cluster','kab'],keys=M.ent.map(e=>e[0]).sort((a,b)=>{const la=order.indexOf(a.split('|')[0]),lb=order.indexOf(b.split('|')[0]);if(la!==lb)return la-lb;const ca=M.ent.find(e=>e[0]===a)[1],cb=M.ent.find(e=>e[0]===b)[1];return ca<cb?-1:ca>cb?1:a<b?-1:1});
+ $('msent').innerHTML=keys.map(k=>`<option value="${k}">${k.startsWith('kab|')?'\u00a0\u00a0':''}${nm(k)}</option>`).join('');
+ $('msweek').innerHTML=W.map((w,i)=>`<option value="${i}">${dl(w)}</option>`).reverse().join('');
+ const IB=W.indexOf('2025-04-28'),ID=W.indexOf('2025-12-01');
+ const gi=i=>{const d=new Date(W[i]+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-1);const s=d.toISOString().slice(0,10);let j=G.indexOf(s);if(j<0){j=-1;G.forEach((g,x)=>{if(g<=W[i])j=x})}return j};
+ const f2=v=>v==null?'–':v.toFixed(2).replace('.',',')+'%',nf=v=>v==null?'–':Math.round(v).toLocaleString('id-ID');
+ const dpp=(a,b)=>a==null||b==null?null:a-b,ppf=v=>v==null?'<span class=na>n/a</span>':`<span class="${v>=0?'up':'dn'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(2).replace('.',',')} pp</span>`;
+ const gsh=(g,j)=>{if(j<0)return null;const T=g.tsel[j]+g.ioh[j]+g.xlplus[j];return T?g.tsel[j]/T*100:null};
+ function render(){const k=$('msent').value,i=+$('msweek').value,s=M.ms[k].tsel,g=M.ga[k],j=gi(i),L=nm(k);
+  const kp=(n,v,d)=>`<div class="kpi"><div class="n">${n}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  $('mskpi').innerHTML=kp(`Market Share Tsel · ${dl(W[i])}`,f2(s[i]),`<span>WoW ${ppf(dpp(s[i],s[i-1]))}</span><span>MoM ${ppf(dpp(s[i],s[i-4]))}</span>`)
+   +kp('vs 1 Des 2025 (awal tahun)',ppf(dpp(s[i],s[ID])),`<span>1 Des 25: ${f2(s[ID])}</span>`)
+   +kp('vs Baseline 28 Apr 2025',ppf(dpp(s[i],s[IB])),`<span>Baseline: ${f2(s[IB])}</span>`)
+   +kp(`Gross Add Tsel · ${j<0?'–':dl(G[j])}`,j<0?'–':nf(g.tsel[j]),`<span>WoW ${pf(j>0?pct(g.tsel[j],g.tsel[j-1]):null)}</span>`)
+   +kp('Share Gross Add Tsel',f2(gsh(g,j)),`<span>WoW ${ppf(j>0?dpp(gsh(g,j),gsh(g,j-1)):null)}</span>`);
+  // grafik market share 2026 (s.d. minggu terpilih) vs minggu yang sama 2025
+  const ix=W.map((w,x)=>x).filter(x=>W[x]>='2026-01-01'&&x<=i),ly=x=>{const d=new Date(W[x]+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-364);return W.indexOf(d.toISOString().slice(0,10))};
+  const mob=innerWidth<700,CW=mob?560:1160,CH=mob?360:300,px=30,pt=24,pb=mob?40:30,k2=mob?1.7:1,n=Math.max(ix.length,2);
+  const A=ix.map(x=>s[x]),B=ix.map(x=>{const y=ly(x);return y<0?null:s[y]}),vs=[...A,...B].filter(v=>v!=null),lo=Math.min(...vs),hi=Math.max(...vs),rg=Math.max(hi-lo,.5),y0=lo-rg*.3,y1=hi+rg*.2;
+  const X=q=>px+(CW-2*px)*q/(n-1),Y=v=>pt+(CH-pt-pb)*(1-(v-y0)/(y1-y0));
+  const pa=A.map((v,q)=>v==null?null:[X(q),Y(v)]).filter(Boolean),pb2=B.map((v,q)=>v==null?null:[X(q),Y(v)]).filter(Boolean);
+  let c=`<svg viewBox="0 0 ${CW} ${CH}" width="100%"><defs><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EC0000" stop-opacity=".25"/><stop offset="1" stop-color="#EC0000" stop-opacity="0"/></linearGradient></defs>`;
+  for(let q=0;q<=4;q++){const v=y0+(y1-y0)*q/4;c+=`<line x1="${px}" x2="${CW-px}" y1="${Y(v)}" y2="${Y(v)}" stroke="#EEF0F3"/><text x="${px-4}" y="${Y(v)+3}" font-size="${11*k2}" text-anchor="end" fill="#6B7280">${v.toFixed(1)}</text>`}
+  let pm=-1;ix.forEach((x,q)=>{const mm=new Date(W[x]+'T00:00:00').getMonth();if(mm!==pm){pm=mm;c+=`<text x="${X(q)}" y="${CH-8}" font-size="${10*k2}" text-anchor="middle" fill="#6B7280">${MN[mm]}</text><line x1="${X(q)}" x2="${X(q)}" y1="${pt}" y2="${CH-pb}" stroke="#F3F4F6"/>`}});
+  if(pb2.length>1)c+=`<path d="${smP(pb2)}" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="5 4"/>`;
+  if(pa.length>1)c+=`<path d="${smP(pa)} L${pa[pa.length-1][0]},${CH-pb} L${pa[0][0]},${CH-pb} Z" fill="url(#gM)"/><path d="${smP(pa)}" fill="none" stroke="#EC0000" stroke-width="2.6"/>`;
+  if(pa.length){const p=pa[pa.length-1];c+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff" stroke="#B30000" stroke-width="2.5"/><text x="${p[0]-6}" y="${p[1]-10}" font-size="${11*k2}" font-weight="700" text-anchor="end" fill="#1F2933">${f2(A[A.length-1])}</text>`}
+  $('msc1').innerHTML=c+'</svg>';$('mst1').textContent=`Market Share Telkomsel mingguan 2026 — ${L} (%)`;
+  hook($('msc1'),ix.length,f=>Math.round((f*CW-px)/((CW-2*px)/(n-1))),q=>{const x=ix[q],y=ly(x),o=M.ms[k];return`<b>${dl(W[x])}</b><br>Tsel: <b>${f2(o.tsel[x])}</b> · IOH: ${f2(o.ioh&&o.ioh[x])} · XL: ${f2(o.xl&&o.xl[x])}<br>WoW: <span style="color:${cg(dpp(o.tsel[x],o.tsel[x-1]))}">${dpp(o.tsel[x],o.tsel[x-1])==null?'n/a':dpp(o.tsel[x],o.tsel[x-1]).toFixed(2).replace('.',',')+' pp'}</span>${y<0?'':` · ${dl(W[y])}: ${f2(o.tsel[y])}`}`});
+  // grafik gross add 2026 bertumpuk
+  const jx=G.map((w,x)=>x).filter(x=>G[x]>='2026-01-01'&&x<=j),m2=Math.max(1,...jx.map(x=>g.tsel[x]+g.ioh[x]+g.xlplus[x]))*1.1,bw=(CW-2*px)/Math.max(jx.length,1),Y2=v=>pt+(CH-pt-pb)*(1-v/m2);
+  let c2=`<svg viewBox="0 0 ${CW} ${CH}" width="100%">`;for(let q=0;q<=4;q++){const v=m2/4*q;c2+=`<line x1="${px}" x2="${CW-px}" y1="${Y2(v)}" y2="${Y2(v)}" stroke="#EEF0F3"/><text x="${px-4}" y="${Y2(v)+3}" font-size="${9*k2}" text-anchor="end" fill="#6B7280">${cpt(v)}</text>`}
+  pm=-1;jx.forEach((x,q)=>{const x0=px+bw*q+bw*.15,w=bw*.7;let b=0;[['tsel','#EC0000'],['ioh','#F59E0B'],['xlplus','#2563EB']].forEach(([o,cl])=>{const v=g[o][x];if(v>0)c2+=`<rect x="${x0}" y="${Y2(b+v)}" width="${w}" height="${Y2(b)-Y2(b+v)}" fill="${cl}" fill-opacity="${x===j?1:.8}"/>`;b+=v});
+   const mm=new Date(G[x]+'T00:00:00').getMonth();if(mm!==pm){pm=mm;c2+=`<text x="${x0+w/2}" y="${CH-8}" font-size="${10*k2}" text-anchor="middle" fill="#6B7280">${MN[mm]}</text>`}});
+  $('msc2').innerHTML=c2+'</svg>';$('mst2').textContent=`Gross Add mingguan 2026 — ${L} (Tsel vs pesaing)`;
+  hook($('msc2'),jx.length,f=>Math.floor((f*CW-px)/bw),q=>{const x=jx[q],T=g.tsel[x]+g.ioh[x]+g.xlplus[x];return`<b>Minggu ${dl(G[x])}</b><br>Tsel: <b>${nf(g.tsel[x])}</b> · IOH: ${nf(g.ioh[x])} · XL+: ${nf(g.xlplus[x])}<br>Share Tsel: <b>${f2(T?g.tsel[x]/T*100:null)}</b>`});
+  // tabel ringkasan seperti Summary_City
+  const w5=[4,3,2,1,0].map(d=>i-d).filter(x=>x>=0),g4=[3,2,1,0].map(d=>j-d).filter(x=>x>=0);
+  let h=`<tr><th>Wilayah</th>${w5.map(x=>`<th>MS ${dl(W[x])}</th>`).join('')}<th>WoW</th><th>MoM</th><th>vs Baseline 28 Apr 25</th><th>vs 1 Des 25</th>${g4.map(x=>`<th>GA Tsel ${dl(G[x])}</th>`).join('')}<th>Share GA Tsel</th></tr>`;
+  keys.forEach(q=>{const a=M.ms[q].tsel,b=M.ga[q],lv=q.split('|')[0];h+=`<tr class="${lv==='branch'?'br':lv==='cluster'?'cl':''}"><td>${lv==='kab'?'\u00a0\u00a0':''}${nm(q)}</td>${w5.map(x=>`<td>${f2(a[x])}</td>`).join('')}<td>${ppf(dpp(a[i],a[i-1]))}</td><td>${ppf(dpp(a[i],a[i-4]))}</td><td>${ppf(dpp(a[i],a[IB]))}</td><td>${ppf(dpp(a[i],a[ID]))}</td>${g4.map(x=>`<td>${b?nf(b.tsel[x]):'–'}</td>`).join('')}<td>${b?f2(gsh(b,j)):'–'}</td></tr>`});
+  $('mstb').innerHTML=h;$('mst3').textContent=`Ringkasan Market Share & Gross Add Telkomsel · minggu ${dl(W[i])}`}
+ $('msent').onchange=render;$('msweek').onchange=render;render();
 })();
 };
 </script><script>
