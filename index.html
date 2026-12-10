@@ -149,7 +149,9 @@ const START=(DATA,OUT)=>{
 const MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const ITEMS=[['rech','RECH TRX ALL','rech'],['rech_rev','RECH REV ALL','rech'],['cvm','TRX CVM','cvm'],['cvm_rev','REV CVM','cvm'],['voice','TRX VOICE','voice'],['voice_rev','REV VOICE','voice'],['digital','TRX DIGITAL','digital'],['digital_rev','REV DIGITAL','digital'],['st_perdana','TRX ST PERDANA','st_perdana'],['so_perdana','TRX SO PERDANA','so_perdana'],['st_vf','TRX ST VF','st_vf'],['so_vf','TRX SO VF','so_vf'],['so_vf_rev','REV SO VF','so_vf']];
 const LV=[['branch','Total / Branch'],['cluster','Cluster'],['kabupaten','Kabupaten'],['tap','TAP'],['sf','SF / Sales Force']];
-const NMO=DATA.months.length-12; // bulan 2026 yang ada (Des = MTD bila DATA.cur)
+const NMO=DATA.months.length-12;const MN0=[...MN];
+// bulan MTD: label tanggal (mis. "05 Des") di semua grafik/judul 2026; pembanding 2025 tetap pakai MN0
+if(DATA.cur){const g=/MTD (\d+) /.exec(DATA.cur.label);if(g)MN[DATA.cur.mi-12]=g[1].padStart(2,'0')+' '+MN0[DATA.cur.mi-12]} // bulan 2026 yang ada (Des = MTD bila DATA.cur)
 const S={lv:'branch',ent:'AMBON',m:NMO-1,it:'rech',md:'tot',pn:'5'};
 const $=i=>document.getElementById(i);
 const isRev=k=>k.endsWith('_rev');
@@ -178,7 +180,7 @@ function renderTB(){
  const box=$('tbc');box.style.display='';
  const forced=S.lv==='sf'&&S.ent==='NON PJP';if(forced)$('tbs').value='NON';const np=$('tbs').value==='NON',PL=np?'Outlet NON PJP':'Outlet PJP',ci=LK[S.lv],br=S.lv==='branch',tn=br?null:OUT.t[{3:'cl',4:'kab',6:'tap',7:'sf'}[ci]],m=S.m,ii=ITEMS.findIndex(x=>x[0]===S.it),L=ITEMS[ii][1],z=$('zc').checked;
  const rows=[];for(const o of OUT.o){if((!br&&tn[o[ci]]!==S.ent)||(np?o[9]:!o[9]))continue;const v=o[8],c=v[ii*NMO+m],p=m>0?v[ii*NMO+m-1]:null;rows.push({o,c,p})}
- TBR={tt:null,tbm:null};const rk=(a,g)=>(TBR[g]=a,a.map((r,j)=>`<tr data-g="${g}" data-i="${j}" style="cursor:help"><td>${r.o[0]}</td><td><span class="oln" title="Klik: trend outlet 2026">${r.o[2]}</span></td>${HASRS?`<td>${r.o[1]}</td>`:''}<td>${OUT.t.kec[r.o[5]]}</td><td>${OUT.t.tap[r.o[6]]}</td><td>${OUT.t.sf[r.o[7]].replace(/^SF-[A-Z]+-\d+-(SF-[A-Z]+ \d+-)?/,'')}</td><td><b>${fmt(r.c,it0())}</b></td><td>${r.p===0&&r.c>0?'<span style="color:#10B981;font-weight:600">Baru</span>':pf(r.p?pct(r.c,r.p):null)}</td></tr>`).join(''));
+ TBR={tt:null,tbm:null};const rk=(a,g)=>(TBR[g]=a,a.map((r,j)=>`<tr data-g="${g}" data-i="${j}" style="cursor:help"><td><span class="oln" title="Klik: trend outlet 2026">${r.o[0]}</span></td><td><span class="oln" title="Klik: trend outlet 2026">${r.o[2]}</span></td>${HASRS?`<td>${r.o[1]}</td>`:''}<td>${OUT.t.kec[r.o[5]]}</td><td>${OUT.t.tap[r.o[6]]}</td><td>${OUT.t.sf[r.o[7]].replace(/^SF-[A-Z]+-\d+-(SF-[A-Z]+ \d+-)?/,'')}</td><td><b>${fmt(r.c,it0())}</b></td><td>${r.p===0&&r.c>0?'<span style="color:#10B981;font-weight:600">Baru</span>':pf(r.p?pct(r.c,r.p):null)}</td></tr>`).join(''));
  const hd=`<tr><th>Outlet ID</th><th>Nama Outlet</th>${HASRS?'<th>RS</th>':''}<th>Kecamatan</th><th>TAP</th><th>SF</th><th>${L} ${MN[m]} 26</th><th>MoM vs ${m>0?MN[m-1]:'Des'}</th></tr>`;
  const top=[...rows].sort((a,b)=>b.c-a.c).slice(0,10),pool=z?rows:rows.filter(r=>r.c>0),bot=[...pool].sort((a,b)=>a.c-b.c).slice(0,10);
  $('tt').innerHTML=hd+rk(top,'tt');$('tbm').innerHTML=hd+rk(bot,'tbm');
@@ -207,7 +209,7 @@ function odShow(){const o=ODO,it=ODI,ii=ITEMS.findIndex(x=>x[0]===it),L=ITEMS[ii
  const vals=[...Array(NMO).keys()].map(i=>na&&i===DATA.cur.mi-12?null:v[ii*NMO+i]);
  const f=x=>x==null?'–':isRev(it)?cpt(x):Math.round(x).toLocaleString('id-ID');
  const ok=vals.filter(x=>x!=null),ytd=ok.reduce((a,b)=>a+b,0),best=ok.length?Math.max(...ok):null,bi=vals.indexOf(best),last=NMO-1,mom=pct(vals[last],vals[last-1]);
- const cur=i=>DATA.cur&&DATA.cur.mi-12===i?' (MTD)':'';
+ const cur=i=>DATA.cur&&DATA.cur.mi-12===i?' MTD':'';
  $('odsum').innerHTML=`<span>Total 2026<br><b>${f(ytd)}</b></span><span>Rata-rata/bulan<br><b>${f(ok.length?ytd/ok.length:null)}</b></span><span>Tertinggi<br><b>${f(best)}</b> ${bi>=0?MN[bi]:''}</span><span>${MN[last]}${cur(last)} vs ${MN[last-1]}<br><b style="color:${cg(mom)}">${mom==null?'n/a':(mom>=0?'+':'')+mom.toFixed(1).replace('.',',')+'%'}</b></span>`;
  area('odc',[...Array(NMO).keys()].map(i=>MN[i]+cur(i)),[{c:'#EC0000',v:vals}],(x,a)=>a?(isRev(it)?cpt(x):Math.round(x).toLocaleString('id-ID')):f(x),q=>`<b>${MN[q]} 2026${cur(q)}</b><br>${L}: <b>${f(vals[q])}</b>`+(q>0?`<br>MoM: ${vals[q]==null||!vals[q-1]?'n/a':(pct(vals[q],vals[q-1])>=0?'+':'')+pct(vals[q],vals[q-1]).toFixed(1).replace('.',',')+'%'}`:''),1);
  $('odt').textContent=`${L} · Jan–${MN[last]} 2026`}
@@ -268,10 +270,10 @@ function top3(s,it,L,m){const B=[...Array(NMO).keys()].map(i=>s[i+12]),A=[...Arr
  let y1=0,y0=0;for(let i=0;i<=m;i++){y1+=s[i+12]||0;y0+=s[i]||0}
  const st=(l,v,d)=>`<div><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`,P=p=>p==null?'<span class=na>n/a</span>':`<span class="${p>=0?'up':'dn'}">${p>=0?'↑':'↓'} ${Math.abs(p).toFixed(2)}%</span>`;
  $('ca').innerHTML=`<p class="mh">${L} — ${S.ent}</p><p class="ms">Tren Jan–Nov: 2026 (merah) vs 2025 (abu-abu) · bulan terpilih ${MN[m]}</p><div class="stats">`+
-  st(`${MN[m]} 2026`,fmt(B[m],it),P(mom[m])+' MoM')+st(`${MN[m]} 2025`,fmt(A[m],it),P(yoy[m])+' YoY')+st('YTD 2026',fmt(y1,it),P(pct(y1,y0))+' vs YTD 2025')+`</div>`+areaSVG(A,B,m,it);
+  st(`${MN[m]} 2026`,fmt(B[m],it),P(mom[m])+' MoM')+st(`${MN0[m]} 2025`,fmt(A[m],it),P(yoy[m])+' YoY')+st('YTD 2026',fmt(y1,it),P(pct(y1,y0))+' vs YTD 2025')+`</div>`+areaSVG(A,B,m,it);
  const mp=mom[m],yp=yoy[m],pv=s[m+11],fm=p=>p==null?'n/a':(p>=0?'+':'')+p.toFixed(2).replace('.',',')+'%';
  $('cb').innerHTML=`<div><span class="big">${fm(mp)}</span> ${arrow(mp)}<span class="dl">${fmt(pv,it)} → ${fmt(B[m],it)}</span></div><div class="lb">MoM · ${MN[m>0?m-1:11]} → ${MN[m]} 2026</div>`+sparkSVG(mom,m);
- $('cc').innerHTML=`<div><span class="big">${fm(yp)}</span> ${arrow(yp)}<span class="dl">${fmt(A[m],it)} → ${fmt(B[m],it)}</span></div><div class="lb">YoY · ${MN[m]} 2025 → ${MN[m]} 2026</div>`+barSVG(yoy,m);hookTop3(s,it,A,B,mom,yoy)}
+ $('cc').innerHTML=`<div><span class="big">${fm(yp)}</span> ${arrow(yp)}<span class="dl">${fmt(A[m],it)} → ${fmt(B[m],it)}</span></div><div class="lb">YoY · ${MN0[m]} 2025 → ${MN[m]} 2026</div>`+barSVG(yoy,m);hookTop3(s,it,A,B,mom,yoy)}
 function render(){
  const it=S.it,L=ITEMS.find(x=>x[0]===it)[1],s=ser(S.lv,S.ent,it);const m=S.m,cur=s[m+12],prev=s[m+11],ly=s[m];
  const NM=S.md==='n2'?'2':'5';const mdl=S.md==='tot'?'':` · outlet ≥${NM} trx`;
@@ -292,7 +294,7 @@ function render(){
  if(q6.length>1)c1+=`<path d="${sm(q6)} L${q6[q6.length-1][0]},${H-pb} L${q6[0][0]},${H-pb} Z" fill="url(#gP)"/><path d="${sm(q6)}" fill="none" stroke="#34D399" stroke-width="2.4"/>`;
  idx.forEach(i=>{if(P6[i]!=null)c1+=`<circle cx="${X(i)}" cy="${Y(P6[i])}" r="${i===m?5.5:4}" fill="#fff" stroke="${i===m?'#059669':'#34D399'}" stroke-width="2"/><text x="${X(i)}" y="${Y(P6[i])-10}" font-size="${10*k}" font-weight="600" text-anchor="middle" fill="#1F2933">${f1(P6[i])}</text>`});
  c1+='</svg>';const pc=P6[m],dm=pc==null||pm(m)==null?null:pc-pm(m),dy=pc==null||P5[m]==null?null:pc-P5[m],cc=v=>v==null?'#9CA3AF':v>=0?'#10B981':'#EF4444',ar=v=>v==null?'':`<span style="color:${v>=0?'#10B981':'#EF4444'};font-size:15px;font-weight:700">${Math.abs(v).toFixed(1).replace('.',',')} pp ${v>=0?'↑':'↓'}</span>`;
- $('c1').innerHTML=`<div style="margin:2px 0 6px"><span style="font-size:30px;font-weight:800">${pc==null?'–':f1(pc)}</span> ${ar(dm)}<div style="font-size:13px;color:#6B7280">Penetrasi outlet PJP ≥${PN} trx · ${MN[m]} 2026 · MoM <b style="color:${cc(dm)}">${fpp(dm)}</b> · YoY <b style="color:${cc(dy)}">${fpp(dy)}</b> (${MN[m]} 2025: ${P5[m]==null?'n/a':f1(P5[m])})</div></div>`+c1;
+ $('c1').innerHTML=`<div style="margin:2px 0 6px"><span style="font-size:30px;font-weight:800">${pc==null?'–':f1(pc)}</span> ${ar(dm)}<div style="font-size:13px;color:#6B7280">Penetrasi outlet PJP ≥${PN} trx · ${MN[m]} 2026 · MoM <b style="color:${cc(dm)}">${fpp(dm)}</b> · YoY <b style="color:${cc(dy)}">${fpp(dy)}</b> (${MN0[m]} 2025: ${P5[m]==null?'n/a':f1(P5[m])})</div></div>`+c1;
  $('t1').textContent=`Penetrasi Outlet PJP ≥${PN} Trx — ${L} — ${S.ent} · 2026 vs 2025`;
  hook($('c1'),NMO,f=>Math.round((f*W-px)/((W-2*px)/(NMO-1))),i=>`<b>${MN[i]}</b><br>2026: <b>${P6[i]==null?'n/a':f1(P6[i])}</b><br>2025: ${P5[i]==null?'n/a':f1(P5[i])}<br>MoM: <span style="color:${cg(P6[i]==null||pm(i)==null?null:P6[i]-pm(i))}">${fpp(P6[i]==null||pm(i)==null?null:P6[i]-pm(i))}</span> · YoY: <span style="color:${cg(P6[i]==null||P5[i]==null?null:P6[i]-P5[i])}">${fpp(P6[i]==null||P5[i]==null?null:P6[i]-P5[i])}</span>`);
  top3(s,it,L,m);
@@ -301,11 +303,11 @@ function render(){
   const n5=DATA.levels[S.lv][e][base(it)+'_n'+NM],ou=DATA.levels[S.lv][e].outlet,pj=DATA.levels[S.lv][e].pjp[m+12],pc=DATA.levels[S.lv][e][base(it)+'_p'+NM][m+12];return{pj,pc,e,c:q[m+12],p:q[m+11],l:q[m],ytd,ytdl,n5:n5[m+12],ou:ou[m+12]}}).filter(r=>r.c!=null).sort((a,b)=>b.c-a.c);
  renderTB();
  $('t4').textContent=`Peringkat ${LV.find(x=>x[0]===S.lv)[1]} — ${L}${mdl} · ${MN[m]} 2026`;
- $('tb').innerHTML=`<tr><th>${LV.find(x=>x[0]===S.lv)[1]}</th><th>${MN[m]} 26</th><th>${m?MN[m-1]:'Des'} 26</th><th>MoM</th><th>${MN[m]} 25</th><th>YoY</th><th>YTD 2026</th><th>YTD 2025</th><th>YTD %</th><th>Outlet ≥${NM} trx</th><th>% dari outlet</th><th>Outlet PJP</th><th>Pen. PJP ≥${NM} (%)</th></tr>`+
+ $('tb').innerHTML=`<tr><th>${LV.find(x=>x[0]===S.lv)[1]}</th><th>${MN[m]} 26</th><th>${m?MN[m-1]:'Des'} 26</th><th>MoM</th><th>${MN0[m]} 25</th><th>YoY</th><th>YTD 2026</th><th>YTD 2025</th><th>YTD %</th><th>Outlet ≥${NM} trx</th><th>% dari outlet</th><th>Outlet PJP</th><th>Pen. PJP ≥${NM} (%)</th></tr>`+
   rows.map(r=>`<tr><td>${r.e}</td><td>${fmt(r.c,it)}</td><td>${fmt(r.p,it)}</td><td>${pf(pct(r.c,r.p))}</td><td>${fmt(r.l,it)}</td><td>${pf(pct(r.c,r.l))}</td><td>${fmt(r.ytd,it)}</td><td>${fmt(r.ytdl,it)}</td><td>${pf(pct(r.ytd,r.ytdl))}</td><td>${(r.n5||0).toLocaleString('id-ID')}</td><td>${r.ou?(r.n5/r.ou*100).toFixed(1)+'%':'–'}</td><td>${(r.pj||0).toLocaleString('id-ID')}</td><td><b>${r.pj?(r.pc/r.pj*100).toFixed(1)+'%':'–'}</b></td></tr>`).join('');
  // full matrix for selected entity: all 13 items
  $('t5').textContent=`${S.md==='tot'?'Total Trx':`Outlet ≥${NM} Trx Semua item`} — ${S.ent} · ${MN[m]} 2026 · Outlet PJP: ${(DATA.levels[S.lv][S.ent].pjp[m+12]||0).toLocaleString('id-ID')} dari ${(DATA.levels[S.lv][S.ent].outlet[m+12]||0).toLocaleString('id-ID')} outlet`;
- const mk=its=>`<tr><th>Item</th>`+idx.map(i=>`<th${i===m?' style="background:#B30000"':''}>${MN[i]} 26</th>`).join('')+`<th>MoM</th><th>${MN[m]} 25</th><th>YoY</th><th>PJP ≥2 trx</th><th>Pen. ≥2 (%)</th><th>PJP ≥5 trx</th><th>Pen. ≥5 (%)</th></tr>`+its.map(([k,l])=>{const q=ser(S.lv,S.ent,k);return`<tr><td>${l}</td>`+idx.map(i=>`<td${i===m?' style="font-weight:700;background:#FFF1F1"':''}>${fmt(q[i+12],k)}</td>`).join('')+`<td>${pf(pct(q[m+12],q[m+11]))}</td><td>${fmt(q[m],k)}</td><td>${pf(pct(q[m+12],q[m]))}</td>${pen(S.lv,S.ent,k,m)}</tr>`}).join('');
+ const mk=its=>`<tr><th>Item</th>`+idx.map(i=>`<th${i===m?' style="background:#B30000"':''}>${MN[i]} 26</th>`).join('')+`<th>MoM</th><th>${MN0[m]} 25</th><th>YoY</th><th>PJP ≥2 trx</th><th>Pen. ≥2 (%)</th><th>PJP ≥5 trx</th><th>Pen. ≥5 (%)</th></tr>`+its.map(([k,l])=>{const q=ser(S.lv,S.ent,k);return`<tr><td>${l}</td>`+idx.map(i=>`<td${i===m?' style="font-weight:700;background:#FFF1F1"':''}>${fmt(q[i+12],k)}</td>`).join('')+`<td>${pf(pct(q[m+12],q[m+11]))}</td><td>${fmt(q[m],k)}</td><td>${pf(pct(q[m+12],q[m]))}</td>${pen(S.lv,S.ent,k,m)}</tr>`}).join('');
  const sp=S.md==='tot',TI=ITEMS.filter(x=>!isRev(x[0])),RI=ITEMS.filter(x=>isRev(x[0]));
  $('tm').innerHTML=mk(sp?TI:ITEMS);$('rvc').style.display=sp?'':'none';
  if(sp){$('t6').textContent=`Total Revenue — ${S.ent} · ${MN[m]} 2026 · Outlet PJP: ${(DATA.levels[S.lv][S.ent].pjp[m+12]||0).toLocaleString('id-ID')} dari ${(DATA.levels[S.lv][S.ent].outlet[m+12]||0).toLocaleString('id-ID')} outlet`;$('tm2').innerHTML=mk(RI)}
@@ -313,11 +315,11 @@ function render(){
 btn('lv',LV,S.lv,v=>{S.lv=v;fillEnt();render()});
 btn('md',[['tot','Total Trx/Rev'],['n2','Outlet ≥2 Trx'],['n5','Outlet ≥5 Trx']],S.md,v=>{S.md=v;if(v!=='tot')S.pn=v.slice(1);render()});
 btn('mt',ITEMS.map(x=>[x[0],x[1]]),S.it,v=>{S.it=v;render()});
-$('mon').innerHTML=[...Array(NMO).keys()].map(i=>`<option value="${i}">${MN[i]} 2026${DATA.cur&&DATA.cur.mi===i+12?' ('+DATA.cur.label+')':''}</option>`).join('');$('mon').value=NMO-1;
+$('mon').innerHTML=[...Array(NMO).keys()].map(i=>`<option value="${i}">${MN0[i]} 2026${DATA.cur&&DATA.cur.mi===i+12?' ('+DATA.cur.label+')':''}</option>`).join('');$('mon').value=NMO-1;
 $('mon').onchange=e=>{S.m=+e.target.value;render()};
 {const FB=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],h=document.querySelector('header h1'),p=document.querySelector('header p');
- if(h)h.textContent=`Fundamental Branch Ambon · Januari – ${FB[NMO-1]} 2026${DATA.cur?' ('+MN[DATA.cur.mi-12]+' '+DATA.cur.label+')':''}`;
- if(p&&DATA.cur)p.textContent=`Sumber: FUNDAMENTAL 2025 S.D 2026 (Jan 2025–Nov 2026) · ${MN[DATA.cur.mi-12]} 2026: Performance RS dan Outlet Digipos PUMA (sheet Detail RS) + 5S Monitoring PUMA (ST Perdana) · MoM = vs bulan sebelumnya · YoY = vs bulan sama 2025`;}$('ent').onchange=e=>{S.ent=e.target.value;render()};
+ if(h)h.textContent=`Fundamental Branch Ambon · Januari – ${FB[NMO-1]} 2026${DATA.cur?' ('+MN0[DATA.cur.mi-12]+' '+DATA.cur.label+')':''}`;
+ if(p&&DATA.cur)p.textContent=`Sumber: FUNDAMENTAL 2025 S.D 2026 (Jan 2025–Nov 2026) · ${MN0[DATA.cur.mi-12]} 2026: Performance RS dan Outlet Digipos PUMA (sheet Detail RS) + 5S Monitoring PUMA (ST Perdana) · MoM = vs bulan sebelumnya · YoY = vs bulan sama 2025`;}$('ent').onchange=e=>{S.ent=e.target.value;render()};
 fillEnt();render();
 if(typeof window!=='undefined'){
 const hd=document.querySelector('header'),stk=document.getElementById('stk');
