@@ -145,7 +145,8 @@ body.lock header,body.lock main{display:none}
 </div>
 <div class="card mc"><div class="ch"><h3 id="mst3"></h3></div><div class="sc" style="max-height:none"><table id="mstb"></table></div></div>
 </section>
-<iframe id="pg-cp" src="campaign.html" title="Campaign WA Blast" hidden></iframe>
+<iframe id="pg-cp" title="Campaign WA Blast" hidden></iframe>
+<script>document.getElementById('pg-cp').src='campaign.html?t='+Date.now()</script>
 <script>
 const START=(DATA,OUT)=>{
 const MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
