@@ -92,6 +92,8 @@ body.lock header,body.lock main{display:none}
 #lg0 button{width:100%;padding:11px;border:0;border-radius:10px;background:var(--red);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
 #lg0 button:disabled{opacity:.6;cursor:wait}#lg0 .er{color:#B30000;font-size:12.5px;min-height:18px;margin-top:10px}
 .lo{flex:none;margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--red);display:grid;place-items:center;cursor:pointer;padding:0}.lo:hover{background:var(--red);color:#fff}.lo.hdr{border-color:#fff6;background:#fff2;color:#fff}.lo.hdr:hover{background:#fff;color:var(--red)}
+.ex{flex:none;margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid #fff6;background:#fff2;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}.ex:hover{background:#fff;color:#c8102e}.ex+.lo{margin-left:8px}
+@media print{@page{size:A4 landscape;margin:8mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff!important;padding-left:0!important}.ex,.lo,#sb,#sbt,#sbx,#tip,#lg0{display:none!important}#stk,.card h2,th{position:static!important;box-shadow:none!important}main{max-width:none!important;padding:8px 0!important}section,.card{break-inside:avoid}}
 </style></head><body class="lock">
 <div id="lg0"><form id="lgf" autocomplete="on"><div class="logo">T</div><h2>Fundamental Branch Ambon</h2><p>Masuk untuk membuka dashboard</p>
 <input id="lu" placeholder="Username" autocomplete="username" required><input id="lp" type="password" placeholder="Password" autocomplete="current-password" required>
@@ -100,7 +102,7 @@ body.lock header,body.lock main{display:none}
 <nav><a data-pg="fu" class="on"><b>1</b>Fundamental</a><a data-pg="ms"><b>2</b>Market Share &amp; Gross Add</a><a data-pg="cp"><b>3</b>Campaign</a></nav></aside>
 <button id="sbt" title="Tampilkan menu" aria-label="Tampilkan menu">&#9776;</button>
 
-<header><div class="logo">T</div><div><h1>Fundamental Branch Ambon · Januari – November 2026</h1><p>Sumber: FUNDAMENTAL 2025 S.D 2026.xlsx (Raw FU) · MoM = vs bulan sebelumnya · YoY = vs bulan sama 2025</p></div><button class="lo hdr" type="button" title="Keluar (logout)" aria-label="Keluar" onclick="doLogout()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></button></header>
+<header><div class="logo">T</div><div><h1>Fundamental Branch Ambon · Januari – November 2026</h1><p>Sumber: FUNDAMENTAL 2025 S.D 2026.xlsx (Raw FU) · MoM = vs bulan sebelumnya · YoY = vs bulan sama 2025</p></div><button class="ex" type="button" title="Export PDF" aria-label="Export PDF" onclick="exportPdf()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></button><button class="lo hdr" type="button" title="Keluar (logout)" aria-label="Keluar" onclick="doLogout()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></button></header>
 <div id="tip"></div>
 <main>
 <div id="stk">
@@ -459,4 +461,5 @@ if(typeof document!=='undefined'&&document.getElementById('lgf')){
   try{const r=await unlock(document.getElementById('lu').value,document.getElementById('lp').value);ss.set(SK,JSON.stringify({h:r.h,k:r.k,t:Date.now()}));enter(r)}
   catch(x){er.textContent=x.message||'Gagal masuk';bt.disabled=false;bt.textContent='Masuk'}})}
 </script>
+<script>function exportPdf(){const t=document.title,n="Dashboard Fundamental Ambon "+new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"}),f=document.getElementById("pg-cp");document.title=n;addEventListener("afterprint",()=>document.title=t,{once:true});if(f&&!f.hidden&&f.contentWindow){try{f.contentWindow.document.title=n;f.contentWindow.focus();f.contentWindow.print();return}catch(e){}}print()}</script>
 </body></html>
