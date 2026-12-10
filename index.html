@@ -51,7 +51,8 @@ tr:hover td{background:#FFF1F1}.sc{max-height:460px;overflow:auto}.note{font-siz
 #sbx,#sbt{border:0;background:none;cursor:pointer;font-size:20px;line-height:1;color:var(--mut);padding:4px 6px;border-radius:8px}#sbx{margin-left:auto}#sbx:hover{background:var(--bg)}
 #sbt{position:fixed;left:10px;top:10px;z-index:44;background:#fff;color:var(--red);box-shadow:0 1px 6px #0003;width:38px;height:38px;display:none}
 body.sbo{padding-left:230px}body:not(.sbo) #sb{transform:translateX(-100%)}body:not(.sbo) #sbt{display:block}
-body.lock #sb,body.lock #sbt{display:none}
+body.lock #sb,body.lock #sbt,body.lock #pg-cp{display:none}
+#pg-cp{display:block;width:100%;height:calc(100vh - 80px);border:0}#pg-cp[hidden]{display:none}
 body:not(.sbo) header,body:not(.sbo) main,body:not(.sbo) #pg-ms{padding-left:64px}
 #pg-ms{max-width:1500px;margin:auto;padding:18px 28px}#pg-ms .card{margin-bottom:14px}#pg-ms td:first-child,#pg-ms th:first-child{text-align:left}#pg-ms .cl td{background:#FFF1F1;font-weight:600}#pg-ms .br td{background:#FEE2E2;font-weight:700}
 @media(max-width:900px){body.sbo{padding-left:0}#sb{box-shadow:4px 0 24px #0004}}
@@ -95,7 +96,7 @@ body.lock header,body.lock main{display:none}
 <input id="lu" placeholder="Username" autocomplete="username" required><input id="lp" type="password" placeholder="Password" autocomplete="current-password" required>
 <button id="lb" type="submit">Masuk</button><div class="er" id="le"></div></form></div>
 <aside id="sb"><div class="sh"><div class="logo">T</div><span>Branch Ambon</span><button id="sbx" title="Sembunyikan menu" aria-label="Sembunyikan menu">&laquo;</button></div>
-<nav><a data-pg="fu" class="on"><b>1</b>Fundamental</a><a data-pg="ms"><b>2</b>Market Share &amp; Gross Add</a></nav></aside>
+<nav><a data-pg="fu" class="on"><b>1</b>Fundamental</a><a data-pg="ms"><b>2</b>Market Share &amp; Gross Add</a><a data-pg="cp"><b>3</b>Campaign</a></nav></aside>
 <button id="sbt" title="Tampilkan menu" aria-label="Tampilkan menu">&#9776;</button>
 
 <header><div class="logo">T</div><div><h1>Fundamental Branch Ambon · Januari – November 2026</h1><p>Sumber: FUNDAMENTAL 2025 S.D 2026.xlsx (Raw FU) · MoM = vs bulan sebelumnya · YoY = vs bulan sama 2025</p></div><button class="lo hdr" type="button" title="Keluar (logout)" aria-label="Keluar" onclick="doLogout()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></button></header>
@@ -144,6 +145,7 @@ body.lock header,body.lock main{display:none}
 </div>
 <div class="card mc"><div class="ch"><h3 id="mst3"></h3></div><div class="sc" style="max-height:none"><table id="mstb"></table></div></div>
 </section>
+<iframe id="pg-cp" src="campaign.html" title="Campaign WA Blast" hidden></iframe>
 <script>
 const START=(DATA,OUT)=>{
 const MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
@@ -342,7 +344,7 @@ addEventListener('scroll',chk);addEventListener('resize',chk);chk();}
  const set=o=>{b.classList.toggle('sbo',o);try{localStorage.setItem(K,o?'1':'0')}catch(e){}};
  let s=null;try{s=localStorage.getItem(K)}catch(e){}set(mob()?false:s!=='0');
  $('sbx').onclick=()=>set(false);$('sbt').onclick=()=>set(true);
- document.querySelectorAll('#sb nav a').forEach(a=>a.onclick=()=>{document.querySelectorAll('#sb nav a').forEach(x=>x.classList.toggle('on',x===a));const ms=a.dataset.pg==='ms';document.querySelector('main').hidden=ms;$('pg-ms').hidden=!ms;const h=document.querySelector('header h1'),p=document.querySelector('header p');h.dataset.fu=h.dataset.fu||h.textContent;h.textContent=ms?'Market Share & Gross Add · Branch Ambon':h.dataset.fu;p.hidden=ms;scrollTo(0,0);if(mob())set(false)});
+ document.querySelectorAll('#sb nav a').forEach(a=>a.onclick=()=>{document.querySelectorAll('#sb nav a').forEach(x=>x.classList.toggle('on',x===a));const ms=a.dataset.pg==='ms',cp=a.dataset.pg==='cp';document.querySelector('main').hidden=ms||cp;$('pg-cp').hidden=!cp;$('pg-ms').hidden=!ms;const h=document.querySelector('header h1'),p=document.querySelector('header p');h.dataset.fu=h.dataset.fu||h.textContent;h.textContent=ms?'Market Share & Gross Add · Branch Ambon':cp?'Campaign WA Blast · Branch Ambon · 01 – 09 Desember 2026':h.dataset.fu;p.hidden=ms||cp;scrollTo(0,0);if(mob())set(false)});
 })();
 
 (function(){self.area=area; // dipakai juga oleh jendela mini outlet

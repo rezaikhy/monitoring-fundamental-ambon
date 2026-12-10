@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campaign WA Blast · Branch Ambon</title>
+<style>
+:root{--red:#EC0000;--dred:#B30000;--ink:#1F2933;--mut:#6B7280;--bg:#F4F5F7;--card:#fff;--line:#E5E7EB}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);padding-left:230px}
+#sb{position:fixed;left:0;top:0;bottom:0;width:230px;background:#fff;box-shadow:2px 0 10px #0001}
+#sb .sh{display:flex;align-items:center;gap:10px;padding:16px 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+.logo{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+#sb nav{padding:10px 8px;display:flex;flex-direction:column;gap:4px}
+#sb nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px}
+#sb nav a.on{background:var(--red);color:#fff;font-weight:600}
+#sb nav a b{width:22px;height:22px;border-radius:6px;background:#0000000f;display:grid;place-items:center;font-size:12px}
+header{background:linear-gradient(100deg,var(--dred),var(--red));color:#fff;padding:18px 28px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:12px}
+main{padding:18px 28px;max-width:1500px;margin:auto}
+.bar,.card,.kpi{background:var(--card);border-radius:12px;box-shadow:0 1px 3px #0001}
+.bar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;margin-bottom:14px}
+.bar button{border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:20px;font-size:13px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}
+.kpi{padding:14px 16px;border-top:4px solid var(--red)}.kpi>span{font-size:12px;color:var(--mut)}.kpi div{font-size:26px;font-weight:700;margin-top:4px}
+.card{padding:14px 16px;margin-bottom:14px}.card h3{margin:0 0 10px;font-size:14px}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{background:var(--red);color:#fff}th:first-child,td:first-child{text-align:left}tfoot td{background:#FEE2E2;font-weight:700}
+.low{color:var(--dred);font-weight:700}
+.chart{display:flex;gap:10px;height:240px;align-items:stretch}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px;min-width:0}
+.col .st{width:100%;max-width:56px;display:flex;flex-direction:column-reverse;gap:2px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-bottom:8px}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.note{font-size:12px;color:var(--mut);line-height:1.6}
+@media(max-width:900px){body{padding-left:0}#sb{position:static;width:auto}main{padding:12px}.chart{gap:4px}.col{font-size:9px}}
+.emb #sb,.emb header{display:none}.emb body{padding-left:0}
+</style><script>if(self!==top)document.documentElement.classList.add("emb")</script></head><body>
+<aside id="sb"><div class="sh"><div class="logo">T</div><span>Branch Ambon</span></div>
+<nav><a href="https://rezaikhy.github.io/monitoring-fundamental-ambon/"><b>1</b>Fundamental</a><a href="https://rezaikhy.github.io/monitoring-fundamental-ambon/"><b>2</b>Market Share &amp; Gross Add</a><a class="on" aria-current="page"><b>3</b>Campaign</a></nav></aside>
+<header><h1>Campaign WA Blast · Branch Ambon · 01 – 09 Desember 2026</h1><p>Sumber: report harian WA Blast per cluster (tanggal 6 tidak ada data) · Target = WL harian dari sheet REKAP MONTLY</p></header>
+<main>
+<div class="bar" id="f" role="group" aria-label="Filter cluster"></div>
+<div class="kpis" id="k"></div>
+<div class="card"><h3>Pesan terkirim per hari</h3><div class="leg" id="lg"></div><div class="chart" id="ch"></div></div>
+<div class="card"><h3>Pencapaian per cluster</h3><div class="sc"><table id="t1"></table></div></div>
+<div class="card"><h3>Detail harian (terkirim · ACH%)</h3><div class="sc"><table id="t2"></table></div></div>
+<div class="card"><h3>Terkirim per paket yang ditawarkan</h3><div class="sc"><table id="t3"></table></div></div>
+<div class="card note">ACH% = terkirim ÷ target WL (8 hari eksekusi). Merah = di bawah 100%. Angka adalah pesan berstatus SENT; data sumber tidak memuat pesan gagal maupun pembelian paket.</div>
+</main>
+<script>
+const D={"rows": [[1, "AMBON", "SS Compete 50K 15GB ( LOW )", 95], [1, "KEPULAUAN TUAL", "SS Compete 50K 15GB ( LOW )", 2183], [1, "SERAM BARAT BURU", "SS Compete 50K 15GB ( LOW )", 1410], [2, "AMBON", "SS Reguler 50K 9GB (LOW)", 8000], [2, "KEPULAUAN TUAL", "SS Reguler 50K 9GB (LOW)", 4014], [2, "SERAM BARAT BURU", "SS Reguler 50K 9GB (LOW)", 4000], [3, "AMBON", "Voucher Juara", 8000], [3, "KEPULAUAN TUAL", "Voucher Juara", 4013], [3, "SERAM BARAT BURU", "Voucher Juara", 4000], [4, "AMBON", "Flash Sale (HIGH-Reguler)", 2498], [4, "KEPULAUAN TUAL", "Flash Sale (HIGH-Reguler)", 4013], [4, "SERAM BARAT BURU", "Flash Sale (HIGH-Reguler)", 4000], [5, "AMBON", "Flash Sale (HIGH-Reguler)", 8000], [5, "KEPULAUAN TUAL", "Flash Sale (HIGH-Reguler)", 4014], [5, "SERAM BARAT BURU", "Flash Sale (HIGH-Reguler)", 4000], [7, "AMBON", "Flash Sale (HIGH-Reguler)", 8000], [7, "KEPULAUAN TUAL", "Flash Sale (HIGH-Reguler)", 4014], [7, "SERAM BARAT BURU", "Flash Sale (HIGH-Reguler)", 4000], [8, "AMBON", "Flash Sale (HIGH-Reguler)", 8000], [8, "KEPULAUAN TUAL", "Flash Sale (HIGH-Reguler)", 4014], [8, "SERAM BARAT BURU", "Flash Sale (HIGH-Reguler)", 4000], [9, "AMBON", "SS Reguler 50K 9GB (LOW)", 8000], [9, "KEPULAUAN TUAL", "SS Reguler 50K 9GB (LOW)", 4014], [9, "SERAM BARAT BURU", "SS Reguler 50K 9GB (LOW)", 4000]], "unik": 84542};
+const C=[['AMBON','Ambon',95,'#EC0000'],['KEPULAUAN TUAL','Kepulauan Tual',2169,'#2563EB'],['SERAM BARAT BURU','Seram Barat Buru',1410,'#D97706']];
+const FULL={'AMBON':8000,'KEPULAUAN TUAL':4000,'SERAM BARAT BURU':4000};
+const wl=(c,d)=>d===1?c[2]:FULL[c[0]];
+const days=[...new Set(D.rows.map(r=>r[0]))].sort((a,b)=>a-b);
+const $=i=>document.getElementById(i),n=x=>x.toLocaleString('id-ID');
+const sum=f=>D.rows.filter(f).reduce((s,r)=>s+r[3],0);
+const pc=(a,t)=>{const p=a/t*100;return `<span class="${p<99.95?'low':''}">${p.toLocaleString('id-ID',{maximumFractionDigits:1})}%</span>`};
+const tbl=(h,rows,foot)=>`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody>`+(foot?`<tfoot><tr>${foot.map(x=>`<td>${x}</td>`).join('')}</tr></tfoot>`:'');
+let sel='';
+function draw(){
+ const cs=C.filter(c=>!sel||c[0]===sel),ok=r=>cs.some(c=>c[0]===r[1]);
+ const tot=sum(ok),target=c=>days.reduce((s,d)=>s+wl(c,d),0),tg=cs.reduce((s,c)=>s+target(c),0);
+ $('f').innerHTML=[['','Semua cluster'],...C].map(c=>`<button data-c="${c[0]}" aria-pressed="${c[0]===sel}">${c[1]}</button>`).join('');
+ $('k').innerHTML=[['Pesan terkirim',n(tot)],['Target 8 hari',n(tg)],['Pencapaian',pc(tot,tg)],['Rata-rata per hari',n(Math.round(tot/days.length))],...(sel?[]:[['Nomor pelanggan unik',n(D.unik)]])].map(k=>`<div class="kpi"><span>${k[0]}</span><div>${k[1]}</div></div>`).join('');
+ $('lg').innerHTML=cs.map(c=>`<span><i style="background:${c[3]}"></i>${c[1]}</span>`).join('');
+ const max=Math.max(...days.map(d=>sum(r=>r[0]===d&&ok(r))));
+ $('ch').innerHTML=days.map(d=>{const t=sum(r=>r[0]===d&&ok(r));return `<div class="col"><b>${n(t)}</b><div class="st">${cs.map(c=>{const v=sum(r=>r[0]===d&&r[1]===c[0]);return v?`<div style="height:${Math.max(1,v/max*190)}px;background:${c[3]}" title="${d} Des · ${c[1]}: ${n(v)}"></div>`:''}).join('')}</div><span>${d} Des</span></div>`}).join('');
+ $('t1').innerHTML=tbl(['Cluster','Target','Terkirim','Selisih','ACH%'],cs.map(c=>{const a=sum(r=>r[1]===c[0]),t=target(c);return[c[1],n(t),n(a),n(a-t),pc(a,t)]}),['Total',n(tg),n(tot),n(tot-tg),pc(tot,tg)]);
+ $('t2').innerHTML=tbl(['Tanggal',...cs.map(c=>c[1]),'Total'],days.map(d=>[d+' Des',...cs.map(c=>{const a=sum(r=>r[0]===d&&r[1]===c[0]);return a?n(a)+' · '+pc(a,wl(c,d)):'belum ada data'}),n(sum(r=>r[0]===d&&ok(r)))]));
+ const pk=[...new Set(D.rows.filter(ok).map(r=>r[2]))].sort((a,b)=>sum(r=>r[2]===b&&ok(r))-sum(r=>r[2]===a&&ok(r)));
+ $('t3').innerHTML=tbl(['Paket',...cs.map(c=>c[1]),'Total','Porsi'],pk.map(p=>{const t=sum(r=>r[2]===p&&ok(r));return[p,...cs.map(c=>n(sum(r=>r[2]===p&&r[1]===c[0]))),n(t),(t/tot*100).toFixed(1).replace('.',',')+'%']}),['Total',...cs.map(c=>n(sum(r=>r[1]===c[0]))),n(tot),'100%']);
+}
+$('f').onclick=e=>{const c=e.target.dataset.c;if(c!==undefined){sel=c;draw()}};
+draw();
+console.assert(sum(()=>true)===110282,'total tidak cocok');
+</script></body></html>
