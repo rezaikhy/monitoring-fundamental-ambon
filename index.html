@@ -74,6 +74,12 @@ body:not(.sbo) header,body:not(.sbo) main,body:not(.sbo) #pg-ms{padding-left:64p
 .dist{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));text-align:center;padding:16px 18px 4px!important}.dist .v{font-size:20px;font-weight:600}.dist .l{font-size:12px;color:var(--mut)}
 .donuts{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding-top:16px!important}.donuts .t{font-size:12px;font-weight:600;margin-bottom:6px}
 #mstb{font-size:11.5px}#mstb th{white-space:normal;line-height:1.2;vertical-align:bottom}#mstb th,#mstb td{padding:5px 5px}#mstb td:first-child{white-space:nowrap}
+.oln{color:#B30000;text-decoration:underline dotted;cursor:pointer}.oln:hover{text-decoration:underline}
+#od{position:fixed;inset:0;z-index:70;background:#0F172A80;display:none;align-items:center;justify-content:center;padding:12px}
+#od .box{background:#fff;border-radius:12px;width:min(820px,96vw);max-height:94vh;overflow:auto;box-shadow:0 12px 40px #0006;padding:16px 18px}
+#od .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}#od .hd h3{margin:0;font-size:16px}#od .sub{font-size:12px;color:#6B7280;margin-top:2px}
+#od .x{border:0;background:#F3F4F6;border-radius:8px;width:32px;height:32px;font-size:18px;cursor:pointer}
+#od .its{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}#od .sum{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#4B5563;margin:4px 0 2px}#od .sum b{color:#111827;font-size:14px}
 body.lock header,body.lock main{display:none}
 #lg0{display:none}body.lock #lg0{display:flex}
 #lg0{position:fixed;inset:0;align-items:center;justify-content:center;background:linear-gradient(120deg,#B30000,#EC0000);z-index:100;padding:16px}
@@ -172,7 +178,7 @@ function renderTB(){
  const box=$('tbc');box.style.display='';
  const forced=S.lv==='sf'&&S.ent==='NON PJP';if(forced)$('tbs').value='NON';const np=$('tbs').value==='NON',PL=np?'Outlet NON PJP':'Outlet PJP',ci=LK[S.lv],br=S.lv==='branch',tn=br?null:OUT.t[{3:'cl',4:'kab',6:'tap',7:'sf'}[ci]],m=S.m,ii=ITEMS.findIndex(x=>x[0]===S.it),L=ITEMS[ii][1],z=$('zc').checked;
  const rows=[];for(const o of OUT.o){if((!br&&tn[o[ci]]!==S.ent)||(np?o[9]:!o[9]))continue;const v=o[8],c=v[ii*NMO+m],p=m>0?v[ii*NMO+m-1]:null;rows.push({o,c,p})}
- TBR={tt:null,tbm:null};const rk=(a,g)=>(TBR[g]=a,a.map((r,j)=>`<tr data-g="${g}" data-i="${j}" style="cursor:help"><td>${r.o[0]}</td><td>${r.o[2]}</td>${HASRS?`<td>${r.o[1]}</td>`:''}<td>${OUT.t.kec[r.o[5]]}</td><td>${OUT.t.tap[r.o[6]]}</td><td>${OUT.t.sf[r.o[7]].replace(/^SF-[A-Z]+-\d+-(SF-[A-Z]+ \d+-)?/,'')}</td><td><b>${fmt(r.c,it0())}</b></td><td>${r.p===0&&r.c>0?'<span style="color:#10B981;font-weight:600">Baru</span>':pf(r.p?pct(r.c,r.p):null)}</td></tr>`).join(''));
+ TBR={tt:null,tbm:null};const rk=(a,g)=>(TBR[g]=a,a.map((r,j)=>`<tr data-g="${g}" data-i="${j}" style="cursor:help"><td>${r.o[0]}</td><td><span class="oln" title="Klik: trend outlet 2026">${r.o[2]}</span></td>${HASRS?`<td>${r.o[1]}</td>`:''}<td>${OUT.t.kec[r.o[5]]}</td><td>${OUT.t.tap[r.o[6]]}</td><td>${OUT.t.sf[r.o[7]].replace(/^SF-[A-Z]+-\d+-(SF-[A-Z]+ \d+-)?/,'')}</td><td><b>${fmt(r.c,it0())}</b></td><td>${r.p===0&&r.c>0?'<span style="color:#10B981;font-weight:600">Baru</span>':pf(r.p?pct(r.c,r.p):null)}</td></tr>`).join(''));
  const hd=`<tr><th>Outlet ID</th><th>Nama Outlet</th>${HASRS?'<th>RS</th>':''}<th>Kecamatan</th><th>TAP</th><th>SF</th><th>${L} ${MN[m]} 26</th><th>MoM vs ${m>0?MN[m-1]:'Des'}</th></tr>`;
  const top=[...rows].sort((a,b)=>b.c-a.c).slice(0,10),pool=z?rows:rows.filter(r=>r.c>0),bot=[...pool].sort((a,b)=>a.c-b.c).slice(0,10);
  $('tt').innerHTML=hd+rk(top,'tt');$('tbm').innerHTML=hd+rk(bot,'tbm');
@@ -195,6 +201,24 @@ function tbTip(e){const tp=$('tip'),tr=e.target.closest&&e.target.closest('tr[da
  tp.style.display='block';const w=tp.offsetWidth,h=tp.offsetHeight;tp.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tp.style.top=Math.max(8,Math.min(e.clientY+16,innerHeight-h-8))+'px';if(e.clientX+14+w>innerWidth)tp.style.left=Math.max(8,e.clientX-w-14)+'px'}
 ['tt','tbm'].forEach(id=>{const el=$(id);el.onmousemove=tbTip;el.onmouseleave=()=>{$('tip').style.display='none'}});
 function it0(){return S.it}
+// jendela mini: trend 1 outlet Jan–Des 2026 per item (klik nama outlet di Top/Bottom 10)
+let ODO=null,ODI=null;
+function odShow(){const o=ODO,it=ODI,ii=ITEMS.findIndex(x=>x[0]===it),L=ITEMS[ii][1],v=o[8],na=DATA.cur&&DATA.cur.na.includes(base(it));
+ const vals=[...Array(NMO).keys()].map(i=>na&&i===DATA.cur.mi-12?null:v[ii*NMO+i]);
+ const f=x=>x==null?'–':isRev(it)?cpt(x):Math.round(x).toLocaleString('id-ID');
+ const ok=vals.filter(x=>x!=null),ytd=ok.reduce((a,b)=>a+b,0),best=ok.length?Math.max(...ok):null,bi=vals.indexOf(best),last=NMO-1,mom=pct(vals[last],vals[last-1]);
+ const cur=i=>DATA.cur&&DATA.cur.mi-12===i?' (MTD)':'';
+ $('odsum').innerHTML=`<span>Total 2026<br><b>${f(ytd)}</b></span><span>Rata-rata/bulan<br><b>${f(ok.length?ytd/ok.length:null)}</b></span><span>Tertinggi<br><b>${f(best)}</b> ${bi>=0?MN[bi]:''}</span><span>${MN[last]}${cur(last)} vs ${MN[last-1]}<br><b style="color:${cg(mom)}">${mom==null?'n/a':(mom>=0?'+':'')+mom.toFixed(1).replace('.',',')+'%'}</b></span>`;
+ area('odc',[...Array(NMO).keys()].map(i=>MN[i]+cur(i)),[{c:'#EC0000',v:vals}],(x,a)=>a?(isRev(it)?cpt(x):Math.round(x).toLocaleString('id-ID')):f(x),q=>`<b>${MN[q]} 2026${cur(q)}</b><br>${L}: <b>${f(vals[q])}</b>`+(q>0?`<br>MoM: ${vals[q]==null||!vals[q-1]?'n/a':(pct(vals[q],vals[q-1])>=0?'+':'')+pct(vals[q],vals[q-1]).toFixed(1).replace('.',',')+'%'}`:''),1);
+ $('odt').textContent=`${L} · Jan–${MN[last]} 2026`}
+function odOpen(o){ODO=o;ODI=S.it;$('tip').style.display='none';
+ $('odn').innerHTML=`${o[2]} <span style="font-weight:400;color:#6B7280">(${o[0]})</span>`;
+ $('ods').textContent=[OUT.t.kec[o[5]],OUT.t.kab[o[4]],OUT.t.tap[o[6]],OUT.t.sf[o[7]].replace(/^SF-[A-Z]+-\d+-(SF-[A-Z]+ \d+-)?/,''),o[9]?'PJP':'NON PJP'].filter(x=>x&&x!=='-').join(' · ');
+ $('odi').innerHTML='<span class="lbl">Item</span>';btn('odi',ITEMS.map(x=>[x[0],x[1]]),ODI,x=>{ODI=x;odShow()});
+ $('od').style.display='flex';odShow()}
+{const d=document.createElement('div');d.id='od';d.innerHTML='<div class="box" role="dialog" aria-modal="true"><div class="hd"><div><h3 id="odn"></h3><div class="sub" id="ods"></div></div><button class="x" id="odx" aria-label="Tutup">×</button></div><div class="its" id="odi"></div><div class="sum" id="odsum"></div><div style="font-size:12px;font-weight:700;margin-top:8px" id="odt"></div><div id="odc"></div></div>';document.body.appendChild(d);
+ const cl=()=>{d.style.display='none';$('tip').style.display='none'};$('odx').onclick=cl;d.onclick=e=>{if(e.target===d)cl()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.style.display==='flex')cl()});
+ ['tt','tbm'].forEach(id=>$(id).addEventListener('click',e=>{const s=e.target.closest('.oln'),tr=s&&s.closest('tr[data-i]');if(tr)odOpen(TBR[tr.dataset.g][+tr.dataset.i].o)}))}
 $('zc').onchange=renderTB;$('tbs').onchange=renderTB;
 
 function pen(lv,e,k,m){const d=DATA.levels[lv][e],b=base(k),pj=d.pjp[m+12];if(!pj)return'<td>–</td><td>–</td><td>–</td><td>–</td>';
@@ -313,7 +337,8 @@ addEventListener('scroll',chk);addEventListener('resize',chk);chk();}
  document.querySelectorAll('#sb nav a').forEach(a=>a.onclick=()=>{document.querySelectorAll('#sb nav a').forEach(x=>x.classList.toggle('on',x===a));const ms=a.dataset.pg==='ms';document.querySelector('main').hidden=ms;$('pg-ms').hidden=!ms;const h=document.querySelector('header h1'),p=document.querySelector('header p');h.dataset.fu=h.dataset.fu||h.textContent;h.textContent=ms?'Market Share & Gross Add · Branch Ambon':h.dataset.fu;p.hidden=ms;scrollTo(0,0);if(mob())set(false)});
 })();
 
-(function(){if(!DATA.ms)return;const M=DATA.ms,W=M.msw,G=M.gaw;let PER='12',MOP='tsel';const OPS=[['tsel','Telkomsel','#EC0000'],['ioh','IOH','#F59E0B'],['xl','XL','#3B82F6']];
+(function(){self.area=area; // dipakai juga oleh jendela mini outlet
+if(!DATA.ms)return;const M=DATA.ms,W=M.msw,G=M.gaw;let PER='12',MOP='tsel';const OPS=[['tsel','Telkomsel','#EC0000'],['ioh','IOH','#F59E0B'],['xl','XL','#3B82F6']];
  const nm=k=>{const [l,n]=k.split('|');return (l==='branch'?'Branch ':l==='cluster'?'Cluster ':'')+n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())};
  const dl=s=>{const d=new Date(s+'T00:00:00Z');return d.getUTCDate()+' '+MN[d.getUTCMonth()]+' '+String(d.getUTCFullYear()).slice(2)};
  const order=['branch','cluster','kab'],cof=k=>(M.ent.find(e=>e[0]===k)||[,''])[1],keys=M.ent.map(e=>e[0]).sort((a,b)=>{const la=order.indexOf(a.split('|')[0]),lb=order.indexOf(b.split('|')[0]);if(la!==lb)return la-lb;return cof(a)<cof(b)?-1:cof(a)>cof(b)?1:a<b?-1:1});
