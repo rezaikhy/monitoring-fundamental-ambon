@@ -23,12 +23,12 @@ main{padding:18px 28px;max-width:1500px;margin:auto}
 .sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th{background:var(--red);color:#fff}th:first-child,td:first-child{text-align:left}tfoot td{background:#FEE2E2;font-weight:700}
 .low{color:var(--dred);font-weight:700}
-.chart{display:flex;gap:10px;height:240px;align-items:stretch}
-.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px;min-width:0}
-.col .st{width:100%;max-width:56px;display:flex;flex-direction:column-reverse;gap:2px}
+.sub{font-size:13px;color:var(--mut);margin:-6px 0 14px}
+.met{display:flex;gap:36px;flex-wrap:wrap;margin-bottom:12px}.met span{font-size:13px;color:var(--mut)}.met b{display:block;font-size:24px;margin-top:2px}
+#ch svg{display:block;width:100%;height:auto}#ch text{font-size:12px;font-weight:600;fill:#6B7280}
 .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-bottom:8px}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
 .note{font-size:12px;color:var(--mut);line-height:1.6}
-@media(max-width:900px){body{padding-left:0}#sb{position:static;width:auto}main{padding:12px}.chart{gap:4px}.col{font-size:9px}}
+@media(max-width:900px){body{padding-left:0}#sb{position:static;width:auto}main{padding:12px}.met{gap:18px}}
 .emb #sb,.emb header{display:none}.emb body{padding-left:0}
 </style><script>if(self!==top)document.documentElement.classList.add("emb")</script></head><body>
 <aside id="sb"><div class="sh"><div class="logo">T</div><span>Branch Ambon</span></div>
@@ -37,7 +37,7 @@ th{background:var(--red);color:#fff}th:first-child,td:first-child{text-align:lef
 <main>
 <div class="bar" id="f" role="group" aria-label="Filter cluster"></div>
 <div class="kpis" id="k"></div>
-<div class="card"><h3>Pesan terkirim per hari</h3><div class="leg" id="lg"></div><div class="chart" id="ch"></div></div>
+<div class="card"><h3>Pesan terkirim per hari</h3><p class="sub">Jumlah pesan WA Blast berstatus SENT per cluster. Arahkan kursor ke grafik untuk angka per tanggal.</p><div class="met" id="lg"></div><div id="ch"></div></div>
 <div class="card"><h3>Pencapaian per cluster</h3><div class="sc"><table id="t1"></table></div></div>
 <div class="card"><h3>Detail harian (terkirim · ACH%)</h3><div class="sc"><table id="t2"></table></div></div>
 <div class="card"><h3>Terkirim per paket yang ditawarkan</h3><div class="sc"><table id="t3"></table></div></div>
@@ -59,9 +59,14 @@ function draw(){
  const tot=sum(ok),target=c=>days.reduce((s,d)=>s+wl(c,d),0),tg=cs.reduce((s,c)=>s+target(c),0);
  $('f').innerHTML=[['','Semua cluster'],...C].map(c=>`<button data-c="${c[0]}" aria-pressed="${c[0]===sel}">${c[1]}</button>`).join('');
  $('k').innerHTML=[['Pesan terkirim',n(tot)],['Target 8 hari',n(tg)],['Pencapaian',pc(tot,tg)],['Rata-rata per hari',n(Math.round(tot/days.length))],...(sel?[]:[['Nomor pelanggan unik',n(D.unik)]])].map(k=>`<div class="kpi"><span>${k[0]}</span><div>${k[1]}</div></div>`).join('');
- $('lg').innerHTML=cs.map(c=>`<span><i style="background:${c[3]}"></i>${c[1]}</span>`).join('');
- const max=Math.max(...days.map(d=>sum(r=>r[0]===d&&ok(r))));
- $('ch').innerHTML=days.map(d=>{const t=sum(r=>r[0]===d&&ok(r));return `<div class="col"><b>${n(t)}</b><div class="st">${cs.map(c=>{const v=sum(r=>r[0]===d&&r[1]===c[0]);return v?`<div style="height:${Math.max(1,v/max*190)}px;background:${c[3]}" title="${d} Des · ${c[1]}: ${n(v)}"></div>`:''}).join('')}</div><span>${d} Des</span></div>`}).join('');
+ $('lg').innerHTML=[['Total',tot,''],...cs.map(c=>[c[1],sum(r=>r[1]===c[0]),c[3]])].map(m=>`<span>${m[2]?`<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${m[2]};margin-right:5px"></i>`:''}${m[0]}<b style="color:var(--ink)">${n(m[1])}</b></span>`).join('');
+ const val=(c,d)=>sum(r=>r[0]===d&&r[1]===c[0]);
+ const top=Math.ceil(Math.max(...cs.flatMap(c=>days.map(d=>val(c,d))))/2000)*2000;
+ const W=900,H=280,x=i=>50+i*(W-80)/(days.length-1),y=v=>H-30-v/top*(H-50);
+ $('ch').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik pesan terkirim per hari">`+
+  [0,.25,.5,.75,1].map(f=>`<line x1="40" x2="${W}" y1="${y(top*f)}" y2="${y(top*f)}" stroke="#E5E7EB"/><text x="0" y="${y(top*f)+4}">${(top*f/1000).toLocaleString('id-ID')}K</text>`).join('')+
+  cs.map((c,k)=>{const pts=days.map((d,i)=>x(i)+','+y(val(c,d))).join(' L');return `<linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[3]}" stop-opacity=".22"/><stop offset="1" stop-color="${c[3]}" stop-opacity="0"/></linearGradient><path d="M${pts} L${x(days.length-1)},${y(0)} L${x(0)},${y(0)}Z" fill="url(#g${k})"/><path d="M${pts}" fill="none" stroke="${c[3]}" stroke-width="2.5" stroke-linejoin="round" ${c[0]==='SERAM BARAT BURU'?'stroke-dasharray="7 7"':''}/>`+days.map((d,i)=>`<circle cx="${x(i)}" cy="${y(val(c,d))}" r="3.5" fill="#fff" stroke="${c[3]}" stroke-width="2"/>`).join('')}).join('')+
+  days.map((d,i)=>`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${d} DES</text><rect x="${x(i)-40}" y="0" width="80" height="${H}" fill="transparent"><title>${d} Des\n${cs.map(c=>c[1]+': '+n(val(c,d))).join('\n')}\nTotal: ${n(sum(r=>r[0]===d&&ok(r)))}</title></rect>`).join('')+'</svg>';
  $('t1').innerHTML=tbl(['Cluster','Target','Terkirim','Selisih','ACH%'],cs.map(c=>{const a=sum(r=>r[1]===c[0]),t=target(c);return[c[1],n(t),n(a),n(a-t),pc(a,t)]}),['Total',n(tg),n(tot),n(tot-tg),pc(tot,tg)]);
  $('t2').innerHTML=tbl(['Tanggal',...cs.map(c=>c[1]),'Total'],days.map(d=>[d+' Des',...cs.map(c=>{const a=sum(r=>r[0]===d&&r[1]===c[0]);return a?n(a)+' · '+pc(a,wl(c,d)):'belum ada data'}),n(sum(r=>r[0]===d&&ok(r)))]));
  const pk=[...new Set(D.rows.filter(ok).map(r=>r[2]))].sort((a,b)=>sum(r=>r[2]===b&&ok(r))-sum(r=>r[2]===a&&ok(r)));
