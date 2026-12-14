@@ -475,7 +475,7 @@ function startIdle(){if(idleOn)return;idleOn=true;lastAct=Date.now();
  setInterval(chk,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}
 try{if(ss.get('idleout')){ss.del('idleout');document.addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('le');if(e)e.textContent='Sesi berakhir karena tidak ada aktivitas lebih dari 1 jam. Silakan masuk lagi.'})}}catch(e){}
 async function hashUser(u){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('u:'+u.trim().toLowerCase()));return[...new Uint8Array(h)].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')}
-const loadBundle=h=>Promise.all(['d_'+h+'.json','o_'+h+'.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw new Error('Username atau password salah');return r.json()})));
+const loadBundle=h=>Promise.all(['d_'+h+'.json','o_'+h+'.json'].map(f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('Username atau password salah');return r.json()})));
 async function decryptAll(js,key){const out=[];for(const j of js){let buf;try{buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(j.iv)},key,b64d(j.ct))}catch(e){throw new Error('Username atau password salah')}
  out.push(JSON.parse(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text()))}return out}
 async function unlock(user,pass){
