@@ -35,9 +35,10 @@ tr:hover td{background:#FFF1F1}.sc{max-height:460px;overflow:auto}.note{font-siz
 #tt th:nth-child(-n+6),#tt td:nth-child(-n+6),#tbm th:nth-child(-n+6),#tbm td:nth-child(-n+6),#tt th:nth-child(8),#tt td:nth-child(8),#tbm th:nth-child(8),#tbm td:nth-child(8){text-align:left}#tt td,#tbm td{padding:5px 8px}#tt,#tbm{table-layout:auto}#tb,#tm,#tm2,#tt,#tbm{font-size:clamp(9.5px,.6vw,12px)}#tb th,#tb td,#tm th,#tm td,#tm2 th,#tm2 td{padding:5px clamp(3px,.38vw,7px)}#tb th,#tm th,#tm2 th{white-space:normal;line-height:1.15;vertical-align:bottom}#tm td:first-child,#tm2 td:first-child,#tb td:first-child{white-space:nowrap}
 #tt,#tbm{table-layout:fixed;width:100%}#tt th:nth-child(1),#tbm th:nth-child(1){width:9%}#tt th:nth-child(2),#tbm th:nth-child(2){width:20%}#tt th:nth-child(3),#tbm th:nth-child(3){width:10%}#tt th:nth-child(4),#tbm th:nth-child(4){width:13%}#tt th:nth-child(5),#tbm th:nth-child(5){width:11%}#tt th:nth-child(6),#tbm th:nth-child(6){width:20%}#tt th:nth-child(7),#tbm th:nth-child(7){width:8.5%}#tt th:nth-child(8),#tbm th:nth-child(8){width:8.5%}
 .lbh{font-weight:700;font-size:13px;margin:4px 0}#tt td,#tbm td{max-width:230px;overflow:hidden;text-overflow:ellipsis}#tt th,#tbm th{cursor:default}
-.top3{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-areas:"a b c" "a d d";gap:14px;margin-bottom:14px}.top3 .card{margin:0;min-width:0}
-body.noyoy .yo,body.noyoy #cc{display:none!important}body.noyoy #cb{grid-column-end:span 2!important}
-@media(max-width:1100px){.top3{grid-template-columns:1fr 1fr;grid-template-areas:"a a" "b c" "d d"}}
+.top3{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;grid-template-areas:"a b c e" "a d d d";gap:14px;margin-bottom:14px}.top3 .card{margin:0;min-width:0}
+body.noyoy .yo,body.noyoy #cc{display:none!important}
+body.noyoy .top3{grid-template-areas:"a b b e" "a d d d"}@media(max-width:1100px){body.noyoy .top3{grid-template-areas:"a a" "b b" "e e" "d d"}}html.pdf body.noyoy .top3{grid-template-areas:"a b b e" "a d d d"!important}body.noyoy #cb{grid-column-end:span 2!important}
+@media(max-width:1100px){.top3{grid-template-columns:1fr 1fr;grid-template-areas:"a a" "b c" "e e" "d d"}}
 .mh{font-size:15px;font-weight:700;margin:0}.ms{font-size:12.5px;color:var(--mut);margin:2px 0 12px}
 .stats{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:6px}.stats .l{font-size:12px;color:var(--mut)}.stats .v{font-size:24px;font-weight:600;line-height:1.25}.stats .d{font-size:12px}
 .sm .big{font-size:34px;font-weight:600;line-height:1.1}.sm .dl{font-size:12px;color:var(--mut);margin-left:6px}.sm .lb{font-size:13px;margin:2px 0 6px}
@@ -99,7 +100,7 @@ html.pdf .ex,html.pdf .lo,html.pdf #sb,html.pdf #sbt,html.pdf #tip,html.pdf #lg0
 html.pdf #stk,html.pdf #pg-ms .bar,html.pdf th{position:static!important;box-shadow:none!important}
 html.pdf #stk .bar{display:flex!important}html.pdf #mt{flex-wrap:wrap!important;overflow:visible!important}
 html.pdf header,html.pdf main,html.pdf #pg-ms{padding-left:28px!important}html.pdf main,html.pdf #pg-ms{max-width:none!important}
-html.pdf .top3{grid-template-columns:1.1fr 1fr 1fr!important;grid-template-areas:"a b c" "a d d"!important}
+html.pdf .top3{grid-template-columns:1.1fr 1fr 1fr 1fr!important;grid-template-areas:"a b c e" "a d d d"!important}
 html.pdf .mg2{grid-template-columns:2fr 1fr!important}html.pdf .row2{grid-template-columns:1fr 1fr!important}
 html.pdf .sc{max-height:none!important;overflow:visible!important}
 </style></head><body class="lock">
@@ -129,6 +130,7 @@ html.pdf .sc{max-height:none!important;overflow:visible!important}
  <div class="card" id="ca" style="grid-area:a"></div>
  <div class="card sm" id="cb" style="grid-area:b"></div>
  <div class="card sm" id="cc" style="grid-area:c"></div>
+ <div class="card sm" id="ce" style="grid-area:e"></div>
  <div class="card" style="grid-area:d"><h3 id="t1"></h3><div class="leg"><span><i style="background:#34D399"></i>2026</span><span><i style="background:#9CA3AF"></i>2025 (garis putus)</span><span class="grp" id="pnb" style="display:inline-flex;gap:6px;align-items:center"><span class="lbl">Penetrasi</span></span></div><div id="c1"></div></div>
 </div>
 <div class="card" id="tbc" style="display:none"><h3 id="tbt"></h3>
@@ -160,6 +162,28 @@ html.pdf .sc{max-height:none!important;overflow:visible!important}
 <script>document.getElementById('pg-cp').src='campaign.html?t='+Date.now()</script>
 <script>
 const START=(DATA,OUT)=>{
+// G5R: RS Growth Omzet dari sheet "Summary 5R" (file 5R Monitoring per bulan) · [outlet, omzet M, omzet M-1 versi sumber]
+const G5R=DATA.g5r||{};
+function g5r(m){const el=$('ce'),lv=S.lv==='branch'||S.lv==='cluster'||S.lv==='kabupaten'?S.lv:null,ent=lv?S.ent:'AMBON',
+ q=i=>{const d=G5R[i+1];return d&&d[lv||'branch'][ent]||null},O=[...Array(NMO).keys()].map(i=>q(i)?q(i)[0]:null),V=[...Array(NMO).keys()].map(i=>q(i)?q(i)[1]:null),
+ mtd=i=>{const l=G5R[i+1]&&G5R[i+1].lbl,d=l&&+l.slice(0,2),n=new Date(2026,i+1,0).getDate();return d&&d<n?d:0},
+ pv=i=>mtd(i)?(q(i)?q(i)[2]:null):(i>0?V[i-1]:null),po=i=>mtd(i)||i===0||mtd(i-1)?null:O[i-1],
+ rp=v=>v==null?'–':v>=1e9?(v/1e9).toFixed(2).replace('.',',')+' M':(v/1e6).toFixed(1).replace('.',',')+' Jt',
+ lb=i=>mtd(i)?String(mtd(i)).padStart(2,'0')+' '+MN0[i]:MN0[i],fm=p=>p==null?'n/a':(p>=0?'+':'')+p.toFixed(2).replace('.',',')+'%',
+ mp=pct(V[m],pv(m)),op=pct(O[m],po(m));
+ const W=560,H=150,bw=W/NMO,vm=Math.max(1,...V.filter(x=>x!=null)),ok=O.filter(x=>x!=null),om=Math.max(1,...ok),
+ Y=v=>H-6-(H-22)*v/om,pts=O.map((x,i)=>x==null?null:[bw*i+bw/2,Y(x)]).filter(Boolean);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="none" style="display:block">`;
+ V.forEach((x,i)=>{if(x==null)return;const h=Math.max(2,x/vm*(H-22));s+=`<rect x="${bw*i+bw*.18}" y="${H-h}" width="${bw*.64}" height="${h}" rx="2" fill="#EC0000" fill-opacity="${i===m?1:.35}"/>`});
+ if(pts.length>1)s+=`<path d="${smP(pts)}" fill="none" stroke="#0E9F6E" stroke-width="2.2" vector-effect="non-scaling-stroke"/>`;
+ s+='</svg>';
+ el.innerHTML=`<div><span class="big">${rp(V[m])}</span> ${arrow(mp)}<span class="dl">${fm(mp)} MoM</span></div>`+
+  `<div class="lb">RS Growth Omzet · Omzet Outlet PJP · ${lb(m)} 2026${lv?'':' · <b>level ini tidak ada di 5R, tampil Branch AMBON</b>'}</div>`+
+  `<div style="font-size:12px;color:var(--mut);margin-bottom:4px"><span style="color:#0E9F6E;font-weight:600">● Jumlah outlet ${O[m]==null?'–':O[m].toLocaleString('id-ID')}</span> ${op==null?'':`(${fm(op)} MoM)`} · <span style="color:#EC0000;font-weight:600">■ Omzet</span></div>`+s;
+ hook(el,NMO,f=>Math.floor(f*NMO),i=>`<b>RS Growth Omzet · ${lb(i)} 2026</b><br>Omzet Outlet PJP: <b>${rp(V[i])}</b>`+
+  `<br>MoM omzet: <span style="color:${cg(pct(V[i],pv(i)))}">${sg(pct(V[i],pv(i)))}</span>${mtd(i)?` (vs 1–${mtd(i)} ${MN0[i-1]})`:''}<br>Jumlah outlet: <b>${O[i]==null?'–':O[i].toLocaleString('id-ID')}</b>${V[i]==null?'<br><i>belum ada file 5R</i>':''}`)}
+// /G5R
+
 const MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const ITEMS=[['rech','RECH TRX ALL','rech'],['rech_rev','RECH REV ALL','rech'],['cvm','TRX CVM','cvm'],['cvm_rev','REV CVM','cvm'],['voice','TRX VOICE','voice'],['voice_rev','REV VOICE','voice'],['digital','TRX DIGITAL','digital'],['digital_rev','REV DIGITAL','digital'],['st_perdana','TRX ST PERDANA','st_perdana'],['so_perdana','TRX SO PERDANA','so_perdana'],['st_vf','TRX ST VF','st_vf'],['so_vf','TRX SO VF','so_vf'],['so_vf_rev','REV SO VF','so_vf']];
 const LV=[['branch','Total / Branch'],['cluster','Cluster'],['kabupaten','Kabupaten'],['tap','TAP'],['sf','SF / Sales Force']];
@@ -319,7 +343,7 @@ function render(){
  $('c1').innerHTML=`<div style="margin:2px 0 6px"><span style="font-size:30px;font-weight:800">${pc==null?'–':f1(pc)}</span> ${ar(dm)}<div style="font-size:13px;color:#6B7280">Penetrasi outlet PJP ≥${PN} trx · ${MN[m]} 2026 · MoM <b style="color:${cc(dm)}">${fpp(dm)}</b> <span class="yo">· YoY <b style="color:${cc(dy)}">${fpp(dy)}</b></span> (${MN0[m]} 2025: ${P5[m]==null?'n/a':f1(P5[m])})</div></div>`+c1;
  $('t1').textContent=`Penetrasi Outlet PJP ≥${PN} Trx — ${L} — ${S.ent} · 2026 vs 2025`;
  hook($('c1'),NMO,f=>Math.round((f*W-px)/((W-2*px)/(NMO-1))),i=>`<b>${MN[i]}</b><br>2026: <b>${P6[i]==null?'n/a':f1(P6[i])}</b><br>2025: ${P5[i]==null?'n/a':f1(P5[i])}<br>MoM: <span style="color:${cg(P6[i]==null||pm(i)==null?null:P6[i]-pm(i))}">${fpp(P6[i]==null||pm(i)==null?null:P6[i]-pm(i))}</span>${i===YO?'':` · YoY: <span style="color:${cg(i===YO||P6[i]==null||P5[i]==null?null:P6[i]-P5[i])}">${fpp(i===YO||P6[i]==null||P5[i]==null?null:P6[i]-P5[i])}</span>`}`);
- top3(s,it,L,m);
+ top3(s,it,L,m);g5r(m);
  // ranking table at level
  const ents=Object.keys(DATA.levels[S.lv]);const rows=ents.map(e=>{const q=ser(S.lv,e,it);let ytd=0,ytdl=0;for(let i=0;i<=m;i++){ytd+=q[i+12]||0;ytdl+=q[i]||0}
   const n5=DATA.levels[S.lv][e][base(it)+'_n'+NM],ou=DATA.levels[S.lv][e].outlet,pj=DATA.levels[S.lv][e].pjp[m+12],pc=DATA.levels[S.lv][e][base(it)+'_p'+NM][m+12];return{pj,pc,e,c:q[m+12],p:PV(q,m),l:q[m],ytd,ytdl,n5:n5[m+12],ou:ou[m+12]}}).filter(r=>r.c!=null).sort((a,b)=>b.c-a.c);
