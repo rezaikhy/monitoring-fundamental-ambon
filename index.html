@@ -301,7 +301,7 @@ function hook(el,n,idxOf,html,guide){if(typeof window==='undefined')return;const
  const mv=e=>{const r=svg.getBoundingClientRect(),i=idxOf((e.clientX-r.left)/r.width);if(i<0||i>=n)return hide();
   tp.innerHTML=html(i);tp.style.display='block';const w=tp.offsetWidth,h=tp.offsetHeight;tp.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tp.style.top=Math.max(8,e.clientY-h-12)+'px';
   if(guide){let g=svg.querySelector('.hv');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','hv');svg.appendChild(g)}g.innerHTML=guide(i)}};
- svg.addEventListener('mousemove',mv);svg.addEventListener('click',mv);svg.addEventListener('mouseleave',hide)}
+ svg.addEventListener('mousemove',mv);svg.addEventListener('click',e=>{mv(e);const r=svg.getBoundingClientRect(),i=idxOf((e.clientX-r.left)/r.width);if(el.closest('.top3')&&i>=0&&i<n&&i!==S.m){tp.style.display='none';$('mon').value=i;S.m=i;render()}});svg.addEventListener('mouseleave',hide);if(el.closest('.top3'))svg.style.cursor='pointer'}
 const sg=p=>p==null?'n/a':(p>=0?'+':'')+p.toFixed(2).replace('.',',')+'%',cg=p=>p==null?'#9CA3AF':p>=0?'#4ADE80':'#FCA5A5';
 function hookTop3(s,it,A,B,mom,yoy){
  hook($('ca'),NMO,f=>Math.round((f*640-46)/((640-46-10)/(NMO-1))),i=>`<b>${MN[i]}</b><br>2026: <b>${fmt(B[i],it)}</b><br>2025: ${fmt(A[i],it)}<br>MoM: <span style="color:${cg(mom[i])}">${sg(mom[i])}</span>${i===YO?'':` · YoY: <span style="color:${cg(yoy[i])}">${sg(yoy[i])}</span>`}`,
