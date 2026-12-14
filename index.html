@@ -35,10 +35,9 @@ tr:hover td{background:#FFF1F1}.sc{max-height:460px;overflow:auto}.note{font-siz
 #tt th:nth-child(-n+6),#tt td:nth-child(-n+6),#tbm th:nth-child(-n+6),#tbm td:nth-child(-n+6),#tt th:nth-child(8),#tt td:nth-child(8),#tbm th:nth-child(8),#tbm td:nth-child(8){text-align:left}#tt td,#tbm td{padding:5px 8px}#tt,#tbm{table-layout:auto}#tb,#tm,#tm2,#tt,#tbm{font-size:clamp(9.5px,.6vw,12px)}#tb th,#tb td,#tm th,#tm td,#tm2 th,#tm2 td{padding:5px clamp(3px,.38vw,7px)}#tb th,#tm th,#tm2 th{white-space:normal;line-height:1.15;vertical-align:bottom}#tm td:first-child,#tm2 td:first-child,#tb td:first-child{white-space:nowrap}
 #tt,#tbm{table-layout:fixed;width:100%}#tt th:nth-child(1),#tbm th:nth-child(1){width:9%}#tt th:nth-child(2),#tbm th:nth-child(2){width:20%}#tt th:nth-child(3),#tbm th:nth-child(3){width:10%}#tt th:nth-child(4),#tbm th:nth-child(4){width:13%}#tt th:nth-child(5),#tbm th:nth-child(5){width:11%}#tt th:nth-child(6),#tbm th:nth-child(6){width:20%}#tt th:nth-child(7),#tbm th:nth-child(7){width:8.5%}#tt th:nth-child(8),#tbm th:nth-child(8){width:8.5%}
 .lbh{font-weight:700;font-size:13px;margin:4px 0}#tt td,#tbm td{max-width:230px;overflow:hidden;text-overflow:ellipsis}#tt th,#tbm th{cursor:default}
-.top3{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;grid-template-areas:"a b c e" "a d d d";gap:14px;margin-bottom:14px}.top3 .card{margin:0;min-width:0}
-body.noyoy .yo,body.noyoy #cc{display:none!important}
-body.noyoy .top3{grid-template-areas:"a b b e" "a d d d"}@media(max-width:1100px){body.noyoy .top3{grid-template-areas:"a a" "b b" "e e" "d d"}}html.pdf body.noyoy .top3{grid-template-areas:"a b b e" "a d d d"!important}body.noyoy #cb{grid-column-end:span 2!important}
-@media(max-width:1100px){.top3{grid-template-columns:1fr 1fr;grid-template-areas:"a a" "b c" "e e" "d d"}}
+.top3{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-areas:"a b c" "a d d";gap:14px;margin-bottom:14px}.top3 .card{margin:0;min-width:0}
+body.noyoy .yo,body.noyoy #cc{display:none!important}body.noyoy #cb{grid-column-end:span 2!important}
+@media(max-width:1100px){.top3{grid-template-columns:1fr 1fr;grid-template-areas:"a a" "b c" "d d"}}
 .mh{font-size:15px;font-weight:700;margin:0}.ms{font-size:12.5px;color:var(--mut);margin:2px 0 12px}
 .stats{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:6px}.stats .l{font-size:12px;color:var(--mut)}.stats .v{font-size:24px;font-weight:600;line-height:1.25}.stats .d{font-size:12px}
 .sm .big{font-size:34px;font-weight:600;line-height:1.1}.sm .dl{font-size:12px;color:var(--mut);margin-left:6px}.sm .lb{font-size:13px;margin:2px 0 6px}
@@ -100,7 +99,7 @@ html.pdf .ex,html.pdf .lo,html.pdf #sb,html.pdf #sbt,html.pdf #tip,html.pdf #lg0
 html.pdf #stk,html.pdf #pg-ms .bar,html.pdf th{position:static!important;box-shadow:none!important}
 html.pdf #stk .bar{display:flex!important}html.pdf #mt{flex-wrap:wrap!important;overflow:visible!important}
 html.pdf header,html.pdf main,html.pdf #pg-ms{padding-left:28px!important}html.pdf main,html.pdf #pg-ms{max-width:none!important}
-html.pdf .top3{grid-template-columns:1.1fr 1fr 1fr 1fr!important;grid-template-areas:"a b c e" "a d d d"!important}
+html.pdf .top3{grid-template-columns:1.1fr 1fr 1fr!important;grid-template-areas:"a b c" "a d d"!important}
 html.pdf .mg2{grid-template-columns:2fr 1fr!important}html.pdf .row2{grid-template-columns:1fr 1fr!important}
 html.pdf .sc{max-height:none!important;overflow:visible!important}
 </style></head><body class="lock">
@@ -127,10 +126,9 @@ html.pdf .sc{max-height:none!important;overflow:visible!important}
 </div>
 <div class="kpis" id="kpis"></div>
 <div class="top3">
- <div class="card" id="ca" style="grid-area:a"></div>
+ <div style="grid-area:a;display:flex;flex-direction:column;gap:14px;min-width:0"><div class="card" id="ca"></div><div class="card sm" id="ce" style="flex:1"></div></div>
  <div class="card sm" id="cb" style="grid-area:b"></div>
  <div class="card sm" id="cc" style="grid-area:c"></div>
- <div class="card sm" id="ce" style="grid-area:e"></div>
  <div class="card" style="grid-area:d"><h3 id="t1"></h3><div class="leg"><span><i style="background:#34D399"></i>2026</span><span><i style="background:#9CA3AF"></i>2025 (garis putus)</span><span class="grp" id="pnb" style="display:inline-flex;gap:6px;align-items:center"><span class="lbl">Penetrasi</span></span></div><div id="c1"></div></div>
 </div>
 <div class="card" id="tbc" style="display:none"><h3 id="tbt"></h3>
