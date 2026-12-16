@@ -363,7 +363,7 @@ $('mon').innerHTML=[...Array(NMO).keys()].map(i=>`<option value="${i}">${MN0[i]}
 $('mon').onchange=e=>{S.m=+e.target.value;render()};
 {const FB=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],h=document.querySelector('header h1'),p=document.querySelector('header p');
  if(h)h.textContent=`Fundamental Branch Ambon · Januari – ${FB[NMO-1]} 2026${DATA.cur?' ('+MN0[DATA.cur.mi-12]+' '+DATA.cur.label+')':''}`;
- if(p&&DATA.cur)p.textContent=`Sumber: FUNDAMENTAL 2025 S.D 2026 (Jan 2025–Okt 2026) · Nov & ${MN0[DATA.cur.mi-12]} 2026: Performance RS dan Outlet Digipos PUMA (sheet Detail RS) + 5S Monitoring PUMA (ST Perdana) · MoM = vs bulan sebelumnya · YoY = vs bulan sama 2025`;}$('ent').onchange=e=>{S.ent=e.target.value;render()};
+ if(p&&DATA.cur)p.textContent=`Sumber: FUNDAMENTAL 2025 S.D 2026 (Jan 2025–Okt 2026) · Nov & ${MN0[DATA.cur.mi-12]} 2026: Performance RS dan Outlet Digipos PUMA (sheet Detail RS) · MoM = vs bulan sebelumnya · YoY = vs bulan sama 2025`;}$('ent').onchange=e=>{S.ent=e.target.value;render()};
 fillEnt();render();
 if(typeof window!=='undefined'){
 const hd=document.querySelector('header'),stk=document.getElementById('stk');
