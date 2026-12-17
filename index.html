@@ -483,7 +483,7 @@ async function unlock(user,pass){
  const out=await decryptAll(js,key);out.h=h;out.k=b64e(await crypto.subtle.exportKey('raw',key));return out}
 async function resume(){const s=ss.get(SK);if(!s)return null;try{const o=JSON.parse(s);if(Date.now()-o.t>=IDLE_MS){ss.del(SK);return null}
  const key=await crypto.subtle.importKey('raw',b64d(o.k),'AES-GCM',false,['decrypt']);return await decryptAll(await loadBundle(o.h),key)}catch(e){ss.del(SK);return null}}
-function enter(r){document.body.classList.remove('lock');START(r[0],r[1]);startIdle()}
+function enter(r){document.body.classList.remove('lock');START(r[0],r[1]);startIdle();[...document.querySelectorAll('#sb nav a')].find(a=>a.dataset.pg&&'#'+a.dataset.pg===location.hash)?.click()}
 if(typeof document!=='undefined'&&document.getElementById('lgf')){
  resume().then(r=>{if(r)enter(r)});
  document.getElementById('lgf').addEventListener('submit',async e=>{e.preventDefault();const bt=document.getElementById('lb'),er=document.getElementById('le');
