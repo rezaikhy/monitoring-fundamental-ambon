@@ -3,15 +3,18 @@
 <title>Distribusi Campaign · Branch Ambon</title>
 <style>
 :root{--red:#EC0000;--dred:#B30000;--ink:#1F2933;--mut:#5B6470;--bg:#F4F5F7;--card:#fff;--line:#E5E7EB}
-*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);padding-left:230px}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
 button,input{font:inherit}:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
 .logo{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
-#sb{position:fixed;left:0;top:0;bottom:0;width:230px;background:#fff;box-shadow:2px 0 10px #0001;z-index:5}
+#sb{position:fixed;left:0;top:0;bottom:0;width:230px;background:#fff;box-shadow:2px 0 10px #0001;z-index:45;transition:transform .2s}
 #sb .sh{display:flex;align-items:center;gap:10px;padding:16px 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
 #sb nav{padding:10px 8px;display:flex;flex-direction:column;gap:4px}
 #sb nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px}
 #sb nav a:hover{background:#FEE2E2}#sb nav a.on{background:var(--red);color:#fff;font-weight:600}
 #sb nav a b{width:22px;height:22px;border-radius:6px;background:#0000000f;display:grid;place-items:center;font-size:12px}#sb nav a.on b{background:#fff3}
+#sbx,#sbt{border:0;background:none;cursor:pointer;font-size:20px;line-height:1;color:var(--mut);padding:4px 6px;border-radius:8px}#sbx{margin-left:auto}#sbx:hover{background:var(--bg)}
+#sbt{position:fixed;left:10px;top:10px;z-index:44;background:#fff;color:var(--red);box-shadow:0 1px 6px #0003;width:38px;height:38px;display:none}
+body.sbo{padding-left:230px}body:not(.sbo) #sb{transform:translateX(-100%);visibility:hidden}body:not(.sbo) #sbt{display:block}
 header{background:linear-gradient(100deg,var(--dred),var(--red));color:#fff;padding:18px 28px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:4;box-shadow:0 2px 8px #0002}
 header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:12px}
 header button{margin-left:auto;border:1px solid #fff8;background:none;color:#fff;border-radius:20px;padding:7px 16px;font-size:13px;cursor:pointer}header button:hover{background:#fff;color:var(--dred)}
@@ -33,19 +36,21 @@ th{background:var(--red);color:#fff;font-size:12px}th:first-child,td:first-child
 .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .btn{border:1px solid var(--dred);color:var(--dred);background:#fff;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer}.btn:hover{background:#FFF1F1}.btn.pri{background:var(--red);border-color:var(--red);color:#fff}.btn.pri:hover{background:var(--dred)}
 .wd{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.55;background:#F4F5F7;border-radius:10px;padding:12px 14px;margin:0;font-family:inherit}
-#lg0{display:none}body.lock{padding:0}body.lock #lg0{display:flex}body.lock #sb,body.lock header,body.lock main{display:none}
+#lg0{display:none}body.lock{padding:0!important}body.lock #lg0{display:flex}body.lock #sb,body.lock #sbt,body.lock header,body.lock main{display:none}
 #lg0{position:fixed;inset:0;align-items:center;justify-content:center;background:linear-gradient(120deg,#B30000,#EC0000);padding:16px}
 #lg0 form{background:#fff;border-radius:16px;padding:30px 28px;width:100%;max-width:340px;text-align:center}#lg0 .logo{margin:0 auto 12px;width:46px;height:46px;font-size:24px}
 #lg0 h2{margin:0 0 4px;font-size:18px}#lg0 p{margin:0 0 16px;font-size:13px;color:var(--mut)}#lg0 input{display:block;width:100%;margin:0 0 10px;padding:10px 12px;font-size:16px;border:1px solid #8A929C;border-radius:8px}
 #lg0 button{width:100%;padding:11px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}#lg0 button:disabled{opacity:.6}#le{color:var(--dred);font-size:13px;min-height:18px;margin-top:10px}
 @media(max-width:1050px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){body{padding-left:0}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:10px 12px}#sb{position:static;width:auto}#sb .sh{display:none}#sb nav{flex-direction:row;overflow-x:auto;padding:8px}#sb nav a{white-space:nowrap;padding:8px 10px;font-size:13px}main{padding:12px}header{padding:14px 12px}th,td{padding:8px 5px}}
+@media(max-width:900px){body.sbo{padding-left:0}#sb{box-shadow:4px 0 24px #0004}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:10px 12px}main{padding:12px}header{padding:14px 12px}th,td{padding:8px 5px}}
+body:not(.sbo) header{padding-left:64px}@media(min-width:901px){body:not(.sbo) main{padding-left:64px}}
 </style></head><body class="lock">
 <div id="lg0"><form id="lgf" autocomplete="on"><div class="logo">T</div><h2>Distribusi Campaign</h2><p>Pakai login Dashboard Fundamental</p>
 <input id="lu" placeholder="Username" aria-label="Username" autocomplete="username" required><input id="lp" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
 <button id="lb" type="submit">Masuk</button><div id="le" role="alert"></div></form></div>
-<aside id="sb"><div class="sh"><div class="logo">T</div><span>Branch Ambon</span></div>
+<aside id="sb"><div class="sh"><div class="logo">T</div><span>Branch Ambon</span><button type="button" id="sbx" title="Sembunyikan menu" aria-label="Sembunyikan menu">&laquo;</button></div>
 <nav><a href="./"><b>1</b>Fundamental</a><a href="./#ms"><b>2</b>Market Share &amp; Gross Add</a><a href="./#cp"><b>3</b>Campaign</a><a class="on" aria-current="page"><b>4</b>Distribusi Campaign</a></nav></aside>
+<button type="button" id="sbt" title="Tampilkan menu" aria-label="Tampilkan menu">&#9776;</button>
 <header><div><h1>Distribusi Campaign · Branch Ambon</h1><p id="upd"></p></div><button type="button" onclick="doLogout()">Keluar</button></header>
 <main>
 <div class="kpis" id="k"></div>
@@ -99,6 +104,9 @@ async function hashUser(u){const h=await crypto.subtle.digest('SHA-256',new Text
 const load=h=>fetch('w_'+h+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status===404?SALAH:'Data gagal dimuat, coba lagi');return r.json()});
 async function decrypt(j,key){let buf;try{buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(j.iv)},key,b64d(j.ct))}catch(e){throw new Error(SALAH)}
  return JSON.parse(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+// Status menu dipakai bersama index.html (kunci 'ambonsb')
+(()=>{const K='ambonsb',set=o=>{document.body.classList.toggle('sbo',o);try{localStorage.setItem(K,o?'1':'0')}catch(e){}};
+ let s=null;try{s=localStorage.getItem(K)}catch(e){}set(innerWidth>900&&s!=='0');$('sbx').onclick=()=>{set(false);$('sbt').focus()};$('sbt').onclick=()=>{set(true);$('sbx').focus()}})();
 function enter(d){START(d);document.body.classList.remove('lock');startIdle()}
 (async()=>{const s=ss.get(SK);if(!s)return;try{const o=JSON.parse(s);if(Date.now()-o.t>=IDLE_MS)return ss.del(SK);
  enter(await decrypt(await load(o.h),await crypto.subtle.importKey('raw',b64d(o.k),'AES-GCM',false,['decrypt'])))}catch(e){console.warn(e.message)}})();
