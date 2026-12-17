@@ -33,7 +33,7 @@ th{background:var(--red);color:#fff}th:first-child,td:first-child{text-align:lef
 </style><script>if(self!==top)document.documentElement.classList.add("emb")</script></head><body>
 <aside id="sb"><div class="sh"><div class="logo">T</div><span>Branch Ambon</span></div>
 <nav><a href="https://rezaikhy.github.io/monitoring-fundamental-ambon/"><b>1</b>Fundamental</a><a href="https://rezaikhy.github.io/monitoring-fundamental-ambon/"><b>2</b>Market Share &amp; Gross Add</a><a class="on" aria-current="page"><b>3</b>Campaign</a></nav></aside>
-<header><h1>Campaign WA Blast · Branch Ambon · 01 – 09 Desember 2026</h1><p>Sumber: report harian WA Blast per cluster (tanggal 6 tidak ada data) · Target = WL harian dari sheet REKAP MONTLY</p></header>
+<header><h1>Campaign WA Blast · Branch Ambon · 01 – 16 Desember 2026</h1><p>Sumber: report harian WA Blast per cluster (tanggal 6 dan 13 tidak ada data) · Target = WL harian dari sheet REKAP MONTLY (8 Des: kuota harian, WL belum ada)</p></header>
 <main>
 <div class="bar" id="f" role="group" aria-label="Filter cluster"></div>
 <div class="kpis" id="k"></div>
@@ -41,13 +41,13 @@ th{background:var(--red);color:#fff}th:first-child,td:first-child{text-align:lef
 <div class="card"><h3>Pencapaian per cluster</h3><div class="sc"><table id="t1"></table></div></div>
 <div class="card"><h3>Detail harian (terkirim · ACH%)</h3><div class="sc"><table id="t2"></table></div></div>
 <div class="card"><h3>Terkirim per paket yang ditawarkan</h3><div class="sc"><table id="t3"></table></div></div>
-<div class="card note">ACH% = terkirim ÷ target WL (8 hari eksekusi). Merah = di bawah 100%. Angka adalah pesan berstatus SENT; data sumber tidak memuat pesan gagal maupun pembelian paket.</div>
+<div class="card note">ACH% = terkirim ÷ target WL (14 hari eksekusi). Merah = di bawah 100%. Angka adalah pesan berstatus SENT; data sumber tidak memuat pesan gagal maupun pembelian paket.</div>
 </main>
 <script>
-const D={"rows": [[1, "AMBON", "SS Compete 50K 15GB ( LOW )", 95], [1, "KEPULAUAN TUAL", "SS Compete 50K 15GB ( LOW )", 2183], [1, "SERAM BARAT BURU", "SS Compete 50K 15GB ( LOW )", 1410], [2, "AMBON", "SS Reguler 50K 9GB (LOW)", 8000], [2, "KEPULAUAN TUAL", "SS Reguler 50K 9GB (LOW)", 4014], [2, "SERAM BARAT BURU", "SS Reguler 50K 9GB (LOW)", 4000], [3, "AMBON", "Voucher Juara", 8000], [3, "KEPULAUAN TUAL", "Voucher Juara", 4013], [3, "SERAM BARAT BURU", "Voucher Juara", 4000], [4, "AMBON", "Flash Sale (HIGH-Reguler)", 2498], [4, "KEPULAUAN TUAL", "Flash Sale (HIGH-Reguler)", 4013], [4, "SERAM BARAT BURU", "Flash Sale (HIGH-Reguler)", 4000], [5, "AMBON", "Flash Sale (HIGH-Reguler)", 8000], [5, "KEPULAUAN TUAL", "Flash Sale (HIGH-Reguler)", 4014], [5, "SERAM BARAT BURU", "Flash Sale (HIGH-Reguler)", 4000], [7, "AMBON", "Flash Sale (HIGH-Reguler)", 8000], [7, "KEPULAUAN TUAL", "Flash Sale (HIGH-Reguler)", 4014], [7, "SERAM BARAT BURU", "Flash Sale (HIGH-Reguler)", 4000], [8, "AMBON", "Flash Sale (HIGH-Reguler)", 8000], [8, "KEPULAUAN TUAL", "Flash Sale (HIGH-Reguler)", 4014], [8, "SERAM BARAT BURU", "Flash Sale (HIGH-Reguler)", 4000], [9, "AMBON", "SS Reguler 50K 9GB (LOW)", 8000], [9, "KEPULAUAN TUAL", "SS Reguler 50K 9GB (LOW)", 4014], [9, "SERAM BARAT BURU", "SS Reguler 50K 9GB (LOW)", 4000]], "unik": 84542};
+const D={"rows": [[1, "AMBON", "SS Compete 50K 15GB ( LOW )", 95], [1, "KEPULAUAN TUAL", "SS Compete 50K 15GB ( LOW )", 2183], [1, "SERAM BARAT BURU", "SS Compete 50K 15GB ( LOW )", 1410], [2, "AMBON", "SS Reguler 50K 9GB (LOW)", 8000], [2, "KEPULAUAN TUAL", "SS Reguler 50K 9GB (LOW)", 4014], [2, "SERAM BARAT BURU", "SS Reguler 50K 9GB (LOW)", 4000], [3, "AMBON", "Voucher Juara", 8000], [3, "KEPULAUAN TUAL", "Voucher Juara", 4013], [3, "SERAM BARAT BURU", "Voucher Juara", 4000], [4, "AMBON", "Flash Sale (HIGH-Reguler)", 2498], [4, "KEPULAUAN TUAL", "Flash Sale (HIGH-Reguler)", 4013], [4, "SERAM BARAT BURU", "Flash Sale (HIGH-Reguler)", 4000], [5, "AMBON", "Flash Sale (HIGH-Reguler)", 8000], [5, "KEPULAUAN TUAL", "Flash Sale (HIGH-Reguler)", 4014], [5, "SERAM BARAT BURU", "Flash Sale (HIGH-Reguler)", 4000], [7, "AMBON", "Flash Sale (HIGH-Reguler)", 8000], [7, "KEPULAUAN TUAL", "Flash Sale (HIGH-Reguler)", 4014], [7, "SERAM BARAT BURU", "Flash Sale (HIGH-Reguler)", 4000], [8, "AMBON", "Flash Sale (HIGH-Reguler)", 8000], [8, "KEPULAUAN TUAL", "Flash Sale (HIGH-Reguler)", 4014], [8, "SERAM BARAT BURU", "Flash Sale (HIGH-Reguler)", 4000], [9, "AMBON", "SS Reguler 50K 9GB (LOW)", 8000], [9, "KEPULAUAN TUAL", "SS Reguler 50K 9GB (LOW)", 4014], [9, "SERAM BARAT BURU", "SS Reguler 50K 9GB (LOW)", 4000], [10, "AMBON", "Voucher Juara", 8000], [10, "KEPULAUAN TUAL", "Voucher Juara", 4013], [10, "SERAM BARAT BURU", "Voucher Juara", 4000], [11, "AMBON", "SS Reguler 50K 9GB (LOW)", 7999], [11, "KEPULAUAN TUAL", "SS Reguler 50K 9GB (LOW)", 4014], [11, "SERAM BARAT BURU", "SS Reguler 50K 9GB (LOW)", 4000], [12, "AMBON", "WIFI LAPSER 100K 60GB", 7829], [12, "SERAM BARAT BURU", "WIFI LAPSER 100K 60GB", 987], [14, "AMBON", "Surprise Deal ( HIGH-Reguler )", 8000], [14, "KEPULAUAN TUAL", "Surprise Deal ( HIGH-Reguler )", 4013], [14, "SERAM BARAT BURU", "Surprise Deal ( HIGH-Reguler )", 4000], [15, "AMBON", "Flash Sale ( LOW-Pelanggan Baru)", 2858], [15, "KEPULAUAN TUAL", "Flash Sale ( LOW-Pelanggan Baru)", 1570], [15, "SERAM BARAT BURU", "Flash Sale ( LOW-Pelanggan Baru)", 997], [16, "AMBON", "SS Reguler 50K 9GB (LOW)", 8000], [16, "KEPULAUAN TUAL", "SS Reguler 50K 9GB (LOW)", 4013], [16, "SERAM BARAT BURU", "SS Reguler 50K 9GB (LOW)", 4000]], "unik": 134960};
 const C=[['AMBON','Ambon',95,'#EC0000'],['KEPULAUAN TUAL','Kepulauan Tual',2169,'#2563EB'],['SERAM BARAT BURU','Seram Barat Buru',1410,'#D97706']];
-const FULL={'AMBON':8000,'KEPULAUAN TUAL':4000,'SERAM BARAT BURU':4000};
-const wl=(c,d)=>d===1?c[2]:FULL[c[0]];
+const WL={"AMBON": {"1": 95, "2": 8000, "3": 8000, "4": 8000, "5": 8000, "7": 8000, "8": 8000, "9": 8000, "10": 8000, "11": 8000, "12": 7829, "14": 8000, "15": 2858, "16": 8000}, "KEPULAUAN TUAL": {"1": 2169, "2": 4000, "3": 4000, "4": 4000, "5": 4000, "7": 4000, "8": 4000, "9": 4000, "10": 4000, "11": 4000, "12": 1235, "14": 4000, "15": 1556, "16": 4000}, "SERAM BARAT BURU": {"1": 1410, "2": 4000, "3": 4000, "4": 4000, "5": 4000, "7": 4000, "8": 4000, "9": 4000, "10": 4000, "11": 4000, "12": 987, "14": 4000, "15": 997, "16": 4000}};
+const wl=(c,d)=>WL[c[0]][d];
 const days=[...new Set(D.rows.map(r=>r[0]))].sort((a,b)=>a-b);
 const $=i=>document.getElementById(i),n=x=>x.toLocaleString('id-ID');
 const sum=f=>D.rows.filter(f).reduce((s,r)=>s+r[3],0);
@@ -58,7 +58,7 @@ function draw(){
  const cs=C.filter(c=>!sel||c[0]===sel),ok=r=>cs.some(c=>c[0]===r[1]);
  const tot=sum(ok),target=c=>days.reduce((s,d)=>s+wl(c,d),0),tg=cs.reduce((s,c)=>s+target(c),0);
  $('f').innerHTML=[['','Semua cluster'],...C].map(c=>`<button data-c="${c[0]}" aria-pressed="${c[0]===sel}">${c[1]}</button>`).join('');
- $('k').innerHTML=[['Pesan terkirim',n(tot)],['Target 8 hari',n(tg)],['Pencapaian',pc(tot,tg)],['Rata-rata per hari',n(Math.round(tot/days.length))],...(sel?[]:[['Nomor pelanggan unik',n(D.unik)]])].map(k=>`<div class="kpi"><span>${k[0]}</span><div>${k[1]}</div></div>`).join('');
+ $('k').innerHTML=[['Pesan terkirim',n(tot)],['Target 14 hari',n(tg)],['Pencapaian',pc(tot,tg)],['Rata-rata per hari',n(Math.round(tot/days.length))],...(sel?[]:[['Nomor pelanggan unik',n(D.unik)]])].map(k=>`<div class="kpi"><span>${k[0]}</span><div>${k[1]}</div></div>`).join('');
  $('lg').innerHTML=[['Total',tot,''],...cs.map(c=>[c[1],sum(r=>r[1]===c[0]),c[3]])].map(m=>`<span>${m[2]?`<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${m[2]};margin-right:5px"></i>`:''}${m[0]}<b style="color:var(--ink)">${n(m[1])}</b></span>`).join('');
  const val=(c,d)=>sum(r=>r[0]===d&&r[1]===c[0]);
  const top=Math.ceil(Math.max(...cs.flatMap(c=>days.map(d=>val(c,d))))/2000)*2000;
@@ -74,5 +74,5 @@ function draw(){
 }
 $('f').onclick=e=>{const c=e.target.dataset.c;if(c!==undefined){sel=c;draw()}};
 draw();
-console.assert(sum(()=>true)===110282,'total tidak cocok');
+console.assert(sum(()=>true)===188575,'total tidak cocok');
 </script></body></html>
