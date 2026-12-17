@@ -386,7 +386,7 @@ addEventListener('scroll',chk);addEventListener('resize',chk);chk();}
 (function(){self.area=area; // dipakai juga oleh jendela mini outlet
 if(!DATA.ms)return;const M=DATA.ms,W=M.msw,G=M.gaw;let PER='12',MOP='tsel';const OPS=[['tsel','Telkomsel','#EC0000'],['ioh','IOH','#F59E0B'],['xl','XL','#3B82F6']];
  const nm=k=>{const [l,n]=k.split('|');return (l==='branch'?'Branch ':l==='cluster'?'Cluster ':'')+n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())};
- const dl=s=>{const d=new Date(s+'T00:00:00Z');return d.getUTCDate()+' '+MN[d.getUTCMonth()]+' '+String(d.getUTCFullYear()).slice(2)};
+ const dl=s=>{const d=new Date(s+'T00:00:00Z');return d.getUTCDate()+' '+MN0[d.getUTCMonth()]+' '+String(d.getUTCFullYear()).slice(2)};
  const order=['branch','cluster','kab'],cof=k=>(M.ent.find(e=>e[0]===k)||[,''])[1],keys=M.ent.map(e=>e[0]).sort((a,b)=>{const la=order.indexOf(a.split('|')[0]),lb=order.indexOf(b.split('|')[0]);if(la!==lb)return la-lb;return cof(a)<cof(b)?-1:cof(a)>cof(b)?1:a<b?-1:1});
  let MLV='branch';const fillE=()=>{$('msent').innerHTML=keys.filter(k=>k.startsWith(MLV+'|')).map(k=>`<option value="${k}">${k.split('|')[1]}</option>`).join('')};fillE();
  btn('mslv',[['branch','Total / Branch'],['cluster','Cluster'],['kab','City']],MLV,v=>{MLV=v;fillE();render()});
