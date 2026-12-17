@@ -22,11 +22,11 @@ main{padding:18px 28px;max-width:1500px;margin:auto}
 .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
 .card{padding:16px}.card h2{margin:0;font-size:16px}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
-.bar input[type=search]{flex:1;min-width:150px;border:1px solid #8A929C;border-radius:8px;padding:8px 10px;font-size:13px}.bar label{font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.bar input[type=search]{flex:1;min-width:150px;border:1px solid #8A929C;border-radius:8px;padding:8px 10px;font-size:13px}
 .sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
-th{background:var(--red);color:#fff;font-size:12px}th:first-child,td:first-child{text-align:left}
+th{background:var(--red);color:#fff;font-size:12px}th:first-child,td:first-child,#tb :is(th,td):nth-child(2){text-align:left}.low{color:var(--dred);font-weight:700}#tb button{white-space:nowrap}#dt td .btn{display:inline-block;padding:5px 10px}
 #tb td{cursor:pointer}#tb tr:hover td{background:#FFF1F1}#tb tr.on td{background:#FEE2E2}#tb button{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit;font-weight:600}
-.tag{display:inline-block;background:#DCFCE7;color:#166534;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:600;margin-left:6px;white-space:nowrap}
+.tag{display:inline-block;background:#DCFCE7;color:#166534;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:600;white-space:nowrap}.tag.wait{background:#FEF3C7;color:#92400E}
 .nil{color:var(--mut)}.note{font-size:12px;color:var(--mut);line-height:1.6;margin:10px 0 0}
 #dt{scroll-margin-top:12px}#dt h3{margin:18px 0 8px;font-size:13px}#dt .area{font-size:13px;color:var(--mut);margin:6px 0 14px;line-height:1.5}
 .kv{display:block;width:100%;max-height:420px;object-fit:contain;background:#F4F5F7;border-radius:10px}
@@ -50,32 +50,38 @@ th{background:var(--red);color:#fff;font-size:12px}th:first-child,td:first-child
 <main>
 <div class="kpis" id="k"></div>
 <div class="two">
-<section class="card"><h2>Kuota WL per materi</h2>
-<div class="bar"><input type="search" id="q" placeholder="Cari materi" aria-label="Cari materi"><label><input type="checkbox" id="os"> Hanya yang tampil di sheet</label></div>
+<section class="card"><h2>Riwayat WL per tanggal eksekusi</h2>
+<div class="bar"><input type="search" id="q" placeholder="Cari tanggal atau materi" aria-label="Cari tanggal atau materi"></div>
 <div class="sc"><table id="tb"></table></div>
-<p class="note">Kuota = angka "Status WL" (WA Blast + MyAds) di sheet Daily Plan Distribusi WL. Tanda "–" berarti kuotanya belum diisi di sheet. Pilih materi untuk melihat KV, wording, dan link WL.</p></section>
+<p class="note">Angka per cluster = jumlah nomor WL di sheet RAW DATA WL BLAST. Terkirim = nomor WL yang ada di hasil eksekusi tanggal itu, jadi bisa berbeda sedikit dari menu Campaign yang menghitung semua pesan. Pilih tanggal untuk membuka WL, KV, dan wording.</p></section>
 <section class="card" id="dt" aria-live="polite"></section>
 </div></main>
 <script>
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const n=v=>v===null?'<span class="nil">–</span>':v.toLocaleString('id-ID');
-const add=a=>a.reduce((s,v)=>v===null?s:(s||0)+v,null); // null = belum diisi, beda dengan 0
+const add=a=>a.reduce((s,v)=>v===null?s:(s||0)+v,null); // null = tidak ada data, beda dengan 0
+const pc=(a,t)=>{const p=Math.floor(a/t*1000)/10;return `<span class="${p<100?'low':''}">${p.toLocaleString('id-ID')}%</span>`};
+const tgl=(d,o)=>new Date(d+'T00:00:00Z').toLocaleDateString('id-ID',{timeZone:'UTC',...o});
 function START(D){
- const qc=(m,i)=>add(m.q[i]),tot=m=>add(m.q.map(add)),one=D.cl.length===1;let sel=Math.max(0,D.m.findIndex(m=>m.show));
- $('upd').textContent='Sumber: Katalog Distribusi Utama Campaign WA Blast · dibaca '+new Date(D.upd).toLocaleString('id-ID',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jayapura'})+' WIT'+(one?' · Cluster '+D.cl[0][1]:'');
- const sh=D.m.filter(m=>m.show);
- $('k').innerHTML=[['Materi di katalog',n(D.m.length),D.cl.map(c=>c[1]).join(', ')],['Tampil di sheet',n(sh.length),sh.map(m=>esc(m.n)).join(', ')||'tidak ada'],['Kuota materi yang tampil',n(add(sh.map(tot))),one?'nomor':D.cl.map((c,i)=>c[1]+' '+n(add(sh.map(m=>qc(m,i))))).join(' · ')],['Materi dengan kuota terisi',n(D.m.filter(m=>tot(m)>0).length),'dari '+D.m.length+' materi']].map(k=>`<div class="kpi"><span>${k[0]}</span><div>${k[1]}</div><span>${k[2]}</span></div>`).join('');
- function list(){const q=$('q').value.trim().toLowerCase(),r=D.m.map((m,i)=>[m,i]).filter(([m])=>m.n.toLowerCase().includes(q)&&(!$('os').checked||m.show)).sort((a,b)=>b[0].show-a[0].show);
-  $('tb').innerHTML=`<thead><tr><th scope="col">Materi</th>${D.cl.map(c=>`<th scope="col">${c[1]}</th>`).join('')}${one?'':'<th scope="col">Total</th>'}</tr></thead><tbody>`+(r.map(([m,i])=>`<tr data-i="${i}" class="${i===sel?'on':''}"><td><button type="button" aria-pressed="${i===sel}">${esc(m.n)}</button>${m.show?'<span class="tag">Tampil di sheet</span>':''}</td>${m.q.map((_,k)=>`<td>${n(qc(m,k))}</td>`).join('')}${one?'':`<td><b>${n(tot(m))}</b></td>`}</tr>`).join('')||`<tr><td colspan="5" class="nil">Tidak ada materi yang cocok.</td></tr>`)+'</tbody>'}
- function detail(){const m=D.m[sel],wd=(t,w,i)=>w?`<h3>${t}</h3><pre class="wd">${esc(w)}</pre><div class="act"><button type="button" class="btn" data-w="${i}">Salin wording</button></div>`:'';
-  $('dt').innerHTML=`<h2>${esc(m.n)}</h2><p class="area">${esc(m.area)}<br>Eksekusi: ${esc(m.tipe.join(' + '))}</p>`+
-  `<h3>Link WL</h3><div class="act">${D.cl.map((c,i)=>m.wl[i]?`<a class="btn pri" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/${m.wl[i]}/edit">${c[1]}</a>`:`<span class="nil">${c[1]}: belum ada link</span>`).join('')}</div>`+
-  `<h3>Kuota WL</h3><table><thead><tr><th scope="col">Cluster</th><th scope="col">WA Blast</th><th scope="col">MyAds</th></tr></thead><tbody>${D.cl.map((c,i)=>`<tr><td>${c[1]}</td><td>${n(m.q[i][0])}</td><td>${m.tipe.includes('MYADS')?n(m.q[i][1]):'<span class="nil">tidak dipakai</span>'}</td></tr>`).join('')}</tbody></table>`+
+ const one=D.cl.length===1;let sel=0;
+ const wl=h=>add(h.c.map(x=>x?x.wl:null)),kirim=h=>add(h.c.map(x=>x?x.s:null)),pend=h=>kirim(h)===null;
+ const hr=h=>tgl(h.d,{weekday:'short',day:'numeric',month:'short'}),penuh=h=>tgl(h.d,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const st=h=>pend(h)?'<span class="tag wait">Belum dieksekusi</span>':n(kirim(h))+(wl(h)?' · '+pc(kirim(h),wl(h)):'');
+ $('upd').textContent='Sumber: DETAIL EKSEKUSI BLAST DAILY, sheet RAW DATA WL BLAST · diperbarui '+new Date(D.upd).toLocaleString('id-ID',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jayapura'})+' WIT'+(one?' · Cluster '+D.cl[0][1]:'');
+ const ada=D.h.filter(h=>wl(h)),jl=ada.filter(h=>!pend(h)),tw=add(jl.map(wl)),tk=add(jl.map(kirim)),bk=D.h.filter(h=>h.c.some(x=>x&&x.l));
+ $('k').innerHTML=[['Tanggal di riwayat',n(new Set(D.h.map(h=>h.d)).size),D.h.length?hr(D.h[D.h.length-1])+' sampai '+hr(D.h[0]):''],['Total WL',n(add(ada.map(wl))),one?'nomor':D.cl.map((c,i)=>c[1]+' '+n(add(ada.map(h=>h.c[i]?h.c[i].wl:null)))).join(' · ')],['WL yang terkirim',n(tk),tw?pc(tk,tw)+' dari WL tanggal yang sudah dieksekusi':''],['Tanggal yang WL-nya bisa dibuka',n(bk.length),'dari '+ada.length+' tanggal yang punya WL']].map(k=>`<div class="kpi"><span>${k[0]}</span><div>${k[1]}</div><span>${k[2]}</span></div>`).join('');
+ function list(){const q=$('q').value.trim().toLowerCase(),r=D.h.map((h,i)=>[h,i]).filter(([h])=>(D.m[h.m].n+' '+hr(h)+' '+penuh(h)).toLowerCase().includes(q));
+  $('tb').innerHTML=`<thead><tr><th scope="col">Tanggal</th><th scope="col">Materi</th>${D.cl.map(c=>`<th scope="col">${c[1]}</th>`).join('')}${one?'':'<th scope="col">Total WL</th>'}<th scope="col">Terkirim</th></tr></thead><tbody>`+(r.map(([h,i])=>`<tr data-i="${i}" class="${i===sel?'on':''}"><td><button type="button" aria-pressed="${i===sel}">${hr(h)}</button></td><td>${esc(D.m[h.m].n)}</td>${h.c.map(x=>`<td>${n(x?x.wl:null)}</td>`).join('')}${one?'':`<td><b>${n(wl(h))}</b></td>`}<td>${st(h)}</td></tr>`).join('')||`<tr><td colspan="${D.cl.length+4}" class="nil">Tidak ada tanggal atau materi yang cocok.</td></tr>`)+'</tbody>'}
+ const buka=(x,nm)=>!x||x.wl===null?'<span class="nil">WL tidak ada di sheet</span>':x.l?`<a class="btn pri" target="_blank" rel="noopener noreferrer" aria-label="Buka WL ${nm}" href="https://docs.google.com/spreadsheets/d/${x.l}/edit">Buka WL</a>${x.cek===0?'<br><span class="nil">isi belum dicek</span>':''}`:'<span class="nil">Sudah diganti di Drive</span>';
+ function detail(){const h=D.h[sel];if(!h){$('dt').textContent='Belum ada riwayat.';return}const m=D.m[h.m],wd=(t,w,i)=>w?`<h3>${t}</h3><pre class="wd">${esc(w)}</pre><div class="act"><button type="button" class="btn" data-w="${i}">Salin wording</button></div>`:'';
+  $('dt').innerHTML=`<h2>${penuh(h)}</h2><p class="area"><b>${esc(m.n)}</b><br>${esc(m.area)}<br>Eksekusi: ${esc(m.tipe.join(' + '))}</p>`+
+  `<h3>WL dan hasil kirim</h3><div class="sc"><table><thead><tr><th scope="col">Cluster</th><th scope="col">WL</th><th scope="col">Terkirim</th><th scope="col">File WL</th></tr></thead><tbody>${D.cl.map((c,i)=>{const x=h.c[i];return `<tr><td>${c[1]}</td><td>${n(x?x.wl:null)}</td><td>${!x?n(null):x.s===null?'<span class="nil">belum</span>':x.s===0?'<span class="nil">belum ada data eksekusi</span>':n(x.s)+(x.wl?' · '+pc(x.s,x.wl):'')}</td><td>${buka(x,c[1])}</td></tr>`}).join('')}</tbody></table></div>`+
+  (h.c.some(x=>x&&x.wl&&!x.l)?'<p class="note">"Sudah diganti di Drive": satu file WL dipakai ulang setiap materi ini jalan lagi, jadi isinya sekarang bukan WL tanggal ini.</p>':'')+
   (m.kv?`<h3>KV</h3><img class="kv" referrerpolicy="no-referrer" alt="KV ${esc(m.n)}" src="https://drive.google.com/thumbnail?id=${m.kv}&sz=w1000"><div class="act"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://drive.google.com/file/d/${m.kv}/view">Buka KV di Drive</a></div>`:'')+
   wd(m.w2?'Wording WA Blast':'Wording',m.w,'w')+wd('Wording MyAds',m.w2,'w2')}
- $('q').oninput=$('os').onchange=list;
+ $('q').oninput=list;
  $('tb').onclick=e=>{const r=e.target.closest('tr[data-i]');if(!r)return;sel=+r.dataset.i;list();detail();$('tb').querySelector('tr.on button')?.focus({preventScroll:true});if(innerWidth<=1050)$('dt').scrollIntoView()};
- $('dt').onclick=async e=>{const k=e.target.dataset.w;if(!k)return;try{await navigator.clipboard.writeText(D.m[sel][k]);e.target.textContent='Tersalin'}catch(x){e.target.textContent='Gagal menyalin, blok teksnya manual'}setTimeout(()=>{e.target.textContent='Salin wording'},2000)};
+ $('dt').onclick=async e=>{const k=e.target.dataset.w;if(!k)return;try{await navigator.clipboard.writeText(D.m[D.h[sel].m][k]);e.target.textContent='Tersalin'}catch(x){e.target.textContent='Gagal menyalin, blok teksnya manual'}setTimeout(()=>{e.target.textContent='Salin wording'},2000)};
  list();detail()}
 </script>
 <script>
