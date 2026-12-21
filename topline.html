@@ -53,13 +53,13 @@ body:not(.sbo) header{padding-left:64px}@media(min-width:901px){body:not(.sbo) m
 <button type="button" id="sbt" title="Tampilkan menu" aria-label="Tampilkan menu">&#9776;</button>
 <header><div><h1 id="ttl">Topline · Branch Ambon</h1><p id="upd"></p></div><button type="button" onclick="doLogout()">Keluar</button></header>
 <main>
-<div class="bar"><select id="en" aria-label="Pilih wilayah"></select><select id="rt" aria-label="Type RGB / Paying User" hidden></select></div>
+<div class="bar"><select id="en" aria-label="Pilih wilayah"></select><select id="rt" aria-label="Pilih jenis" hidden></select></div>
 <div class="kpis" id="k"></div>
 <div class="two">
 <section class="card"><h2 id="cht"></h2><div id="ch"></div><div class="lg"><span><i style="background:#9CA3AF"></i>2025</span><span><i style="background:var(--red)"></i>2026</span></div>
 <div class="sc" style="margin-top:12px"><table id="bl"></table></div></section>
 <section class="card"><h2 id="cmt"></h2><div class="sc" style="margin-top:10px"><table id="cm"></table></div>
-<p class="note">MoM = dibanding bulan sebelumnya. YoY = dibanding bulan yang sama tahun 2025. YtD = Januari sampai bulan terakhir data, dibanding periode yang sama 2025 (CB, RGB, ARPU: rata-rata per bulan; lainnya: total). ARPU = Topline Revenue ÷ RGB. Payload dalam TB. Rupiah dalam miliar (M) atau juta (Jt).</p></section>
+<p class="note">MoM = dibanding bulan sebelumnya. YoY = dibanding bulan yang sama tahun 2025. YtD = Januari sampai bulan terakhir data, dibanding periode yang sama 2025 (CB, RGB, ARPU: rata-rata per bulan; lainnya: total). ARPU All = Topline Revenue ÷ RGB All; ARPU Data/Digital/Voice dari sheet Driver. Payload dalam TB. Rupiah dalam miliar (M) atau juta (Jt).</p></section>
 </div></main>
 <script>
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -68,26 +68,28 @@ const id=(v,d=0)=>v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFract
 const rp=v=>Math.abs(v)>=1e9?id(v/1e9,2)+' M':Math.abs(v)>=1e6?id(v/1e6,1)+' Jt':id(v);
 // rasio, bukan selisih: kosong kalau pembanding 0
 const gr=(a,b)=>b?`<span class="${a>=b?'up':'dn'}">${a>=b?'▲':'▼'} ${id(Math.abs(a/b-1)*100,1)}%</span>`:'<span class="nil">–</span>';
-const RT=[['rgb','All'],['rgbd','Data'],['rgbg','Digital'],['rgbv','Voice']]; // satu kartu RGB, type dipilih lewat dropdown #rt
+// satu kartu per kelompok, jenisnya dipilih lewat dropdown #rt (muncul saat kartunya aktif)
+const VAR={top:[['top','All'],['topb','Broadband (BBA)'],['topd','Digital'],['topv','Voice'],['tops','SMS'],['topi','IR'],['topo','Others'],['tope','Existing'],['topn','New Sales'],['topc','Consolidated'],['topp','Postpaid']],
+ rgb:[['rgb','All'],['rgbd','Data'],['rgbg','Digital'],['rgbv','Voice']],arpu:[['arpu','All (Topline ÷ RGB)'],['arpud','Data'],['arpug','Digital'],['arpuv','Voice']]};
 const G={top:['Topline',[['top','Topline Revenue',rp]]],
- drv:['Drive',[['cb','CB',v=>id(v)],['rgb','RGB / Paying User',v=>id(v)],['pl','Payload (TB)',v=>id(v,1)],['arpu','ARPU (Topline ÷ RGB)',v=>'Rp '+id(v)]]],
+ drv:['Drive',[['cb','CB',v=>id(v)],['rgb','RGB / Paying User',v=>id(v)],['pl','Payload (TB)',v=>id(v,1)],['arpu','ARPU',v=>'Rp '+id(v)]]],
  bb:['BB Pack',[['bb','BB Pack Revenue',rp],['acq','Acquisition',rp],['core','Core',rp],['cvm','BTL (CVM)',rp],['pv','PV',rp],['padar','PADAR',rp]]]};
-const SUM=new Set(['top','pl','bb','acq','core','cvm','pv','padar']); // CB, RGB, ARPU tidak dijumlah: YtD-nya = rata-rata bulanan
+const SUM=new Set([...VAR.top.map(x=>x[0]),'pl','bb','acq','core','cvm','pv','padar']); // revenue & payload dijumlah; CB, RGB, ARPU tidak: YtD-nya = rata-rata bulanan
 function START(D){
  const n=D.n,L=n-1,m26=L-12,nm=e=>({b:'Branch ',c:'Cluster ',k:''}[e.lv])+e.n.replace(/\w\S*/g,w=>w[0]+w.slice(1).toLowerCase());
- let g='top',k='top',ei=0,rt='rgb';
+ let g='top',k='top',ei=0;const sv={top:'top',rgb:'rgb',arpu:'arpu'},base=x=>Object.keys(VAR).find(b=>VAR[b].some(r=>r[0]===x));
  const ytd=(e,k,y)=>{const a=e[k].slice(y*12,y*12+m26+1).reduce((s,v)=>s+v,0);return SUM.has(k)?a:a/(m26+1)};
  $('upd').textContent=`Sumber: ${D.src} · data s.d. ${BL[L%12]} ${2025+Math.floor(L/12)} · diolah ${new Date(D.upd).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}`;
  const lv={b:'Branch',c:'Cluster',k:'Kabupaten'};
  $('en').innerHTML=['b','c','k'].map(l=>{const o=D.e.map((e,i)=>[e,i]).filter(([e])=>e.lv===l);return o.length?`<optgroup label="${lv[l]}">${o.map(([e,i])=>`<option value="${i}">${esc(nm(e))}${l==='k'?' ('+esc(nm({lv:'k',n:e.cl}))+')':''}</option>`).join('')}</optgroup>`:''}).join('');
- const ms=()=>G[g][1].map(x=>x[0]==='rgb'?[rt,x[1]+' · '+RT.find(r=>r[0]===rt)[1],x[2]]:x),f=()=>ms().find(x=>x[0]===k);
+ const ms=()=>G[g][1].map(x=>VAR[x[0]]?[sv[x[0]],x[1]+' · '+VAR[x[0]].find(r=>r[0]===sv[x[0]])[1],x[2]]:x),f=()=>ms().find(x=>x[0]===k);
  function chart(e){const a=e[k].slice(0,12),b=e[k].slice(12,n),W=640,H=240,P=[54,12,14,24],mx=Math.max(...a,...b)*1.08||1,mn=Math.min(...a.filter(v=>v),...b.filter(v=>v))*.9;
   const lo=mn>0&&mn/mx>.5?mn:0,X=i=>P[0]+i*(W-P[0]-P[1])/11,Y=v=>H-P[3]-(v-lo)/(mx-lo)*(H-P[2]-P[3]),F=f()[2];
   const ln=(s,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${s.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`+s.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${c}"><title>${BL[i]}: ${F(v)}</title></circle>`).join('');
   const t=[0,1,2,3,4].map(i=>lo+(mx-lo)*i/4);
   $('ch').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(f()[1])} per bulan 2025 dan 2026, ${esc(nm(e))}">${t.map(v=>`<line x1="${P[0]}" x2="${W-P[1]}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E5E7EB"/><text x="${P[0]-6}" y="${Y(v)+4}" text-anchor="end">${F(v).replace('Rp ','')}</text>`).join('')}${BL.map((m,i)=>`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${m}</text>`).join('')}${ln(a,'#9CA3AF')}${ln(b,'#EC0000')}</svg>`}
  function draw(){const e=D.e[ei],[,lab,F]=f();
-  $('rt').hidden=!RT.some(r=>r[0]===k);$('rt').value=rt;
+  const bk=base(k);$('rt').hidden=!bk;if(bk){$('rt').innerHTML=VAR[bk].map(r=>`<option value="${r[0]}">${G[g][1].find(x=>x[0]===bk)[1]} · ${r[1]}</option>`).join('');$('rt').value=k}
   $('k').innerHTML=ms().map(([x,l,F])=>`<button type="button" class="kpi" data-k="${x}" aria-pressed="${x===k}"><small>${l} · ${BL[L%12]} ${2025+Math.floor(L/12)}</small><div>${F(e[x][L])}</div><small>MoM ${gr(e[x][L],e[x][L-1])} · YoY ${gr(e[x][L],e[x][L-12])}</small><small>YtD ${F(ytd(e,x,1))} ${gr(ytd(e,x,1),ytd(e,x,0))}</small></button>`).join('');
   $('cht').textContent=lab+' per bulan · '+nm(e);chart(e);
   $('bl').innerHTML=`<thead><tr><th scope="col">Bulan</th><th scope="col">2025</th><th scope="col">2026</th><th scope="col">YoY</th></tr></thead><tbody>${BL.map((m,i)=>`<tr><td>${m}</td><td>${F(e[k][i])}</td><td>${i+12<n?F(e[k][i+12]):'<span class="nil">–</span>'}</td><td>${i+12<n?gr(e[k][i+12],e[k][i]):''}</td></tr>`).join('')}</tbody>`;
@@ -95,14 +97,13 @@ function START(D){
   $('cmt').textContent='Perbandingan wilayah · '+lab+' '+BL[L%12]+' '+(2025+Math.floor(L/12));
   $('cm').innerHTML=`<thead><tr><th scope="col">Wilayah</th><th scope="col">${BL[L%12]}</th><th scope="col">MoM</th><th scope="col">YoY</th><th scope="col">YtD 2026</th><th scope="col">YtD vs 2025</th></tr></thead><tbody>${sel.map(x=>`<tr class="${x===e?'tot':''}"><td>${esc(nm(x))}</td><td>${F(x[k][L])}</td><td>${gr(x[k][L],x[k][L-1])}</td><td>${gr(x[k][L],x[k][L-12])}</td><td>${F(ytd(x,k,1))}</td><td>${gr(ytd(x,k,1),ytd(x,k,0))}</td></tr>`).join('')}</tbody>`}
  // satu file, tiga menu: #drv / #bb / tanpa hash = Topline
- function pg(){g=location.hash.slice(1) in G?location.hash.slice(1):'top';k=G[g][1][0][0];
+ function pg(){g=location.hash.slice(1) in G?location.hash.slice(1):'top';k=sv[G[g][1][0][0]]||G[g][1][0][0];
   document.querySelectorAll('#sb nav a[data-g]').forEach(a=>{const on=a.dataset.g===g;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   $('ttl').textContent=G[g][0]+' · Branch Ambon';document.title=$('ttl').textContent;draw()}
  addEventListener('hashchange',pg);
  $('k').onclick=e=>{const b=e.target.closest('button');if(!b)return;k=b.dataset.k;draw();$('k').querySelector(`[data-k="${k}"]`).focus()};
  $('en').onchange=()=>{ei=+$('en').value;draw()};
- $('rt').innerHTML=RT.map(r=>`<option value="${r[0]}">RGB ${r[1]}</option>`).join('');
- $('rt').onchange=()=>{rt=k=$('rt').value;draw()};
+ $('rt').onchange=()=>{k=sv[base($('rt').value)]=$('rt').value;draw()};
  pg()}
 </script>
 <script>
