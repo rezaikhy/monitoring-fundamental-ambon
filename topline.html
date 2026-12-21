@@ -69,7 +69,7 @@ const rp=v=>Math.abs(v)>=1e9?id(v/1e9,2)+' M':Math.abs(v)>=1e6?id(v/1e6,1)+' Jt'
 // rasio, bukan selisih: kosong kalau pembanding 0
 const gr=(a,b)=>b?`<span class="${a>=b?'up':'dn'}">${a>=b?'▲':'▼'} ${id(Math.abs(a/b-1)*100,1)}%</span>`:'<span class="nil">–</span>';
 const G={top:['Topline',[['top','Topline Revenue',rp]]],
- drv:['Drive',[['cb','CB',v=>id(v)],['rgb','RGB / Paying User',v=>id(v)],['pl','Payload (TB)',v=>id(v,1)],['arpu','ARPU (Topline ÷ RGB)',v=>'Rp '+id(v)]]],
+ drv:['Drive',[['cb','CB',v=>id(v)],['rgb','RGB / Paying User (All)',v=>id(v)],['rgbd','RGB Data',v=>id(v)],['rgbg','RGB Digital',v=>id(v)],['rgbv','RGB Voice',v=>id(v)],['pl','Payload (TB)',v=>id(v,1)],['arpu','ARPU (Topline ÷ RGB)',v=>'Rp '+id(v)]]],
  bb:['BB Pack',[['bb','BB Pack Revenue',rp],['acq','Acquisition',rp],['core','Core',rp],['cvm','BTL (CVM)',rp],['pv','PV',rp],['padar','PADAR',rp]]]};
 const SUM=new Set(['top','pl','bb','acq','core','cvm','pv','padar']); // CB, RGB, ARPU tidak dijumlah: YtD-nya = rata-rata bulanan
 function START(D){
