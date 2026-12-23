@@ -325,7 +325,7 @@ function render(){
  const ks=[[it,L]];ITEMS.forEach(x=>{if(x[0]!==it&&!isRev(x[0])&&ks.length<5)ks.push([x[0],x[1]])});
  $('kpis').innerHTML=ks.map(([k,l])=>{const q=ser(S.lv,S.ent,k),c=q[m+12];return`<div class="kpi"><div class="n">${l}${mdl} · ${MN[m]} 2026</div><div class="v">${fmt(c,k)}</div><div class="d"><span>MoM ${pf(pct(c,PV(q,m)))}</span><span class="yo">YoY ${pf(m===YO?null:pct(c,q[m]))}</span></div></div>`}).join('');
  // chart 1: penetrasi outlet PJP (>=NM trx / outlet PJP), Jan..Nov 2026 vs 2025
- const PN=S.pn;$('pnb').innerHTML='<span class="lbl">Penetrasi</span>';btn('pnb',[['2','≥2 Trx'],['5','≥5 Trx']],PN,v=>{S.pn=v;render()});const dd=DATA.levels[S.lv][S.ent],pk=base(it)+'_p'+PN,pn=i=>{const pj=dd.pjp[i];return pj?dd[pk][i]/pj*100:null};
+ const PN=S.pn;$('pnb').innerHTML='<span class="lbl">Penetrasi</span>';btn('pnb',[['2','≥2 Trx'],['5','≥5 Trx']],PN,v=>{S.pn=v;render()});const dd=DATA.levels[S.lv][S.ent],pk=base(it)+'_p'+PN,pn=i=>{const pj=dd.pjp[i];return pj&&dd[pk][i]!=null?dd[pk][i]/pj*100:null};
  const idx=[...Array(NMO).keys()],mob=typeof innerWidth!=='undefined'&&innerWidth<700,W=mob?560:1160,H=mob?360:300,px=mob?18:24,k=mob?1.7:1,pt=30,pb=mob?40:30;const f1=v=>v.toFixed(1).replace('.',',')+'%',fpp=v=>v==null?'n/a':(v>=0?'+':'')+v.toFixed(1).replace('.',',')+' pp';
  const P6=idx.map(i=>pn(i+12)),P5=idx.map(i=>pn(i)),pm=i=>i===CMI&&DATA.cur.prev?(dd.pjp.pv&&dd[pk].pv!=null?dd[pk].pv/dd.pjp.pv*100:null):i>0?P6[i-1]:pn(11);
  const vals=[...P6,...P5].filter(x=>x!=null),lo0=Math.min(...vals),hi0=Math.max(...vals),rg=Math.max(hi0-lo0,1),lo=Math.max(0,lo0-rg*.6),hi=hi0+rg*.25;
