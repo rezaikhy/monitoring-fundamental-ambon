@@ -79,6 +79,14 @@ body:not(.sbo) header,body:not(.sbo) main,body:not(.sbo) #pg-ms{padding-left:64p
 .oln{color:#B30000;text-decoration:underline dotted;cursor:pointer}.oln:hover{text-decoration:underline}
 #od{position:fixed;inset:0;z-index:70;background:#0F172A80;display:none;align-items:center;justify-content:center;padding:12px}
 #od .box{background:#fff;border-radius:12px;width:min(820px,96vw);max-height:94vh;overflow:auto;box-shadow:0 12px 40px #0006;padding:16px 18px}
+/*GEOMAP*/#od .box{width:min(1280px,96vw)}#od .odg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+#odmw{margin-top:8px}#odmt{font-size:12px;font-weight:700;margin-bottom:6px}#odmap{height:330px;border-radius:10px;overflow:hidden;background:#E8EDF2}#odmm{font-size:12px;color:#6B7280;padding:6px 0}#odmm:empty{display:none}
+#odml{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}#odml td{padding:4px 6px;border-bottom:1px solid #EEF0F3;text-align:left}#odml td:nth-last-child(-n+2){text-align:right;white-space:nowrap}
+#odml button{border:0;background:none;padding:0;font:inherit;font-weight:700;color:#1D4ED8;cursor:pointer;text-decoration:underline dotted}#odml tr.rg button{color:#C2410C}
+.gml{font:600 11px/1.25 system-ui,sans-serif;background:#1D4ED8;color:#fff;border-radius:6px;padding:2px 6px;white-space:nowrap;cursor:pointer;box-shadow:0 1px 4px #0005}.gml.rg{background:#C2410C}.gml.ot{background:#EC0000;cursor:default}
+#odmp{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}#odmp:empty{display:none}#odmp b{flex-basis:100%;font-size:12px}#odmp button{border:1px solid #D1D5DB;background:#fff;border-radius:999px;padding:3px 9px;font:inherit;font-size:12px;cursor:pointer}#odmp button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+#odmap .maplibregl-popup-content{font:12px/1.5 system-ui,sans-serif;padding:8px 12px;color:#111827}
+@media(max-width:900px){#od .odg2{grid-template-columns:minmax(0,1fr)}#odmap{height:300px}}@media(max-width:560px){#odml td:nth-child(3){display:none}#odml td{padding:5px 3px}}/*/GEOMAP*/
 #od .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}#od .hd h3{margin:0;font-size:16px}#od .sub{font-size:12px;color:#6B7280;margin-top:2px}
 #od .x{border:0;background:#F3F4F6;border-radius:8px;width:32px;height:32px;font-size:18px;cursor:pointer}
 #od .its{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}#od .sum{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#4B5563;margin:4px 0 2px}#od .sum b{color:#111827;font-size:14px}
@@ -256,13 +264,63 @@ function odShow(){const o=ODO,it=ODI,ii=ITEMS.findIndex(x=>x[0]===it),L=ITEMS[ii
  $('odsum').innerHTML=`<span>Total 2026<br><b>${f(ytd)}</b></span><span>Rata-rata/bulan<br><b>${f(ok.length?ytd/ok.length:null)}</b></span><span>Tertinggi<br><b>${f(best)}</b> ${bi>=0?MN[bi]:''}</span><span>${MN[last]}${cur(last)} vs ${PLM(last)}<br><b style="color:${cg(mom)}">${mom==null?'n/a':(mom>=0?'+':'')+mom.toFixed(1).replace('.',',')+'%'}</b></span>`;
  area('odc',[...Array(NMO).keys()].map(i=>MN[i]+cur(i)),[{c:'#EC0000',v:vals}],(x,a)=>a?(isRev(it)?cpt(x):Math.round(x).toLocaleString('id-ID')):f(x),q=>`<b>${MN[q]} 2026${cur(q)}</b><br>${L}: <b>${f(vals[q])}</b>`+(q>0?`<br>MoM: ${vals[q]==null||!OPv(q)?'n/a':(pct(vals[q],OPv(q))>=0?'+':'')+pct(vals[q],OPv(q)).toFixed(1).replace('.',',')+'%'}`:''),1);
  $('odt').textContent=`${L} · Jan–${MN[last]} 2026`}
+// GEOMAP: peta 3D outlet + 5 site terdekat (garis lurus). MapLibre + OpenFreeMap, gratis tanpa API key, dimuat saat jendela outlet dibuka
+let GDP=null,GLP=null,GMAP=null,GMK=[],GPOP=null;
+const geoData=()=>GDP||(GDP=(typeof GEO!=='undefined'?Promise.resolve(GEO):(async()=>{const s=JSON.parse(ss.get(SK)),r=await fetch('g_'+s.h+'.json',{cache:'no-cache'});if(!r.ok)throw new Error('data koordinat tidak ada');
+ return(await decryptAll([await r.json()],await crypto.subtle.importKey('raw',b64d(s.k),'AES-GCM',false,['decrypt'])))[0]})()).catch(e=>{GDP=null;throw e}));
+const geoLib=()=>GLP||(GLP=new Promise((ok,no)=>{const u='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.',c=document.createElement('link'),s=document.createElement('script');
+ c.rel='stylesheet';c.href=u+'css';c.integrity='sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V';c.crossOrigin='anonymous';
+ s.src=u+'js';s.integrity='sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj';s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('pustaka peta gagal dimuat'))};document.head.append(c,s)}).catch(e=>{GLP=null;throw e}));
+const geoMap=()=>GMAP||(GMAP=new Promise((ok,no)=>{const m=new maplibregl.Map({container:'odmap',style:'https://tiles.openfreemap.org/styles/liberty',center:[128.18,-3.69],zoom:12,pitch:58,bearing:-20,maxPitch:75,attributionControl:{compact:false}});
+ const t=setTimeout(()=>{m.remove();no(new Error('peta tidak merespons'))},25000);
+ m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+ m.on('load',()=>{clearTimeout(t);const e={type:'FeatureCollection',features:[]};m.addSource('gl',{type:'geojson',data:e});m.addSource('gt',{type:'geojson',data:e});
+  m.addLayer({id:'gl',type:'line',source:'gl',paint:{'line-color':['get','c'],'line-width':2.5,'line-dasharray':[2,1.5]}});
+  m.addLayer({id:'gt',type:'fill-extrusion',source:'gt',paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-base':['get','b'],'fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.95}});
+  m.getStyle().layers.filter(l=>l['source-layer']==='poi').forEach(l=>m.setLayoutProperty(l.id,'visibility','none'));KRM.forEach((_,i)=>geoIco(m,i));m.addSource('gp',{type:'geojson',data:e});
+  m.addLayer({id:'gp',type:'symbol',source:'gp',layout:{'icon-image':['concat','krm',['get','k']],'icon-allow-overlap':true,'text-field':['get','n'],'text-font':['Noto Sans Regular'],'text-size':10.5,'text-anchor':'top','text-offset':[0,1.3],'text-max-width':9,'text-optional':true},paint:{'text-color':'#111827','text-halo-color':'#fff','text-halo-width':1.3}});
+  m.on('click','gp',v=>{const q=v.features[0].properties,d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('div');b.textContent=q.n||KRM[q.k][1];s.textContent=KRM[q.k][1]+' · '+q.d+' dari outlet';d.append(b,s);if(GPOP)GPOP.remove();GPOP=new maplibregl.Popup({maxWidth:'260px'}).setLngLat(v.features[0].geometry.coordinates).setDOMContent(d).addTo(m)});
+  m.on('mouseenter','gp',()=>{m.getCanvas().style.cursor='pointer'});m.on('mouseleave','gp',()=>{m.getCanvas().style.cursor=''});ok(m)})}).catch(e=>{GMAP=null;throw e}));
+// kategori titik keramaian, urutan sama dengan KAT di extract_poi.py
+const KRM=[['🏘️','Permukiman','#0F766E'],['🏫','Sekolah/kampus','#CA8A04'],['🛐','Rumah ibadah','#15803D'],['🏢','Kantor & bank','#475569'],['🏥','Kesehatan','#BE185D'],['🛒','Pasar & toko','#7C3AED'],['🍽️','Tempat makan','#B45309'],['🏨','Hotel, wisata, olahraga','#0369A1'],['⛴️','Terminal, pelabuhan, SPBU','#334155']],KRR=1;
+const geoIco=(m,i)=>{const c=document.createElement('canvas');c.width=c.height=52;const x=c.getContext('2d');x.beginPath();x.arc(26,26,24,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=4;x.strokeStyle=KRM[i][2];x.stroke();x.font='26px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(KRM[i][0],26,28);m.addImage('krm'+i,x.getImageData(0,0,52,52),{pixelRatio:2})};
+const geoKm=(a,b,c,d)=>{const p=Math.PI/180,h=Math.sin((c-a)*p/2)**2+Math.cos(a*p)*Math.cos(c*p)*Math.sin((d-b)*p/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const geoCir=(la,lo,r)=>[[...Array(25).keys()].map(i=>{const t=i/24*2*Math.PI;return[lo+r*Math.cos(t)/(111320*Math.cos(la*Math.PI/180)),la+r*Math.sin(t)/110574]})];
+const kmT=k=>k.toFixed(k<10?2:0).replace('.',',')+' km';
+let GTK=0;
+async function odMap(o){const tk=++GTK;const msg=t=>{$('odmm').textContent=t},tb=$('odml'),box=$('odmap'),kb=$('odmp');tb.innerHTML='';kb.innerHTML='';box.style.display='none';msg('Memuat koordinat…');
+ let g;try{g=await geoData()}catch(e){if(tk===GTK)msg('Peta tidak tersedia: '+e.message);return}
+ if(tk!==GTK)return;const p=g.o[o[0]];if(!p){msg('Koordinat outlet ini belum ada di data sumber.');return}
+ const all=g.s.map(s=>({s,k:geoKm(p[0],p[1],s[2],s[3])})).sort((a,b)=>a.k-b.k),L=all.slice(0,5),rg=p[2],r=all.find(x=>x.s[0]===rg);if(r&&!L.includes(r))L.push(r);
+ const far=L[0].k>20,note=[far?'Koordinat outlet perlu dicek: site terdekat '+kmT(L[0].k)+'.':'',rg&&!r?'Site tercatat '+rg+' tidak ada di daftar site.':''].filter(Boolean).join(' ');
+ const rev=s=>s[5]==null?'–':'Rp'+cpt(s[5]),col=x=>x.s[0]===rg?'#C2410C':'#1D4ED8';let pick=()=>{};
+ L.forEach(x=>{const tr=tb.insertRow(),b=document.createElement('button');if(x.s[0]===rg)tr.className='rg';b.textContent=x.s[0];b.onclick=()=>pick(x);tr.insertCell().append(b);
+  [x.s[1]+(x.s[0]===rg?' (site tercatat)':''),x.s[4],kmT(x.k),rev(x.s)].forEach(t=>{tr.insertCell().textContent=t})});
+ const K=(g.p||[]).map(q=>({q,k:geoKm(p[0],p[1],q[2],q[3])})).filter(x=>x.k<=KRR),off=new Set();let saring=()=>{};
+ {const b=document.createElement('b');b.textContent=K.length?'Potensi keramaian radius '+KRR+' km: '+K.length+' titik (OpenStreetMap)':'Belum ada titik keramaian tercatat di OpenStreetMap dalam radius '+KRR+' km';kb.append(b);
+  KRM.forEach((c,i)=>{const n=K.filter(x=>x.q[0]===i).length;if(!n)return;const t=document.createElement('button');t.textContent=c[0]+' '+c[1]+' '+n;t.title='Klik: tampilkan / sembunyikan di peta';t.setAttribute('aria-pressed',true);t.onclick=()=>{off.has(i)?off.delete(i):off.add(i);t.setAttribute('aria-pressed',!off.has(i));saring()};kb.append(t)})}
+ msg('Memuat peta…');box.style.display='';let m;try{await geoLib();if(tk!==GTK)return;m=await geoMap()}catch(e){if(tk===GTK){box.style.display='none';msg('Peta gagal dimuat ('+e.message+'). Daftar site tetap bisa dipakai. '+note)}return}
+ if(tk!==GTK||$('od').style.display==='none')return;msg(note);m.resize();GMK.forEach(k=>k.remove());GMK=[];if(GPOP){GPOP.remove();GPOP=null}
+ const B=new maplibregl.LngLatBounds([p[1],p[0]],[p[1],p[0]]);L.forEach(x=>B.extend([x.s[3],x.s[2]]));
+ const D=Math.max(.15,...L.map(x=>x.k))*1000,R=D*.012,H=D*.16,F=(c,h,b,q)=>({type:'Feature',properties:{c,h,b},geometry:{type:'Polygon',coordinates:q}});
+ m.getSource('gt').setData({type:'FeatureCollection',features:L.flatMap(x=>[F(col(x),H,0,geoCir(x.s[2],x.s[3],R)),F(col(x),H,H*.82,geoCir(x.s[2],x.s[3],R*2.2))])});
+ m.getSource('gl').setData({type:'FeatureCollection',features:L.map(x=>({type:'Feature',properties:{c:col(x)},geometry:{type:'LineString',coordinates:[[p[1],p[0]],[x.s[3],x.s[2]]]}}))});
+ saring=()=>m.setFilter('gp',['!',['in',['get','k'],['literal',[...off]]]]);saring();
+ m.getSource('gp').setData({type:'FeatureCollection',features:K.map(({q,k})=>({type:'Feature',properties:{k:q[0],n:q[1],d:kmT(k)},geometry:{type:'Point',coordinates:[q[3],q[2]]}}))});
+ pick=x=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=x.s[0]+' · '+x.s[1];d.append(b);['Kelas: '+(x.s[4]||'–'),'Jarak: '+kmT(x.k),'Revenue: '+rev(x.s)+' (sumber: file '+g.src+')',x.s[0]===rg?'Site tercatat untuk outlet ini':''].filter(Boolean).forEach(t=>{const q=document.createElement('div');q.textContent=t;d.append(q)});
+  if(GPOP)GPOP.remove();GPOP=new maplibregl.Popup({maxWidth:'260px'}).setLngLat([x.s[3],x.s[2]]).setDOMContent(d).addTo(m);m.easeTo({center:[x.s[3],x.s[2]]})};
+ const mk=(t,c,ll,a,f,y)=>{const e=document.createElement('div');e.className='gml '+c;e.textContent=t;if(f)e.onclick=v=>{v.stopPropagation();f()};GMK.push(new maplibregl.Marker({element:e,anchor:a,offset:[0,y||0]}).setLngLat(ll).addTo(m))};
+ L.forEach(x=>mk(x.s[0]+' · '+kmT(x.k),x.s[0]===rg?'rg':'',[x.s[3],x.s[2]],'top',()=>pick(x)));
+ GMK.push(new maplibregl.Marker({color:'#EC0000'}).setLngLat([p[1],p[0]]).addTo(m));mk(o[2],'ot',[p[1],p[0]],'bottom',null,-44);
+ m.fitBounds(B,{padding:{top:70,bottom:45,left:60,right:60},maxZoom:17,pitch:58,bearing:-20,duration:0})}
+// /GEOMAP
 function odOpen(o){ODO=o;ODI=S.it;$('tip').style.display='none';
  $('odn').innerHTML=`${o[2]} <span style="font-weight:400;color:#6B7280">(${o[0]})</span>`;
  $('ods').textContent=[OUT.t.kec[o[5]],OUT.t.kab[o[4]],OUT.t.tap[o[6]],OUT.t.sf[o[7]].replace(/^SF-[A-Z]+-\d+-(SF-[A-Z]+ \d+-)?/,''),o[9]?'PJP':'NON PJP'].filter(x=>x&&x!=='-').join(' · ');
  $('odi').innerHTML='<span class="lbl">Item</span>';btn('odi',ITEMS.map(x=>[x[0],x[1]]),ODI,x=>{ODI=x;odShow()});
- $('od').style.display='flex';odShow()}
-{const d=document.createElement('div');d.id='od';d.innerHTML='<div class="box" role="dialog" aria-modal="true"><div class="hd"><div><h3 id="odn"></h3><div class="sub" id="ods"></div></div><button class="x" id="odx" aria-label="Tutup">×</button></div><div class="its" id="odi"></div><div class="sum" id="odsum"></div><div style="font-size:12px;font-weight:700;margin-top:8px" id="odt"></div><div id="odc"></div></div>';document.body.appendChild(d);
- const cl=()=>{d.style.display='none';$('tip').style.display='none'};$('odx').onclick=cl;d.onclick=e=>{if(e.target===d)cl()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.style.display==='flex')cl()});
+ $('od').style.display='flex';odShow();odMap(o)}
+{const d=document.createElement('div');d.id='od';d.innerHTML='<div class="box" role="dialog" aria-modal="true"><div class="hd"><div><h3 id="odn"></h3><div class="sub" id="ods"></div></div><button class="x" id="odx" aria-label="Tutup">×</button></div><div class="its" id="odi"></div><div class="sum" id="odsum"></div><div class="odg2"><div><div style="font-size:12px;font-weight:700;margin-top:8px" id="odt"></div><div id="odc"></div><table id="odml"></table></div><div id="odmw"><div id="odmt">Lokasi outlet, 5 site terdekat &amp; potensi keramaian</div><div id="odmap"></div><div id="odmm"></div><div id="odmp"></div></div></div></div>';document.body.appendChild(d);
+ const cl=()=>{d.style.display='none';$('tip').style.display='none'};$('odx').onclick=cl;let pd;d.onpointerdown=e=>{pd=e.target};d.onclick=e=>{if(e.target===d&&pd===d)cl()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.style.display==='flex')cl()});
  ['tt','tbm'].forEach(id=>$(id).addEventListener('click',e=>{const s=e.target.closest('.oln'),tr=s&&s.closest('tr[data-i]');if(tr)odOpen(TBR[tr.dataset.g][+tr.dataset.i].o)}))}
 $('zc').onchange=renderTB;$('tbs').onchange=renderTB;
 
